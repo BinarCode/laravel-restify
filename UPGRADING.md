@@ -8,6 +8,13 @@ Restify now requires Laravel 12 or 13. Laravel 11 is past its security support, 
 refuses to install it by default. An app still on Laravel 11 keeps resolving the last 10.4.x
 release; upgrade Laravel to get later fixes.
 
+### `RestifyRequest::model()` signature changed
+
+Laravel 13.44 added `FormRequest::model($key, $modelClass = null, ?Closure $callback = null)`, so
+`RestifyRequest::model()` now has that signature: `model($uriKey = null, $modelClass = null, ?Closure $callback = null): Model`.
+It still returns a new model of the repository; the extra arguments are ignored. A request in your app
+that overrides `model(?string $uriKey = null)` must change to the new signature, or PHP fails to load it.
+
 ### Global search applies the `show` policy and `indexQuery()`
 
 `GET /search` and the MCP `global-search` tool now leave out every matched model the user is not
