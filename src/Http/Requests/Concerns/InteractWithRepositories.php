@@ -8,6 +8,7 @@ use Binaryk\LaravelRestify\Repositories\Repository;
 use Binaryk\LaravelRestify\Repositories\RepositoryInstance;
 use Binaryk\LaravelRestify\Restify;
 use Binaryk\LaravelRestify\Services\Search\RepositorySearchService;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -69,7 +70,14 @@ trait InteractWithRepositories
         return $repository::resolveWith($model);
     }
 
-    public function model(?string $uriKey = null): Model
+    /**
+     * Compatible with Laravel's FormRequest::model() signature (13.44+). The extra arguments are ignored.
+     *
+     * @param  string|null  $uriKey
+     * @param  mixed  $modelClass
+     * @return Model
+     */
+    public function model($uriKey = null, $modelClass = null, ?Closure $callback = null): Model
     {
         $repository = $this->repository($uriKey);
 
