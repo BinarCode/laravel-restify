@@ -75,6 +75,8 @@ trait InteractWithRepositories
      *
      * @param  string|null  $uriKey
      * @param  mixed  $modelClass
+     *
+     * @phpstan-return Model
      */
     public function model($uriKey = null, $modelClass = null, ?Closure $callback = null): Model
     {
