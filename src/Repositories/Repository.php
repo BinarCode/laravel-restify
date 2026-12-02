@@ -34,7 +34,9 @@ use Binaryk\LaravelRestify\Traits\CanonicalizesRelatedKeys;
 use Binaryk\LaravelRestify\Traits\HasColumns;
 use Binaryk\LaravelRestify\Traits\InteractWithSearch;
 use Binaryk\LaravelRestify\Traits\PerformsQueries;
+use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany as EloquentBelongsToMany;
 use Illuminate\Http\JsonResponse;
@@ -44,7 +46,6 @@ use Illuminate\Http\Resources\DelegatesToResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use JsonSerializable;
 use ReturnTypeWillChange;
@@ -514,7 +515,11 @@ class Repository implements JsonSerializable, RestifySearchable
      */
     public function resolveShowAttributes(RestifyRequest $request)
     {
-        $fields = $this->collectFields($request)
+        if ($this instanceof Mergeable) {
+            return $this->resolveMergeableAttributes($request, hiddenOnShow: true);
+        }
+
+        return $this->collectFields($request)
             ->forShow($request, $this)
             ->filter(fn (Field $field) => $field->authorize($request))
             ->tap(fn (FieldCollection $fields) => HiddenModelAttributes::warnAboutSerializedFields($this, $fields))
@@ -522,34 +527,6 @@ class Repository implements JsonSerializable, RestifySearchable
             ->map(fn (Field $field) => $field->serializeToValue($request))
             ->mapWithKeys(fn ($value) => $value)
             ->all();
-
-        if ($this instanceof Mergeable) {
-            /** @var Collection<string, Field> $fieldsByAttribute */
-            $fieldsByAttribute = $this->collectFields($request)->unique('attribute')->keyBy('attribute');
-
-            // Hidden and authorized show fields
-            $fields = $this->modelAttributes($request)
-                ->filter(function ($value, $attribute) use ($request, $fieldsByAttribute) {
-                    /** @var Field|null $field */
-                    $field = $fieldsByAttribute->get($attribute);
-
-                    if (is_null($field)) {
-                        return true;
-                    }
-
-                    if ($field->isHiddenOnShow($request, $this)) {
-                        return false;
-                    }
-
-                    if (! $field->authorize($request)) {
-                        return false;
-                    }
-
-                    return true;
-                })->all();
-        }
-
-        return $fields;
     }
 
     /**
@@ -561,29 +538,7 @@ class Repository implements JsonSerializable, RestifySearchable
     public function resolveIndexAttributes($request)
     {
         if ($this instanceof Mergeable) {
-            /** @var Collection<string, Field> $fieldsByAttribute */
-            $fieldsByAttribute = $this->collectFields($request)->unique('attribute')->keyBy('attribute');
-
-            // Hidden and authorized index fields
-            return $this->modelAttributes($request)
-                ->filter(function ($value, $attribute) use ($request, $fieldsByAttribute) {
-                    /** @var Field|null $field */
-                    $field = $fieldsByAttribute->get($attribute);
-
-                    if (is_null($field)) {
-                        return true;
-                    }
-
-                    if ($field->isHiddenOnIndex($request, $this)) {
-                        return false;
-                    }
-
-                    if (! $field->authorize($request)) {
-                        return false;
-                    }
-
-                    return true;
-                })->all();
+            return $this->resolveMergeableAttributes($request, hiddenOnShow: false);
         }
 
         // Resolve the show method, and attach the value to the array
@@ -604,6 +559,31 @@ class Repository implements JsonSerializable, RestifySearchable
             ->map(fn (Field $field) => $field->serializeToValue($request))
             ->mapWithKeys(fn ($value) => $value)
             ->all();
+    }
+
+    /**
+     * @return array<array-key, mixed>
+     */
+    private function resolveMergeableAttributes(RestifyRequest $request, bool $hiddenOnShow): array
+    {
+        /** @var Collection<string, Field> $fieldsByAttribute */
+        $fieldsByAttribute = $this->collectFields($request)->unique('attribute')->keyBy('attribute');
+
+        return $this->modelAttributes($request)
+            ->filter(function ($value, $attribute) use ($request, $fieldsByAttribute, $hiddenOnShow) {
+                /** @var Field|null $field */
+                $field = $fieldsByAttribute->get($attribute);
+
+                if (is_null($field)) {
+                    return true;
+                }
+
+                $isHidden = $hiddenOnShow
+                    ? $field->isHiddenOnShow($request, $this)
+                    : $field->isHiddenOnIndex($request, $this);
+
+                return ! $isHidden && $field->authorize($request);
+            })->all();
     }
 
     public function resolveShowMeta($request)
@@ -822,6 +802,29 @@ class Repository implements JsonSerializable, RestifySearchable
         );
     }
 
+    /**
+     * @template TReturn
+     *
+     * @param  Closure(): TReturn  $callback
+     * @return TReturn
+     */
+    public static function transactionFor(Model $model, Closure $callback): mixed
+    {
+        $modelConnection = $model->getConnection();
+
+        if (! in_array(HasActionLogs::class, class_uses_recursive($model))) {
+            return $modelConnection->transaction($callback);
+        }
+
+        $logConnection = Restify::actionLog()->getConnection();
+
+        if ($logConnection->getName() === $modelConnection->getName()) {
+            return $modelConnection->transaction($callback);
+        }
+
+        return $logConnection->transaction(fn (): mixed => $modelConnection->transaction($callback));
+    }
+
     public function store(RestifyRequest $request)
     {
         $actionFields = $this
@@ -831,7 +834,7 @@ class Repository implements JsonSerializable, RestifySearchable
             ->authorizedStore($request)
             ->authorizeActionsToSee($request);
 
-        DB::transaction(function () use ($request, $actionFields) {
+        static::transactionFor($this->resource, function () use ($request, $actionFields) {
             static::fillFields(
                 $request,
                 $this->resource,
@@ -873,17 +876,17 @@ class Repository implements JsonSerializable, RestifySearchable
         $actionFieldsByRow = [];
 
         foreach ($request->collectInput()->keys() as $row) {
-            $actionFieldsByRow[$row] = $this
+            $actionFieldsByRow[$row] = $request->forBulkRow($row, fn () => $this
                 ->collectFields($request)
                 ->forStoreBulk($request, $this)
                 ->withActions($request, $this, $row)
                 ->authorizedUpdateBulk($request)
-                ->authorizeActionsToSee($request);
+                ->authorizeActionsToSee($request));
         }
 
-        $entities = DB::transaction(function () use ($request, $actionFieldsByRow) {
+        $entities = static::transactionFor(static::newModel(), function () use ($request, $actionFieldsByRow) {
             return $request->collectInput()
-                ->map(function (array $input, $row) use ($request, $actionFieldsByRow) {
+                ->map(fn (array $input, $row): Model => $request->forBulkRow($row, function () use ($request, $actionFieldsByRow, $row): Model {
                     $this->resource = static::newModel();
 
                     static::fillBulkFields(
@@ -905,7 +908,7 @@ class Repository implements JsonSerializable, RestifySearchable
                         ->each(fn (Field $field) => $field->actionHandler->handle($request, $this->resource, $row));
 
                     return $this->resource;
-                });
+                }));
         });
 
         static::savedBulk($entities, $request);
@@ -923,7 +926,7 @@ class Repository implements JsonSerializable, RestifySearchable
             ->authorizedUpdate($request)
             ->authorizeActions($request, $this->resource);
 
-        DB::transaction(function () use ($request) {
+        static::transactionFor($this->resource, function () use ($request) {
             $fields = $this->collectFields($request)
                 ->forUpdate($request, $this)
                 ->withoutActions($request, $this)
@@ -958,7 +961,7 @@ class Repository implements JsonSerializable, RestifySearchable
             ->authorizedPatch($request)
             ->authorizeActions($request, $this->resource);
 
-        DB::transaction(function () use ($request, $keys) {
+        static::transactionFor($this->resource, function () use ($request, $keys) {
             $fields = $this->collectFields($request)
                 ->filter(
                     fn (Field $field) => in_array($field->attribute, $keys),
@@ -990,6 +993,11 @@ class Repository implements JsonSerializable, RestifySearchable
 
     public function updateBulk(RestifyRequest $request, $repositoryId, int $row)
     {
+        return $request->forBulkRow($row, fn () => $this->updateBulkRow($request, $row));
+    }
+
+    private function updateBulkRow(RestifyRequest $request, int $row): JsonResponse
+    {
         $authorized = $this->authorizedUpdateBulkActionFields[$row] ?? null;
         unset($this->authorizedUpdateBulkActionFields[$row]);
 
@@ -1018,9 +1026,9 @@ class Repository implements JsonSerializable, RestifySearchable
     {
         $this->authorizedUpdateBulkActionFields[$row] = [
             'model' => $this->resource,
-            'fields' => $this
+            'fields' => $request->forBulkRow($row, fn () => $this
                 ->updateBulkActionFields($request, $row)
-                ->authorizeActions($request, $this->resource),
+                ->authorizeActions($request, $this->resource)),
         ];
     }
 
@@ -1038,7 +1046,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     public function deleteBulk(RestifyRequest $request, $repositoryId, int $row)
     {
-        DB::transaction(function () use ($request) {
+        static::transactionFor($this->resource, function () use ($request) {
             if (in_array(HasActionLogs::class, class_uses_recursive($this->resource))) {
                 Restify::actionLog()
                     ->forRepositoryDestroy($this->resource, $request->user())
@@ -1057,7 +1065,9 @@ class Repository implements JsonSerializable, RestifySearchable
 
         $eagerField->authorizeToAttach($request);
 
-        DB::transaction(function () use ($request, $pivots, $eagerField) {
+        $pivotConnection = $this->pivotConnection($pivots);
+
+        $pivotConnection->transaction(function () use ($request, $pivots, $eagerField) {
             $fields = $eagerField->collectPivotFields()->filter(fn (
                 $pivotField
             ) => $request->has($pivotField->attribute))->values();
@@ -1074,6 +1084,16 @@ class Repository implements JsonSerializable, RestifySearchable
         });
 
         return data($pivots, 201);
+    }
+
+    /**
+     * @param  Collection<int, Model>  $pivots
+     */
+    private function pivotConnection(Collection $pivots): ConnectionInterface
+    {
+        $writer = $pivots->first() ?? $this->model();
+
+        return $writer->getConnection();
     }
 
     public function sync(RestifyRequest $request, $repositoryId, Collection $pivots)
@@ -1136,7 +1156,9 @@ class Repository implements JsonSerializable, RestifySearchable
             ->forManyToManyRelations($request)
             ->firstWhere('attribute', $request->relatedRepositoryKey());
 
-        $deleted = DB::transaction(function () use ($pivots, $eagerField, $request) {
+        $pivotConnection = $this->pivotConnection($pivots);
+
+        $deleted = $pivotConnection->transaction(function () use ($pivots, $eagerField, $request) {
             return $pivots
                 ->map(fn ($pivot) => $eagerField->authorizeToDetach($request, $pivot) && $pivot->delete());
         });
@@ -1146,7 +1168,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     public function destroy(RestifyRequest $request, $repositoryId)
     {
-        $status = DB::transaction(function () {
+        $status = static::transactionFor($this->resource, function () {
             return $this->resource->delete();
         });
 

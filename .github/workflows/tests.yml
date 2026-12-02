@@ -13,19 +13,19 @@ jobs:
             fail-fast: false
             matrix:
                 os: [ubuntu-latest, windows-latest]
-                php: [8.5, 8.4, 8.3]
-                laravel: [13.*, 12.*, 11.*]
+                php: [8.6, 8.5, 8.4, 8.3]
+                laravel: [13.*, 12.*]
                 stability: [prefer-stable]
-                exclude:
-                    - php: 8.5
-                      laravel: 11.*
                 include:
                     - laravel: 13.*
                       testbench: 11.*
                     - laravel: 12.*
                       testbench: 10.*
-                    - laravel: 11.*
-                      testbench: 9.*
+                exclude:
+                    # Laravel 12 supports PHP 8.2 - 8.5 and is past its bug-fix window,
+                    # so it will not be patched for PHP 8.6.
+                    - php: 8.6
+                      laravel: 12.*
 
         name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
@@ -36,7 +36,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: ${{ matrix.php }}
                   extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo

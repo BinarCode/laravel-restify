@@ -2,16 +2,24 @@
 
 namespace Binaryk\LaravelRestify\Services\Search;
 
+use Binaryk\LaravelRestify\Contracts\KeyedPivot;
 use Binaryk\LaravelRestify\Events\AdvancedFiltersApplied;
 use Binaryk\LaravelRestify\Fields\EagerField;
 use Binaryk\LaravelRestify\Filters\AdvancedFiltersCollection;
 use Binaryk\LaravelRestify\Filters\Concerns\AppliesRelationJoin;
+use Binaryk\LaravelRestify\Filters\RelatablePerPage;
 use Binaryk\LaravelRestify\Filters\SearchableFilter;
 use Binaryk\LaravelRestify\Filters\SearchablesCollection;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
+use Binaryk\LaravelRestify\Restify;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
@@ -51,9 +59,50 @@ class RepositorySearchService
 
         $ordersBuilder = $this->prepareOrders($request, $query);
 
-        return tap(
+        return $this->applyKeyTiebreaker(tap(
             tap($ordersBuilder, $this->applyMainQuery($request, $repository)),
             $this->applyIndexQuery($request, $repository)
+        ));
+    }
+
+    /**
+     * Order rows that tie on every other order by the primary key, so pagination never
+     * repeats or skips a row. The key follows the last order's direction, which keeps a
+     * (column, key) index usable; it is descending after a raw order. Grouped, distinct
+     * and union queries are left alone, as are queries already ordered by the key and
+     * pivot models that declare no key (incrementing, unique ids or KeyedPivot), whose
+     * tables usually have no primary key column.
+     *
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
+    protected function applyKeyTiebreaker(Builder|Relation $query): Builder|Relation
+    {
+        $base = $query instanceof Relation ? $query->getBaseQuery() : $query->getQuery();
+
+        if (empty($base->orders) || ! empty($base->groups) || $base->distinct !== false || ! empty($base->unions)) {
+            return $query;
+        }
+
+        $model = $query->getModel();
+
+        if (! $this->hasKeyColumn($model)) {
+            return $query;
+        }
+
+        $keys = [$model->getKeyName(), $model->getQualifiedKeyName()];
+
+        foreach ($base->orders as $order) {
+            if (is_array($order) && in_array($order['column'] ?? null, $keys, true)) {
+                return $query;
+            }
+        }
+
+        $last = end($base->orders);
+
+        return $query->orderBy(
+            $model->getQualifiedKeyName(),
+            is_array($last) && ($last['direction'] ?? null) === 'asc' ? 'asc' : 'desc',
         );
     }
 
@@ -115,8 +164,94 @@ class RepositorySearchService
         );
 
         return $query->with(
-            array_merge($filtered, ($this->repository)::collectWiths($request, $this->repository)->all()),
+            array_merge(
+                ($this->repository)::collectWiths($request, $this->repository)->all(),
+                $this->limitedEagerLoads($filtered),
+            ),
         );
+    }
+
+    private function hasKeyColumn(Model $model): bool
+    {
+        if (! $model instanceof Pivot) {
+            return true;
+        }
+
+        if ($model instanceof KeyedPivot) {
+            return true;
+        }
+
+        if ($model->getIncrementing()) {
+            return true;
+        }
+
+        return $model->usesUniqueIds();
+    }
+
+    /**
+     * @param  array<array-key, string>  $relationPaths
+     * @return array<array-key, string|Closure>
+     */
+    private function limitedEagerLoads(array $relationPaths): array
+    {
+        if (! RelatablePerPage::isRequested()) {
+            return $relationPaths;
+        }
+
+        $eagerLoads = [];
+
+        foreach ($relationPaths as $relationPath) {
+            $default = $this->defaultRelatablePerPage($relationPath);
+
+            $eagerLoads[$relationPath] = function (Relation $relation) use ($relationPath, $default): void {
+                if ($relation instanceof HasMany || $relation instanceof MorphMany || $relation instanceof BelongsToMany) {
+                    $relation->limit(RelatablePerPage::forPath($relationPath, $default));
+                }
+            };
+        }
+
+        return $eagerLoads;
+    }
+
+    private function defaultRelatablePerPage(string $relationPath): int
+    {
+        /** @var class-string<Repository> $repositoryClass */
+        $repositoryClass = $this->repository::class;
+
+        foreach (explode('.', $relationPath) as $segment) {
+            $repositoryClass = $this->relatedRepositoryClass($repositoryClass, $segment);
+
+            if ($repositoryClass === null) {
+                return Repository::$defaultRelatablePerPage;
+            }
+        }
+
+        return $repositoryClass::$defaultRelatablePerPage;
+    }
+
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     * @return class-string<Repository>|null
+     */
+    private function relatedRepositoryClass(string $repositoryClass, string $relation): ?string
+    {
+        foreach ($repositoryClass::include() as $field) {
+            if ($field instanceof EagerField && $field->relation === $relation) {
+                /** @var class-string<Repository> $relatedRepositoryClass */
+                $relatedRepositoryClass = $field->repositoryClass;
+
+                return $relatedRepositoryClass;
+            }
+        }
+
+        $relationInstance = $repositoryClass::newModel()->{$relation}();
+
+        if (! $relationInstance instanceof Relation) {
+            return null;
+        }
+
+        /** @var class-string<Repository>|null */
+        return Restify::repositoryForModel($relationInstance->getRelated());
     }
 
     /**
@@ -234,9 +369,15 @@ class RepositorySearchService
 
     protected function applyMainQuery(RestifyRequest $request, Repository $repository): callable
     {
-        return fn ($query) => $repository::mainQuery($request, $query->with($repository::collectWiths(
-            $request, $repository
-        )->all()));
+        return function (Builder|Relation $query) use ($request, $repository) {
+            $eagerLoads = $query->getEagerLoads();
+
+            $withs = $repository::collectWiths($request, $repository)
+                ->reject(fn (string $relation): bool => array_key_exists($relation, $eagerLoads))
+                ->all();
+
+            return $repository::mainQuery($request, $query->with($withs));
+        };
     }
 
     protected function applyFilters(RestifyRequest $request, Repository $repository, $query)

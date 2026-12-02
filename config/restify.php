@@ -105,7 +105,9 @@ return [
         |
         | This value determines the number of minutes that authentication tokens
         | will be considered valid. After this time expires, users will need to
-        | re-authenticate. Set to null for tokens that never expire.
+        | re-authenticate. Set to null, false, 0 or an empty string for tokens
+        | that never expire. Any other value must be a positive number of minutes
+        | that is at least one second; an invalid value throws instead of never expiring.
         |
         | Default: null (never expires)
         |
@@ -270,6 +272,19 @@ return [
         | Specify either to serialize show meta (policy) information or not.
         */
         'serialize_show_meta' => true,
+
+        /*
+        | Scope the model of a show action or show getter by the repository mainQuery, as show and index requests are.
+        | Set to `false` to only apply the action or getter indexQuery, as before.
+        */
+        'apply_main_query_to_actions_and_getters' => true,
+
+        /*
+        | Scope the model of an update, patch or delete (single, bulk, field delete and the MCP update and delete tools),
+        | and the parent of an attach, detach, sync or nested write (`/{parent}/{parentId}/{relation}`), by the repository mainQuery,
+        | as show and index requests are. Set to `false` to rely on the policy alone, as before.
+        */
+        'apply_main_query_to_writes' => true,
 
         /*
         |--------------------------------------------------------------------------

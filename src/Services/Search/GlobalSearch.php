@@ -44,6 +44,10 @@ class GlobalSearch
             foreach ($models as $model) {
                 $instance = $repository::resolveWith($model);
 
+                if (! $instance->authorizedToShow($this->request)) {
+                    continue;
+                }
+
                 $formatted[] = [
                     'repositoryName' => $repository::uriKey(),
                     'repositoryTitle' => $repository::label(),
@@ -67,6 +71,9 @@ class GlobalSearch
     {
         $results = [];
 
+        /**
+         * @var class-string<Repository> $repository
+         */
         foreach ($this->repositories as $repository) {
             $query = RepositorySearchService::make()->search($this->request, $repository::resolveWith($repository::newModel()));
 

@@ -2,6 +2,239 @@
 
 ## Unreleased
 
+### Laravel 11 is no longer supported
+
+Restify now requires Laravel 12 or 13. Laravel 11 is past its security support, and Composer 2.11
+refuses to install it by default. An app still on Laravel 11 keeps resolving the last 10.4.x
+release; upgrade Laravel to get later fixes.
+
+### `RestifyRequest::model()` signature changed
+
+Laravel 13.44 added `FormRequest::model($key, $modelClass = null, ?Closure $callback = null)`, so
+`RestifyRequest::model()` now has that signature: `model($uriKey = null, $modelClass = null, ?Closure $callback = null): Model`.
+It still returns a new model of the repository; the extra arguments are ignored. A request in your app
+that overrides `model(?string $uriKey = null)` must change to the new signature, or PHP fails to load it.
+
+### Global search applies the `show` policy and `indexQuery()`
+
+`GET /search` and the MCP `global-search` tool now leave out every matched model the user is not
+allowed to `show`, the same way the index does. A policy without a `show` method therefore drops all
+of that repository's search results; add `show` or set `$globallySearchable = false`.
+
+The MCP `global-search` tool now also runs the repository `indexQuery()`, as `GET /search` already
+did, so rows your `indexQuery()` hides no longer appear in MCP search results.
+
+### Updates and deletes are scoped by `mainQuery()`
+
+Update (`PUT`), patch (`PATCH`), delete, bulk update, bulk delete, field delete
+(`DELETE /{repository}/{id}/field/{field}`) and the MCP update and delete tools now load their models
+through the repository `mainQuery()`, the same way show and index do. A record your `mainQuery()` hides
+now answers 404, and a bulk request that includes one changes nothing, instead of the record being changed whenever the policy allowed it.
+
+If your `mainQuery()` hides records that users still edit, such as archived ones they restore through a
+`PATCH`, either move that filter to `indexQuery()` or set `restify.repositories.apply_main_query_to_writes`
+to `false`.
+
+### Attach, detach and sync are scoped by `mainQuery()`
+
+Attach (`POST /{repository}/{id}/attach/{relation}`), detach and sync now load the parent model through
+the repository `mainQuery()`, like updates and deletes. A parent your `mainQuery()` hides now answers 404
+instead of having its pivot rows changed whenever the policy allowed it. The same
+`restify.repositories.apply_main_query_to_writes` key turns this off.
+
+The `detach{Relation}` policy method now receives the parent model. It used to receive an empty
+instance of the model, so a check on the parent's attributes there denied every detach. If your policy
+worked around that, the workaround can go.
+
+### Nested routes authorize the parent
+
+The nested routes (`GET`, `POST`, `PUT` and `DELETE` on `/{parent}/{parentId}/{relation}[/{id}]`) now load the
+parent by its route key (`getRouteKeyName()`, as every other lookup does) through its repository `mainQuery()`, and
+authorize it before the child is touched:
+
+- A parent your `mainQuery()` hides, or one that does not exist, answers 404. A missing parent used to fail
+  with a server error, and a hidden one listed, showed and accepted children.
+- Every nested route needs the parent policy `show` (403 otherwise).
+- Creating, updating or deleting a child through the parent also needs the parent policy `update`, since it
+  changes what the parent holds. Reading children needs `show` only.
+
+These checks run before the child is validated or authorized, so its own policy and rules are unchanged. They also
+run on a cached index, and the index cache key now includes the parent, so `/users/1/posts` and `/users/2/posts` no
+longer share a cached list. The `restify.repositories.apply_main_query_to_writes` key turns off the `mainQuery()` part
+for nested writes only; nested reads always apply it, as show does, and the policy checks always run.
+
+Creating a child through its parent (`POST /{parent}/{parentId}/{relation}`) also changed:
+
+- For a `HasMany`, `HasOne`, `MorphMany` or `MorphOne` relation, the parent key (and the morph type) is put into the
+  request before the child is validated, so the child's rules and policy see it. It used to be set only when the
+  child was saved, after validation. A payload that names a different parent for that key now answers 422 instead
+  of being overwritten silently. A null value counts as not sent, an integer key matches however it is spelled
+  (`"05"` for `5`), and the morph type may be sent as the morph alias or as the class it maps to; the alias is stored.
+- For a `HasOne` or `MorphOne` relation, a parent that already has that child answers 409 instead of getting a
+  second row.
+- A `BelongsToMany` or `MorphToMany` child can no longer be created this way (400). It used to create the related
+  model and attach it to the parent with no attach policy or pivot fields; use the attach endpoint instead. Any other
+  relation type failed with a server error and now answers 400 too.
+
+### Show actions and show getters are scoped by `mainQuery()`
+
+A show action (`POST /{repository}/{id}/actions`) or show getter (`GET /{repository}/{id}/getters`) now loads its model through the repository `mainQuery()` before the action or getter `indexQuery()`, the same way show, index and bulk actions already did. This also covers the MCP action and getter tools. A record your `mainQuery()` hides now answers 404 instead of running the action or getter on it.
+
+To keep the previous behaviour, set `restify.repositories.apply_main_query_to_actions_and_getters` to `false`.
+
+### Sorted index queries end with the primary key
+
+Rows that tie on every order of an index, global search or action query are now ordered by the
+primary key, so pagination no longer repeats or skips a row. The key follows the direction of the
+last order: `?sort=name` runs `order by name asc, id asc` and `?sort=-name` runs
+`order by name desc, id desc`, which keeps a `(name, id)` index usable. Orders added in `mainQuery()` or `indexQuery()` still rank before
+the key. Queries already ordered by the key, and grouped, distinct or union queries, are left
+unchanged. Only the order of tied rows changes; a test that pinned it may need updating.
+
+A pivot model gets the key only when it declares one the way Laravel expects: `$incrementing = true`
+or `HasUlids`/`HasUuids`. Other pivot tables usually have no `id` column, so they keep their own
+orders. A pivot whose key comes from elsewhere (a custom trait, a plain `id` column) implements
+`Binaryk\LaravelRestify\Contracts\KeyedPivot` to keep the tiebreaker.
+
+### Each bulk store and bulk update row reads only its own input
+
+While a bulk row is filled, saved and has its field actions run, the request body holds that
+row alone, still keyed by its index: `$request->input("{$row}.title")` and `$request[$row]` work
+as before, but `$request->input('0.title')` from row `1`, `$request->all()` and `$request->payload()`
+no longer see the other rows. Uploaded files are narrowed the same way. Validation still runs on
+the whole payload first, the query string stays readable, and `savedBulk()`, `storedBulk()` and
+`updatedBulk()` receive the whole body again. A `$request->merge()` made inside a row is discarded
+after that row.
+
+A model event or field callback that read every row's input on each row made a bulk request
+quadratic in its size. If one of yours needs the other rows, read them before the bulk loop (in
+`allowToBulkStore()` or a validator) or in `savedBulk()`. The narrowing is available as
+`$request->forBulkRow($row, $callback)`.
+
+Only the Restify request handed to fields, actions and repository methods is narrowed. The
+application request is a separate instance, so a model event or listener that reads `request()`
+still sees every row; pass the Restify request along, or read the row from the model, to stay linear.
+
+### Policy deny messages on attach, sync and detach reach the client
+
+`attach*`, `sync*` and `detach*` policy methods that return `Response::deny('message')` (or `denyWithStatus()` / `denyAsNotFound()`) now answer with that message and status instead of the generic "You cannot attach model..." text. A policy returning plain `false` still answers the generic 403.
+
+### Relations a field lazy-loads no longer appear in a `Mergeable` show
+
+A `Mergeable` repository's show endpoint used to run every field's `resolveForShow()`
+and then discard the result, but a field that touched a relation as a side effect
+(`field('owner', fn () => $this->resource->user->name)`) left that relation loaded on the
+model, so it was serialised into `attributes` (as `user`). Show no longer runs the field
+pipeline, so such a relation is absent from the response. This now matches the index
+endpoint, which never ran it.
+
+If a client reads such a relation from a `Mergeable` show response, request it
+explicitly (declare it in `related()` and send `?related=user`).
+
+### `restify:stub` and `DatabaseGenerator` are removed
+
+`php artisan restify:stub` and `Binaryk\LaravelRestify\Generators\DatabaseGenerator` are gone. They
+relied on `getDoctrineSchemaManager()` and `getDoctrineColumn()`, which Laravel 11 removed, so the command
+could not run on any supported Laravel version.
+
+`doctrine/dbal` was only a dev dependency of Restify, so applications are not affected.
+
+### Attach and sync resolve related ids strictly and store the database key
+
+Attaching or syncing a related model by a key that is not the related model's primary key
+(a `getRelatedKeyName()` such as `uuid` or `slug`) now looks the model up with the global
+scopes of the related model applied, and an id for an integer key must be an integer.
+`"5.0"` and `"5abc"` used to be cast to `5` and attached to that row; they now answer 404,
+like any other id that matches no row. Whole numbers sent as strings (`"5"`, `5`) still work.
+
+The pivot row now stores the key as the database holds it, not the client's spelling of it:
+a case-insensitive match such as `ABC-1` for a stored `abc-1` writes `abc-1`, and `"05"` for
+integer key `5` writes `5`. Check any client that sends decorated ids, and any code that read
+the pivot back expecting the exact string it posted.
+
+### Attach and sync answer 404 for related records hidden by a global scope or soft-deleted
+
+Attach and sync looked related ids up by primary key without the related model's global
+scopes, so a record hidden by a scope (a tenant or company scope, for example) or
+soft-deleted could still be attached or synced. Both now look ids up through the related
+model's global scopes, soft deletes included, and answer 404 without writing anything when
+any id is not found that way. The `attach{Related}` policy method receives the scoped model.
+
+Detach applies the related model's global scopes too, so it answers 404 for a record a
+scope hides. It still finds soft-deleted records, so a pivot row pointing at one can be
+removed. A sync that leaves a scoped-out id out of its list still removes that pivot row.
+On a relation whose pivot stores a non-primary related key, detach used to answer 404 for a
+soft-deleted record; it now finds it and removes the pivot row.
+
+Custom attach and detach handlers are not covered. A field's `attachCallback()` or
+`detachCallback()`, an entry in the repository's `$attachers` or `$detachers` map, and an
+`attach{Related}()` or `detach{Related}()` method on the repository take over the request
+before any related id is looked up. Attach and sync both route through the attach handlers.
+They still receive the raw request ids, so scope and authorize those ids yourself.
+
+### Index related lists are limited when `max_per_page` is set
+
+`?related=...` on index now limits has-many-like relations (`HasMany`, `MorphMany`,
+`BelongsToMany`) per parent when the request sends `relatablePerPage` or when
+`restify.pagination.max_per_page` is set. Apps that already set `max_per_page` get index
+related lists capped at each related repository's `$defaultRelatablePerPage` (15 unless
+redeclared), clamped by `max_per_page`; they used to be unlimited.
+
+To keep unlimited related lists, unset `max_per_page` or raise `$defaultRelatablePerPage`
+on the related repository.
+
+### Index cache: per-repository setters, per-guard keys, `clearCache()` no longer flushes
+
+- `PostRepository::cacheTtl()`, `cacheTags()`, `disableCache()` and `enableCache()` wrote
+  statics shared with every repository, so calling one on a repository changed all of them.
+  They now only affect the repository they are called on and its children (a setter on a
+  base repository applies to every repository extending it; a child's setter or redeclared
+  property wins). A property a repository redeclares (`public static int $cacheTtl = 600;`)
+  keeps working. Writing a property directly (`PostRepository::$cacheTtl = 60`) still hits
+  the shared base property and is still honored for the TTL; use the setters instead. A
+  `cacheStore()` setter was added too.
+- `clearCache()` no longer tag-flushes, scans keys or flushes the whole store. It replaces a
+  per-repository version that is part of the index cache key, so only that repository's
+  entries stop being served, on every store, and also while that repository's cache is
+  disabled. Old entries expire with their TTL. Entries are still written under the cache tags
+  where the store supports them, so `Cache::tags([...])->flush()` keeps working, but
+  `clearCache()` no longer uses tags. Keys now end with `:ver_<version>`, and entries written
+  by the previous release are not served after upgrading.
+- The index cache key now contains the authenticating guard and the user model
+  (`guard_web:model_App\Models\User:user_1`), so users of different guards or tables with the
+  same id no longer share an entry.
+- `restify.repositories.cache.ttl` is now honored. The TTL precedence is: setter, redeclared
+  `$cacheTtl`, `$cacheTtl` changed at runtime on the base class, then the config value. A
+  configured value other than 300 now takes effect where the hardcoded 300 used to win.
+
+### An invalid `restify.auth.token_ttl` throws instead of never expiring
+
+Login and register treated any `token_ttl` that was not a positive number (`-5`,
+`"60m"`, `"abc"`) as "never expires", and so did a tiny value that rounds to 0 seconds
+(`0.001`). A typo in `RESTIFY_TOKEN_TTL` silently issued tokens that never expire.
+
+`null`, `false`, `0`, `"0"` and an empty string still mean never expires, as they have
+since 10.1.10. Any other value must be a positive
+number of minutes that rounds to at least one second, otherwise login and register throw
+an `InvalidArgumentException` naming `restify.auth.token_ttl` and the value. Check that
+your `RESTIFY_TOKEN_TTL` is unset or a positive number before upgrading. Register now
+validates it before creating the user, so a bad value no longer leaves an account behind.
+
+### Unauthorized actions and getters answer 403
+
+Calling an action or getter that exists but whose `canSee` denies the user was meant to
+answer 403, but always answered 404: the existence check only searched the ones the user
+could already see. It now answers 403. Unknown keys, and show actions or getters called on
+index (and vice versa), still answer 404.
+
+Each case now carries its own message:
+
+- 403: `You don't have permission to run this action.` / `You don't have permission to run this getter.`
+- 404: `Action not found.` / `Getter not found.`
+
+These replace the shared `Action does not exists or you don't have enough permissions to perform it.`
+and its getter twin.
+
 ### `setPrefix()` only prefixes the repository it is called on
 
 `PostRepository::setPrefix('api/v1')` also wrote the shared `Repository::$prefix`,
@@ -18,7 +251,6 @@ with `prefix()`.
 If you relied on one `setPrefix()` call moving every repository, call it on each
 repository you want prefixed, or declare `public static $prefix` on them (or on a
 shared base repository they extend).
-||||||| 57e9f145
 
 ### `DeletesFields::deleteFields()` is typed
 

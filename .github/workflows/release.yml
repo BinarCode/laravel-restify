@@ -43,7 +43,7 @@ jobs:
 
             - name: Setup PHP
               if: steps.released.outputs.skip != 'true'
-              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: 8.4
                   extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
@@ -81,8 +81,15 @@ jobs:
                   MINOR=${MINOR:-0}
                   PATCH=${PATCH:-0}
 
-                  # Increment patch version for every merge
-                  PATCH=$((PATCH + 1))
+                  # Increment patch version for every merge, or the minor one when the commit
+                  # subject carries [release:minor]. A revert of such a commit stays a patch.
+                  SUBJECT=$(git log -1 --format=%s "$GITHUB_SHA")
+                  if [[ "$SUBJECT" == *'[release:minor]'* && "$SUBJECT" != Revert* ]]; then
+                      MINOR=$((MINOR + 1))
+                      PATCH=0
+                  else
+                      PATCH=$((PATCH + 1))
+                  fi
 
                   # Create new version
                   NEW_VERSION="$MAJOR.$MINOR.$PATCH"

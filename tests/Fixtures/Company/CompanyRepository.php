@@ -10,8 +10,10 @@ use Binaryk\LaravelRestify\Tests\Fixtures\Label\EnumKeyedLabelRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\Label\LabelRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\Label\StringableKeyedLabelRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\Role\RoleRepository;
+use Binaryk\LaravelRestify\Tests\Fixtures\User\EagerPostsUserRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\IntegerKeyedUserRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\StaffRepository;
+use Binaryk\LaravelRestify\Tests\Fixtures\User\TrashableUserRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\UserRepository;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Collection;
@@ -19,6 +21,15 @@ use Illuminate\Support\Collection;
 class CompanyRepository extends Repository
 {
     public static $model = Company::class;
+
+    public static function mainQuery(RestifyRequest $request, $query)
+    {
+        if (isset($_SERVER['restify.company.mainQueryCallback']) && is_callable($_SERVER['restify.company.mainQueryCallback'])) {
+            return call_user_func($_SERVER['restify.company.mainQueryCallback'], $query);
+        }
+
+        return $query;
+    }
 
     public static function include(): array
     {
@@ -39,6 +50,10 @@ class CompanyRepository extends Repository
             'roles' => BelongsToMany::make('roles', RoleRepository::class),
 
             'staff' => BelongsToMany::make('staff', StaffRepository::class),
+
+            'trashableStaff' => BelongsToMany::make('trashableStaff', TrashableUserRepository::class),
+
+            'eagerStaff' => BelongsToMany::make('eagerStaff', EagerPostsUserRepository::class),
 
             'labels' => BelongsToMany::make('labels', LabelRepository::class),
 
