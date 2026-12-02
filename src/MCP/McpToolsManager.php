@@ -374,7 +374,7 @@ class McpToolsManager
             ->first();
 
         if (! $tool) {
-            throw new \InvalidArgumentException("Operation '{$operationType}' not found for repository '{$repositoryKey}'");
+            throw $this->operationNotFound($repositoryKey, $operationTypeEnum, $operationType, $operationName);
         }
 
         // Check permission
@@ -430,7 +430,7 @@ class McpToolsManager
             ->first();
 
         if (! $tool) {
-            throw new \InvalidArgumentException("Operation '{$operationType}' not found for repository '{$repositoryKey}'");
+            throw $this->operationNotFound($repositoryKey, $operationTypeEnum, $operationType, $operationName);
         }
 
         // Check permission before executing
@@ -492,5 +492,36 @@ class McpToolsManager
         $validTypes = implode(', ', array_map(fn (OperationTypeEnum $case): string => $case->name, OperationTypeEnum::cases()));
 
         throw new \InvalidArgumentException("Unknown operation_type \"{$operationType}\". Valid operation types: {$validTypes}. Use operation_type \"action\" or \"getter\" with operation_name \"<uriKey>\" for repository actions and getters.");
+    }
+
+    /**
+     * Build the error for an operation the repository does not have. An unknown action
+     * or getter name lists the names of that kind the caller is allowed to use.
+     */
+    private function operationNotFound(string $repositoryKey, OperationTypeEnum $operationTypeEnum, string $operationType, ?string $operationName): \InvalidArgumentException
+    {
+        if (! $operationName || ! in_array($operationTypeEnum, [OperationTypeEnum::action, OperationTypeEnum::getter], true)) {
+            return new \InvalidArgumentException("Operation '{$operationType}' not found for repository '{$repositoryKey}'");
+        }
+
+        $kind = $operationTypeEnum->name;
+
+        $names = $this->repository($repositoryKey)
+            ->where('type', $operationTypeEnum)
+            ->map(function (mixed $tool) use ($kind): ?string {
+                $operation = is_array($tool) ? ($tool[$kind] ?? null) : null;
+
+                if (! $operation instanceof Action && ! $operation instanceof Getter) {
+                    return null;
+                }
+
+                return is_object($tool['instance']) && $this->canUse($tool['instance']) ? $operation->uriKey() : null;
+            })
+            ->filter()
+            ->values();
+
+        $validNames = $names->isEmpty() ? 'none available to you' : $names->implode(', ');
+
+        return new \InvalidArgumentException("Unknown {$kind} \"{$operationName}\" on \"{$repositoryKey}\". Valid {$kind} names: {$validNames}.");
     }
 }
