@@ -349,13 +349,7 @@ class McpToolsManager
      */
     public function getOperationDetails(string $repositoryKey, string $operationType, ?string $operationName = null): array
     {
-        // Convert string operation type to enum
-        $operationTypeEnum = OperationTypeEnum::{$operationType};
-
-        // Check if repository has MCP tools
-        if ($this->repository($repositoryKey)->isEmpty()) {
-            throw new \InvalidArgumentException("Repository '{$repositoryKey}' does not have MCP tools enabled. Add the HasMcpTools trait to enable MCP support.");
-        }
+        $operationTypeEnum = $this->resolveOperationType($repositoryKey, $operationType, $operationName);
 
         // Find the tool
         $tool = $this->repository($repositoryKey)
@@ -406,13 +400,7 @@ class McpToolsManager
      */
     public function executeOperation(string $repositoryKey, string $operationType, ?string $operationName, array $parameters): Response|ResponseFactory
     {
-        // Convert string operation type to enum
-        $operationTypeEnum = OperationTypeEnum::{$operationType};
-
-        // Check if repository has MCP tools
-        if ($this->repository($repositoryKey)->isEmpty()) {
-            throw new \InvalidArgumentException("Repository '{$repositoryKey}' does not have MCP tools enabled. Add the HasMcpTools trait to enable MCP support.");
-        }
+        $operationTypeEnum = $this->resolveOperationType($repositoryKey, $operationType, $operationName);
 
         // Find the tool
         $tool = $this->repository($repositoryKey)
@@ -458,5 +446,51 @@ class McpToolsManager
         }
 
         return $tool['instance']->handle(new Request($parameters));
+    }
+
+    /**
+     * Validate the repository, operation type and operation name an agent sent,
+     * so a bad value becomes a clear InvalidArgumentException instead of an \Error.
+     */
+    private function resolveOperationType(string $repositoryKey, string $operationType, ?string $operationName): OperationTypeEnum
+    {
+        $tools = $this->repository($repositoryKey);
+
+        if ($tools->isEmpty()) {
+            throw new \InvalidArgumentException("Repository '{$repositoryKey}' does not have MCP tools enabled. Add the HasMcpTools trait to enable MCP support.");
+        }
+
+        $validTypes = collect(OperationTypeEnum::cases())
+            ->reject(fn (OperationTypeEnum $type): bool => in_array($type, [OperationTypeEnum::custom, OperationTypeEnum::wrapper], true))
+            ->filter(fn (OperationTypeEnum $type): bool => $tools->contains('type', $type));
+        $operationTypeEnum = $validTypes->first(fn (OperationTypeEnum $type): bool => $type->name === $operationType);
+
+        if (! $operationTypeEnum) {
+            $validNames = $validTypes->map(fn (OperationTypeEnum $type): string => $type->name)->implode(', ');
+
+            throw new \InvalidArgumentException("Unknown operation_type '{$operationType}' for repository '{$repositoryKey}'. Valid operation_type values: {$validNames}.");
+        }
+
+        if (! $operationName || ! in_array($operationTypeEnum, [OperationTypeEnum::action, OperationTypeEnum::getter], true)) {
+            return $operationTypeEnum;
+        }
+
+        $typeTools = $tools->where('type', $operationTypeEnum);
+        $uriKey = fn (mixed $tool): ?string => is_array($tool) && ($tool[$operationType] instanceof Action || $tool[$operationType] instanceof Getter) ? $tool[$operationType]->uriKey() : null;
+
+        // A name that exists but is denied falls through to the authorization check.
+        if ($typeTools->map($uriKey)->contains($operationName)) {
+            return $operationTypeEnum;
+        }
+
+        $names = $typeTools
+            ->filter(fn (mixed $tool): bool => is_array($tool) && $tool['instance'] instanceof Tool && $this->canUse($tool['instance']))
+            ->map($uriKey)
+            ->filter()
+            ->values();
+
+        $validNames = $names->isEmpty() ? 'none available to you' : $names->implode(', ');
+
+        throw new \InvalidArgumentException("Unknown {$operationType} '{$operationName}' for repository '{$repositoryKey}'. Valid {$operationType} names: {$validNames}.");
     }
 }

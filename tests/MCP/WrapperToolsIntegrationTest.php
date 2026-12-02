@@ -691,9 +691,10 @@ class WrapperToolsIntegrationTest extends IntegrationTestCase
 
         $resultContent = json_decode($response->json()['result']['content'][0]['text'], true);
 
-        // Should return error about operation not found (because it's not discovered when mcpAllowsStore is false)
+        // Store is not discovered when mcpAllowsStore is false, so it is not a valid operation_type here
         $this->assertArrayHasKey('error', $resultContent);
-        $this->assertStringContainsString("Operation 'store' not found", $resultContent['error']);
+        $this->assertSame("Unknown operation_type 'store' for repository 'test-permissions-posts'. Valid operation_type values: index.", $resultContent['error']);
+        $this->assertSame('INVALID_OPERATION', $resultContent['code']);
     }
 
     public function test_discover_repositories_returns_structured_content_matching_text(): void
