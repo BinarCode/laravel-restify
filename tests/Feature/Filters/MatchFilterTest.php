@@ -142,6 +142,44 @@ class MatchFilterTest extends IntegrationTestCase
             ->assertJsonCount(1, 'data');
     }
 
+    public function test_json_api_negated_match_with_falsy_value(): void
+    {
+        User::factory()->create(['name' => '0', 'active' => false]);
+        User::factory(2)->create(['active' => true]);
+
+        UserRepository::$match = [
+            'active' => RestifySearchable::MATCH_INTEGER,
+            'name' => RestifySearchable::MATCH_TEXT,
+        ];
+
+        $this->getJson(UserRepository::route(query: ['-active' => '0']))
+            ->assertJsonCount(2, 'data');
+
+        $this->getJson(UserRepository::route(query: ['filter[-active]' => '0']))
+            ->assertJsonCount(2, 'data');
+
+        $this->getJson(UserRepository::route(query: ['filter[active]' => '0']))
+            ->assertJsonCount(1, 'data');
+
+        $this->getJson(UserRepository::route(query: ['filter[-name]' => '0']))
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+    }
+
+    public function test_scalar_filter_input_does_not_negate_matches(): void
+    {
+        User::factory()->create(['active' => false]);
+        User::factory(2)->create(['active' => true]);
+
+        UserRepository::$match = [
+            'active' => RestifySearchable::MATCH_INTEGER,
+        ];
+
+        $this->getJson(UserRepository::route(query: ['filter' => 'active', 'active' => '1']))
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+    }
+
     public function test_can_match_array(): void
     {
         User::factory(4)->create();
