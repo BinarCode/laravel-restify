@@ -39,7 +39,7 @@ class RestifyHandlerTest extends IntegrationTestCase
 
         $response = $this->getJson(Restify::path('a-repository-that-does-not-exist'));
 
-        $response->assertInternalServerError()
+        $response->assertNotFound()
             ->assertJsonMissingPath('restify-solution');
 
         OpenAI::assertNothingSent();

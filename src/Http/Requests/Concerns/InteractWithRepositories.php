@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\Http\Requests\Concerns;
 
 use Binaryk\LaravelRestify\Exceptions\RepositoryException;
+use Binaryk\LaravelRestify\Exceptions\RepositoryNotFoundException;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
 use Binaryk\LaravelRestify\Repositories\RepositoryInstance;
@@ -60,6 +61,8 @@ trait InteractWithRepositories
             return $repository;
         } catch (RepositoryException $e) {
             abort($e->getCode() ?: JsonResponse::HTTP_BAD_REQUEST, $e->getMessage());
+        } catch (RepositoryNotFoundException $e) {
+            abort(JsonResponse::HTTP_NOT_FOUND, $e->getMessage());
         }
     }
 
