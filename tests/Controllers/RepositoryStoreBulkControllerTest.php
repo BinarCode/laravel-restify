@@ -26,6 +26,17 @@ class RepositoryStoreBulkControllerTest extends IntegrationTestCase
             ->assertStatus(422);
     }
 
+    public function test_bulk_validation_uses_the_field_custom_messages(): void
+    {
+        $response = $this->postJson(PostRepository::route('bulk'), [
+            ['title' => 'First post.'],
+            ['title' => null],
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('1.title');
+
+        $this->assertSame('This field is required', $response->json('errors')['1.title'][0]);
+    }
+
     public function test_unauthorized_store_bulk(): void
     {
         $_SERVER['restify.post.storeBulk'] = false;

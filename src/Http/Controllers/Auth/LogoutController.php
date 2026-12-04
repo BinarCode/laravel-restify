@@ -5,6 +5,7 @@ namespace Binaryk\LaravelRestify\Http\Controllers\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class LogoutController extends Controller
 {
@@ -12,11 +13,11 @@ class LogoutController extends Controller
     {
         $user = Auth::user();
 
-        if ($user && method_exists($user, 'currentAccessToken')) {
-            $user->currentAccessToken()->delete();
-        }
+        $token = $user && method_exists($user, 'currentAccessToken') ? $user->currentAccessToken() : null;
 
-        Auth::logout();
+        if ($token instanceof PersonalAccessToken) {
+            $token->delete();
+        }
 
         return response()->json([
             'message' => 'Successfully logged out.',
