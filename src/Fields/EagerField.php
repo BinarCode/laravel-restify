@@ -100,7 +100,7 @@ class EagerField extends Field
 
             abort(
                 403,
-                "You are not authorized to see the [{$class}] relationship from the {$field} field from the {$field} field. Check the [show] method from the [$policy]"
+                "You are not authorized to see the [{$class}] relationship from the {$field} field. Check the [show] method from the [$policy]"
             );
         }
 
