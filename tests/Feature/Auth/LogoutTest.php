@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\SanctumServiceProvider;
+use Laravel\Sanctum\TransientToken;
 use PHPUnit\Framework\Attributes\Test;
 
 class LogoutTest extends IntegrationTestCase
@@ -46,6 +47,20 @@ class LogoutTest extends IntegrationTestCase
             ->assertJsonPath('message', 'Successfully logged out.');
 
         $this->assertDatabaseMissing(PersonalAccessToken::class, ['id' => $laptop->accessToken->getKey()]);
+        $this->assertDatabaseCount(PersonalAccessToken::class, 1);
+    }
+
+    #[Test]
+    public function a_cookie_authenticated_request_logs_out_without_a_token_to_revoke(): void
+    {
+        $user = SanctumUser::query()->create(['name' => 'Known', 'email' => 'known@example.com', 'password' => Hash::make('password')]);
+        $user->createToken('phone');
+
+        $this->actingAs($user->withAccessToken(new TransientToken), 'sanctum')
+            ->postJson('auth/logout')
+            ->assertOk()
+            ->assertJsonPath('message', 'Successfully logged out.');
+
         $this->assertDatabaseCount(PersonalAccessToken::class, 1);
     }
 
