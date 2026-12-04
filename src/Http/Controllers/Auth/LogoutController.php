@@ -16,8 +16,6 @@ class LogoutController extends Controller
             $user->currentAccessToken()->delete();
         }
 
-        Auth::logout();
-
         return response()->json([
             'message' => 'Successfully logged out.',
         ]);
