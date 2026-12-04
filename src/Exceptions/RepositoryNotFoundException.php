@@ -2,9 +2,9 @@
 
 namespace Binaryk\LaravelRestify\Exceptions;
 
-use RuntimeException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class RepositoryNotFoundException extends RuntimeException
+class RepositoryNotFoundException extends NotFoundHttpException
 {
     public static function make(string $class): self
     {

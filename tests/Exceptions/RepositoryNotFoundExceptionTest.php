@@ -7,6 +7,7 @@ namespace Binaryk\LaravelRestify\Tests\Exceptions;
 use Binaryk\LaravelRestify\Exceptions\RepositoryNotFoundException;
 use Binaryk\LaravelRestify\Restify;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use PHPUnit\Framework\Attributes\Test;
 
 class RepositoryNotFoundExceptionTest extends IntegrationTestCase
@@ -21,6 +22,18 @@ class RepositoryNotFoundExceptionTest extends IntegrationTestCase
             ->assertJson([
                 'message' => 'Repository a-repository-that-does-not-exist not found.',
             ]);
+    }
+
+    #[Test]
+    public function an_application_can_render_the_exception_its_own_way(): void
+    {
+        $this->app->make(ExceptionHandler::class)->renderable(
+            fn (RepositoryNotFoundException $e) => response()->json(['message' => 'Not here.'], 404)
+        );
+
+        $this->getJson(Restify::path('a-repository-that-does-not-exist'))
+            ->assertNotFound()
+            ->assertExactJson(['message' => 'Not here.']);
     }
 
     #[Test]
