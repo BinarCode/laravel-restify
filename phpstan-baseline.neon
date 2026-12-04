@@ -15284,3 +15284,21 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/helpers.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Filters/SearchablesCollection.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
