@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://laravel-restify.com/sitemap.xml
+Sitemap: https://laravel-restify.com/rust/sitemap.xml
