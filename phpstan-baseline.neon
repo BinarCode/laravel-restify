@@ -11875,7 +11875,7 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Binary operation "\." between ''\*'' and mixed results in an error\.$#'
+			message: '#^Binary operation "\." between ''\*\.'' and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 2
 			path: src/Repositories/Repository.php

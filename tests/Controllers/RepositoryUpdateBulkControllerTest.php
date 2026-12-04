@@ -50,6 +50,19 @@ class RepositoryUpdateBulkControllerTest extends IntegrationTestCase
     }
 
     #[Test]
+    public function a_row_failing_a_field_rule_gets_the_field_custom_message(): void
+    {
+        $post = Post::factory()->create(['user_id' => 1, 'title' => 'Original']);
+
+        $response = $this->postJson(PostRepository::route('bulk/update'), [
+            ['id' => $post->id, 'title' => null],
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('0.title');
+
+        $this->assertSame('This field is required', $response->json('errors')['0.title'][0]);
+    }
+
+    #[Test]
     #[TestWith([false], 'matching integers')]
     #[TestWith([true], "'3' vs 3")]
     public function duplicate_ids_in_the_same_payload_are_rejected(bool $secondIdAsString): void
