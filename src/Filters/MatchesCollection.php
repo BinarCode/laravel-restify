@@ -95,7 +95,7 @@ class MatchesCollection extends Collection
                 $filter->negate();
             }
 
-            if (data_get($request->input('filter'), '-'.$filter->getColumn())) {
+            if ($request->has('filter.-'.$filter->getColumn())) {
                 $filter->negate();
             }
 
