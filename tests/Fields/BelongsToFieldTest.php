@@ -71,7 +71,10 @@ class BelongsToFieldTest extends IntegrationTestCase
         ]), function ($post) {
             $this->getJson(PostWithUserRepository::route($post, query: [
                 'related' => 'user',
-            ]))->assertForbidden();
+            ]))->assertForbidden()->assertJsonPath(
+                'message',
+                'You are not authorized to see the ['.User::class.'] relationship from the BelongsTo field. Check the [show] method from the ['.UserPolicy::class.']'
+            );
         });
     }
 
