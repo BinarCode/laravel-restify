@@ -660,7 +660,7 @@ parameters:
 		-
 			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
 			identifier: method.notFound
-			count: 2
+			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
@@ -814,24 +814,6 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Parameter \#1 \$table of static method Illuminate\\Support\\Facades\\Schema\:\:getColumnListing\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$table of static method Illuminate\\Support\\Facades\\Schema\:\:getColumnType\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$table of static method Illuminate\\Support\\Facades\\Schema\:\:hasTable\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
 			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -910,20 +892,8 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Part \$structure \(non\-empty\-array\|float\|int\<min, \-1\>\|int\<1, max\>\|non\-falsy\-string\|true\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 2
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
 			message: '#^Part \$tableName \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:\$chosenStructure \(string\) does not accept array\|float\|int\<min, \-1\>\|int\<1, max\>\|string\|true\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
 
@@ -1414,18 +1384,6 @@ parameters:
 			path: src/Commands/RepositoryCommand.php
 
 		-
-			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset ''depth'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: src/Commands/RepositoryCommand.php
-
-		-
 			message: '#^Cannot access offset ''imports'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 3
@@ -1578,12 +1536,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRelatedModel\(\) has parameter \$modelName with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRepositoriesInPath\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Commands/RepositoryCommand.php
 
@@ -1744,12 +1696,6 @@ parameters:
 			path: src/Commands/RepositoryCommand.php
 
 		-
-			message: '#^Parameter \#1 \$array of function usort expects TArray of array, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
 			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 5
@@ -1758,7 +1704,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$class of function class_exists expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 3
+			count: 2
 			path: src/Commands/RepositoryCommand.php
 
 		-
@@ -1789,18 +1735,6 @@ parameters:
 			message: '#^Parameter \#1 \$subject of static method Illuminate\\Support\\Str\:\:beforeLast\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$table of static method Illuminate\\Support\\Facades\\Schema\:\:getColumnListing\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$table of static method Illuminate\\Support\\Facades\\Schema\:\:hasTable\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Commands/RepositoryCommand.php
 
 		-
@@ -2134,12 +2068,6 @@ parameters:
 			path: src/Contracts/RestifySearchable.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Contracts\\RestifySearchable\:\:withs\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Contracts/RestifySearchable.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Contracts\\Sanctumable\:\:createToken\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -2377,12 +2305,6 @@ parameters:
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:filter\(\) expects \(callable\(TValue, TKey\)\: bool\)\|null, Closure\(mixed\)\: \(bool\|TValue\) given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/Eager/RelatedCollection.php
-
-		-
-			message: '#^Parameter \#2 \$callback of function tap expects \(callable\(mixed\)\: mixed\)\|null, Closure\(Binaryk\\LaravelRestify\\Eager\\Related\)\: void given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Eager/RelatedCollection.php
 
 		-
@@ -2755,12 +2677,6 @@ parameters:
 			message: '#^Parameter \#1 \$column of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:where\(\) expects array\<int\|string, mixed\>\|\(Closure\(Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\)\: mixed\)\|Illuminate\\Contracts\\Database\\Query\\Expression\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Parameter \#1 \$entry of method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:extractColumn\(\) expects Binaryk\\LaravelRestify\\Filters\\SearchableFilter\|string, TValue given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/Fields/BelongsTo.php
 
 		-
@@ -3898,12 +3814,6 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Cannot access property \$attribute on TValue of mixed\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Cannot access property \$attribute on mixed\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -3916,56 +3826,14 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Cannot call method resolve\(\) on TValue of mixed\.$#'
-			identifier: method.nonObject
-			count: 1
+			message: '#^Instanceof between TValue of Binaryk\\LaravelRestify\\Fields\\Field \= Binaryk\\LaravelRestify\\Fields\\Field and Binaryk\\LaravelRestify\\Fields\\Field will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Instanceof between TValue of mixed and Binaryk\\LaravelRestify\\Fields\\MorphToMany will always evaluate to false\.$#'
+			message: '#^Instanceof between TValue of Binaryk\\LaravelRestify\\Fields\\Field \= Binaryk\\LaravelRestify\\Fields\\Field and Binaryk\\LaravelRestify\\Fields\\MorphToMany will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:areFiles\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:authorized\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:authorizedPatch\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:authorizedStore\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:authorizedUpdate\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:authorizedUpdateBulk\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:filterForManyToManyRelations\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -3988,26 +3856,8 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forBelongsTo\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forEager\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forIndex\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forIndex\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -4018,20 +3868,8 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forMcpIndex\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forShow\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forShow\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -4042,20 +3880,8 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forStore\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forStoreBulk\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forStoreBulk\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -4066,20 +3892,8 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forUpdate\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forUpdateBulk\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forUpdateBulk\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -4090,38 +3904,14 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:inList\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:inRequest\(\) has parameter \$row with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:inRequest\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:resolve\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:resolve\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:setRepository\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -4138,51 +3928,15 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withActions\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withoutActions\(\) has parameter \$repository with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withoutActions\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: bool given\.$#'
-			identifier: argument.type
-			count: 7
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:each\(\) expects callable\(TValue, TKey\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Fields\\Field given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:filter\(\) expects \(callable\(TValue, TKey\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: bool given\.$#'
-			identifier: argument.type
-			count: 12
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:filter\(\) expects \(callable\(TValue, TKey\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\OrganicField\)\: mixed given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\) \= \(int\|string\),TValue of Binaryk\\LaravelRestify\\Fields\\Field \= Binaryk\\LaravelRestify\\Fields\\Field\>\:\:filter\(\) expects \(callable\(TValue, TKey\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\OrganicField\)\: mixed given\.$#'
 			identifier: argument.type
 			count: 5
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:reject\(\) expects bool\|\(callable\(TValue, TKey\)\: bool\)\|TValue, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: bool given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Fields/FieldCollection.php
 
 		-
@@ -4444,12 +4198,6 @@ parameters:
 			path: src/Fields/File.php
 
 		-
-			message: '#^Cannot call method map\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:__construct\(\) has parameter \$relation with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -4488,12 +4236,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$attribute of method Binaryk\\LaravelRestify\\Fields\\EagerField\:\:__construct\(\) expects \(callable\(\)\: mixed\)\|string\|null, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$value \(\(callable\(\)\: mixed\)\|string\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Fields/HasMany.php
 
@@ -5491,12 +5233,6 @@ parameters:
 			path: src/Filters/RelatedDto.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:makeTree\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:makeTreeForChild\(\) has parameter \$base with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -5829,12 +5565,6 @@ parameters:
 		-
 			message: '#^Cannot call method syncDirection\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:apply\(\) has parameter \$builder with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/SortCollection.php
 
@@ -6379,12 +6109,6 @@ parameters:
 			path: src/Getters/Getter.php
 
 		-
-			message: '#^Parameter \#2 \$callback of function tap expects \(callable\(Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation\)\: mixed\)\|null, Closure\(Illuminate\\Database\\Eloquent\\Builder\)\: void given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$action type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -6439,12 +6163,6 @@ parameters:
 			path: src/Http/Controllers/Auth/LoginController.php
 
 		-
-			message: '#^Cannot call method delete\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/Auth/LogoutController.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\Auth\\LogoutController\:\:__invoke\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6497,12 +6215,6 @@ parameters:
 			identifier: argument.type
 			count: 3
 			path: src/Http/Controllers/Auth/VerifyController.php
-
-		-
-			message: '#^Instanceof between Binaryk\\LaravelRestify\\Contracts\\Deletable&Binaryk\\LaravelRestify\\Fields\\Field and Binaryk\\LaravelRestify\\Contracts\\Deletable will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Http/Controllers/Concerns/DeletesFields.php
 
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\FieldDestroyController\:\:__invoke\(\) has no return type specified\.$#'
@@ -6577,19 +6289,7 @@ parameters:
 			path: src/Http/Controllers/ProfileController.php
 
 		-
-			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:with\(\) expects array\<array\|\(Closure\(Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\)\: mixed\)\|string\>\|string, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Http/Controllers/ProfileController.php
-
-		-
 			message: '#^Parameter \#1 \$repositoryId of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelQuery\(\) expects string\|null, int\|string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/ProfileController.php
-
-		-
-			message: '#^Parameter \#2 \$query of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:showQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/ProfileController.php
@@ -6688,12 +6388,6 @@ parameters:
 			path: src/Http/Controllers/RepositoryAttachController.php
 
 		-
-			message: '#^Parameter \#1 \$repositoryIds of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelsQuery\(\) expects list\<int\|string\>, array\<int, int\|string\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RepositoryDestroyBulkController.php
-
-		-
 			message: '#^Parameter \#2 \$ids of method Illuminate\\Database\\Eloquent\\ModelNotFoundException\<Illuminate\\Database\\Eloquent\\Model\>\:\:setModel\(\) expects array\<int, int\|string\>\|int\|string, list\<int\|string\|null\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -6708,30 +6402,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDestroyController\:\:__invoke\(\) should return Symfony\\Component\\HttpFoundation\\Response but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Http/Controllers/RepositoryDestroyController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDestroyController\:\:deleteFields\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryDestroyController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDestroyController\:\:deleteFields\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RepositoryDestroyController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Binaryk\\LaravelRestify\\Contracts\\Deletable\>\:\:filter\(\) expects \(callable\(Binaryk\\LaravelRestify\\Contracts\\Deletable, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: true given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RepositoryDestroyController.php
-
-		-
-			message: '#^Parameter \#1 \$model of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:repositoryWith\(\) expects Illuminate\\Database\\Eloquent\\Model, mixed given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/RepositoryDestroyController.php
 
@@ -6796,18 +6466,6 @@ parameters:
 			path: src/Http/Controllers/RepositoryShowController.php
 
 		-
-			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:with\(\) expects array\<array\|\(Closure\(Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\)\: mixed\)\|string\>\|string, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Http/Controllers/RepositoryShowController.php
-
-		-
-			message: '#^Parameter \#2 \$query of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:showQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RepositoryShowController.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryStoreBulkController\:\:__invoke\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6848,12 +6506,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 2
 			path: src/Http/Controllers/RepositorySyncController.php
-
-		-
-			message: '#^Parameter \#1 \$repositoryIds of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelsQuery\(\) expects list\<int\|string\>, array\<int, int\|string\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RepositoryUpdateBulkController.php
 
 		-
 			message: '#^Parameter \#2 \$ids of method Illuminate\\Database\\Eloquent\\ModelNotFoundException\<Illuminate\\Database\\Eloquent\\Model\>\:\:setModel\(\) expects array\<int, int\|string\>\|int\|string, list\<int\|string\|null\> given\.$#'
@@ -6989,12 +6641,6 @@ parameters:
 
 		-
 			message: '#^Cannot access offset ''meta'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Cannot access offset mixed on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
@@ -7222,12 +6868,6 @@ parameters:
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Database\\Eloquent\\Model\:\:relationLoaded\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
 			message: '#^Parameter \#1 \$string of function strtoupper expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7308,12 +6948,6 @@ parameters:
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$meta type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$relationships has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
@@ -7462,12 +7096,6 @@ parameters:
 			path: src/Http/Middleware/RestifySanctumAuthenticate.php
 
 		-
-			message: '#^Cannot call method contains\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
 			message: '#^Cannot call method first\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -7480,20 +7108,8 @@ parameters:
 			path: src/Http/Requests/ActionRequest.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:actionExists\(\) should return bool but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:availableActions\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:builder\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Http/Requests/ActionRequest.php
 
@@ -7522,19 +7138,7 @@ parameters:
 			path: src/Http/Requests/ActionRequest.php
 
 		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:availableGetters\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:builder\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/Http/Requests/GetterRequest.php
@@ -8098,12 +7702,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAccepted\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAccepted\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -8128,20 +7726,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateActiveUrl\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateActiveUrl\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAfter\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8152,56 +7738,14 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAfterOrEqual\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAfterOrEqual\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 2
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAlpha\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAlphaDash\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAlphaNum\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateArray\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAscii\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAscii\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBail\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8212,21 +7756,9 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBefore\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBefore\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBeforeOrEqual\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -8236,26 +7768,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBoolean\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateConfirmed\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateConfirmed\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateContains\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8266,27 +7780,9 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDate\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDateEquals\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDateEquals\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDateFormat\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -8296,20 +7792,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDecimal\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDecimal\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDeclined\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8320,20 +7804,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDeclinedIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDeclinedIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDifferent\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8344,20 +7816,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDigits\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDigits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDigitsBetween\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8368,20 +7828,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDimensions\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDimensions\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDistinct\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8392,21 +7840,9 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntContain\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntContain\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntEndWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -8416,27 +7852,9 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntStartWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntStartWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateEmail\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateEndsWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -8446,20 +7864,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExclude\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExclude\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8470,20 +7876,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeUnless\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8494,20 +7888,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeWithout\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeWithout\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExists\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8518,26 +7900,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExtensions\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExtensions\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateFile\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateFilled\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8548,20 +7912,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateGt\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateGt\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateGte\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8572,26 +7924,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateHexColor\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateHexColor\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateImage\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInArray\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8602,50 +7936,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInArrayKeys\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInArrayKeys\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInteger\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateIp\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateIpv4\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateIpv6\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateJson\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateList\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8656,20 +7948,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLowercase\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLowercase\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLt\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8680,26 +7960,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLte\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLte\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMacAddress\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMaxDigits\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8710,32 +7972,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMimes\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMimetypes\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMinDigits\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMinDigits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissing\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8746,20 +7984,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingUnless\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8770,20 +7996,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingWithAll\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8794,20 +8008,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNotIn\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNotIn\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNotRegex\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8818,32 +8020,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNullable\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNumeric\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresent\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresent\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8854,20 +8032,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentUnless\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8878,20 +8044,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentWithAll\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentWithAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibited\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8902,20 +8056,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIfAccepted\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8926,20 +8068,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIfDeclined\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIfDeclined\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedUnless\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8950,32 +8080,14 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibits\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRegex\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRegex\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -8992,20 +8104,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredArrayKeys\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredArrayKeys\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9016,20 +8116,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIfAccepted\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIfAccepted\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIfDeclined\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9040,20 +8128,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredUnless\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9064,20 +8140,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithAll\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithout\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9088,20 +8152,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithoutAll\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithoutAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateSame\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9112,20 +8164,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateSometimes\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateSometimes\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateStartsWith\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9136,56 +8176,14 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateString\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateTimezone\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUlid\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUnique\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUnique\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUppercase\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUppercase\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUrl\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUuid\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -9304,12 +8302,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
-			identifier: argument.type
-			count: 9
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Parameter \#2 \$attribute of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRules\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9382,12 +8374,6 @@ parameters:
 			'''
 			identifier: parameter.deprecatedInterface
 			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Part \$parameters\[0\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 7
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -9987,7 +8973,7 @@ parameters:
 		-
 			message: '#^Cannot call method isWrite\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 4
+			count: 3
 			path: src/MCP/McpToolsManager.php
 
 		-
@@ -10060,12 +9046,6 @@ parameters:
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(array\)\: bool given\.$#'
 			identifier: argument.type
 			count: 4
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{name\: string, label\: mixed, description\: mixed, model\: string, operations\: array\<mixed\>, actions_count\: int\<0, max\>, getters_count\: int\<0, max\>\}, Closure\(Illuminate\\Support\\Collection, string\)\: array\{name\: string, label\: mixed, description\: mixed, model\: string, operations\: array\<mixed\>, actions_count\: int\<0, max\>, getters_count\: int\<0, max\>\} given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
@@ -11871,13 +10851,19 @@ parameters:
 		-
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
-			count: 5
+			count: 2
+			path: src/Repositories/Repository.php
+
+		-
+			message: '#^Binary operation "\." between ''\*\.'' and \(callable\(\)\: mixed\)\|string\|null results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
 			path: src/Repositories/Repository.php
 
 		-
 			message: '#^Binary operation "\." between ''\*\.'' and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
-			count: 2
+			count: 1
 			path: src/Repositories/Repository.php
 
 		-
@@ -11887,15 +10873,27 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
+			message: '#^Binary operation "\." between \(callable\(\)\: mixed\)\|string\|null and ''\.'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: src/Repositories/Repository.php
+
+		-
 			message: '#^Binary operation "\." between mixed and ''\.'' results in an error\.$#'
 			identifier: binaryOp.invalid
-			count: 3
+			count: 2
+			path: src/Repositories/Repository.php
+
+		-
+			message: '#^Binary operation "\." between mixed and \(int\|string\) results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
 			path: src/Repositories/Repository.php
 
 		-
 			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
-			count: 6
+			count: 3
 			path: src/Repositories/Repository.php
 
 		-
@@ -12010,12 +11008,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Cannot access offset int\|string on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Cannot access property \$attachCallback on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -12024,7 +11016,7 @@ parameters:
 		-
 			message: '#^Cannot access property \$attribute on mixed\.$#'
 			identifier: property.nonObject
-			count: 6
+			count: 3
 			path: src/Repositories/Repository.php
 
 		-
@@ -12036,7 +11028,7 @@ parameters:
 		-
 			message: '#^Cannot access property \$messages on mixed\.$#'
 			identifier: property.nonObject
-			count: 5
+			count: 2
 			path: src/Repositories/Repository.php
 
 		-
@@ -12083,12 +11075,6 @@ parameters:
 
 		-
 			message: '#^Cannot call method delete\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Cannot call method eval\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Repositories/Repository.php
@@ -12490,12 +11476,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToAttach\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToAttach\(\) has parameter \$model with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -12514,12 +11494,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToDetach\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToDetach\(\) has parameter \$model with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -12528,12 +11502,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToSync\(\) has parameter \$keys with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:authorizeToSync\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Repositories/Repository.php
 
@@ -12628,12 +11596,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:collectFields\(\) return type with generic class Binaryk\\LaravelRestify\\Fields\\FieldCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:collectFilters\(\) has parameter \$type with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -12677,12 +11639,6 @@ parameters:
 
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:collectSorts\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:collectWiths\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/Repositories/Repository.php
@@ -12960,18 +11916,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:isPublic\(\) should return bool but returns array\|bool\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:lazyLoadedFieldsRelationship\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:mainQuery\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Repositories/Repository.php
 
@@ -13576,32 +12520,8 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:withs\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^PHPDoc tag @param for parameter \$action with type Binaryk\\LaravelRestify\\Actions\\Action is incompatible with native type string\.$#'
 			identifier: parameter.phpDocType
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$abilities of static method Illuminate\\Support\\Facades\\Gate\:\:check\(\) expects iterable\|string\|UnitEnum, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_keys expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_unique expects an array of values castable to string, array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Repositories/Repository.php
 
@@ -13612,49 +12532,19 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Binaryk\\LaravelRestify\\Fields\\Field\>\:\:filter\(\) expects \(callable\(Binaryk\\LaravelRestify\\Fields\\Field, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Repositories/Repository.php
+
+		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Fields\\Field given\.$#'
 			identifier: argument.type
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: mixed given\.$#'
-			identifier: argument.type
-			count: 5
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: void given\.$#'
-			identifier: argument.type
-			count: 4
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: bool given\.$#'
-			identifier: argument.type
-			count: 7
+			count: 1
 			path: src/Repositories/Repository.php
 
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: \(string\|null\), Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: \(string\|null\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: Binaryk\\LaravelRestify\\Filters\\SearchableFilter, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Filters\\SearchableFilter given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: Binaryk\\LaravelRestify\\Filters\\SortableFilter, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Filters\\SortableFilter given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Repositories/Repository.php
@@ -13674,25 +12564,13 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: mixed given\.$#'
 			identifier: argument.type
-			count: 5
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:mapWithKeys\(\) expects callable\(mixed, int\|string\)\: array\<array\>, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: non\-empty\-array\<mixed, array\> given\.$#'
-			identifier: argument.type
-			count: 2
+			count: 3
 			path: src/Repositories/Repository.php
 
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:mapWithKeys\(\) expects callable\(mixed, int\|string\)\: array\<mixed\>, Closure\(mixed\)\: mixed given\.$#'
 			identifier: argument.type
 			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:mapWithKeys\(\) expects callable\(mixed, int\|string\)\: array\<non\-falsy\-string, array\>, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: non\-empty\-array\<non\-falsy\-string, array\> given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/Repositories/Repository.php
 
 		-
@@ -13720,7 +12598,7 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Parameter \#1 \$columns of method Binaryk\\LaravelRestify\\Fields\\FieldCollection\<\(int\|string\),mixed\>\:\:inList\(\) expects array, array\|string given\.$#'
+			message: '#^Parameter \#1 \$columns of method Binaryk\\LaravelRestify\\Fields\\FieldCollection\<\(int\|string\),Binaryk\\LaravelRestify\\Fields\\Field\>\:\:inList\(\) expects array, array\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Repositories/Repository.php
@@ -13739,12 +12617,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$condition of method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:when\(\) expects bool, string\|null given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$haystack of function str_contains expects string, int\|string given\.$#'
 			identifier: argument.type
 			count: 3
 			path: src/Repositories/Repository.php
@@ -13786,12 +12658,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Parameter \#1 \$object_or_class of function is_subclass_of expects object\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13817,12 +12683,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$policy of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:checkPolicyMethod\(\) expects object, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#1 \$prefix of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:sanitizeSlashes\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Repositories/Repository.php
@@ -13885,12 +12745,6 @@ parameters:
 			message: '#^Parameter \#2 \$exception of function throw_if expects \(Closure\(never\)\: \(string\|Throwable\)\)\|string\|Throwable, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#2 \$method of function method_exists expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 3
 			path: src/Repositories/Repository.php
 
 		-
@@ -13972,19 +12826,7 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Parameter \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: Binaryk\\LaravelRestify\\Filters\\MatchFilter, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Filters\\MatchFilter given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Part \$k\-\>attribute \(\(callable\(\)\: mixed\)\|string\|null\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 2
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Part \$method \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
 			count: 2
 			path: src/Repositories/Repository.php
@@ -14080,12 +12922,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$prefixes type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$public type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -14128,12 +12964,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$with type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Static access to instance property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$type\.$#'
 			identifier: property.staticAccess
 			count: 1
@@ -14160,12 +12990,6 @@ parameters:
 		-
 			message: '#^Static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:validatorForStoringBulk\(\) invoked with 3 parameters, 1\-2 required\.$#'
 			identifier: arguments.count
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Static property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$prefix \(string\) does not accept string\|null\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Repositories/Repository.php
 
@@ -14260,12 +13084,6 @@ parameters:
 			path: src/Repositories/Serializer.php
 
 		-
-			message: '#^Cannot call method column\(\) on Binaryk\\LaravelRestify\\Filters\\SortableFilter\|null\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/Repositories/Serializer.php
-
-		-
 			message: '#^Cannot call method desc\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -14275,6 +13093,12 @@ parameters:
 			message: '#^Cannot call method setColumn\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 2
+			path: src/Repositories/Serializer.php
+
+		-
+			message: '#^Instanceof between Binaryk\\LaravelRestify\\Fields\\Field and Binaryk\\LaravelRestify\\Fields\\Field will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
 			path: src/Repositories/Serializer.php
 
 		-
@@ -14314,24 +13138,6 @@ parameters:
 			path: src/Repositories/Serializer.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: array\)\|\(callable\(mixed, int\)\: array\), Closure\(Binaryk\\LaravelRestify\\Repositories\\Repository\)\: array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Serializer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:sortBy\(\) expects array\<array\{string, ''asc''\|''desc''\|SortDirection\}\|\(callable\(Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\)\: mixed\)\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed\)\|\(callable\(mixed, int\)\: mixed\)\|string\>\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed\)\|\(callable\(mixed, int\)\: mixed\)\|int\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Serializer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:sortByDesc\(\) expects array\<array\{string, ''asc''\|''desc''\|SortDirection\}\|\(callable\(Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\)\: mixed\)\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed\)\|\(callable\(mixed, int\)\: mixed\)\|string\>\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed\)\|\(callable\(mixed, int\)\: mixed\)\|int\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Serializer.php
-
-		-
 			message: '#^Parameter \#1 \$model of method Binaryk\\LaravelRestify\\Repositories\\Serializer\:\:model\(\) expects Illuminate\\Database\\Eloquent\\Model, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -14358,12 +13164,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \.\.\.\$arrays of function array_merge expects array, array\|null given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Repositories/Serializer.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Repositories\\Serializer\:\:\$items with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Repositories/Serializer.php
 
@@ -14530,26 +13330,8 @@ parameters:
 			path: src/Services/Search/GlobalSearch.php
 
 		-
-			message: '#^Cannot access static property \$globalSearchResults on mixed\.$#'
-			identifier: staticProperty.nonObject
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
 			message: '#^Cannot call method getKey\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
-			message: '#^Cannot call static method newModel\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
-			message: '#^Cannot call static method resolveWith\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
 			count: 1
 			path: src/Services/Search/GlobalSearch.php
 
@@ -14584,24 +13366,6 @@ parameters:
 			path: src/Services/Search/GlobalSearch.php
 
 		-
-			message: '#^Parameter \#1 \$value of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:limit\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
-			message: '#^Parameter \#2 \$repository of method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:search\(\) expects Binaryk\\LaravelRestify\\Repositories\\Repository, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 1
-			path: src/Services/Search/GlobalSearch.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Services\\Search\\GlobalSearch\:\:\$repositories \(Illuminate\\Support\\Collection\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -14612,12 +13376,6 @@ parameters:
 			identifier: missingType.generics
 			count: 1
 			path: src/Services/Search/GlobalSearch.php
-
-		-
-			message: '#^Binary operation "\." between mixed and ''\.'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
 
 		-
 			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
@@ -14662,25 +13420,7 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Cannot call method all\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method apply\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Cannot call method engine\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method forRequest\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
@@ -14692,49 +13432,13 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Cannot call method getConnection\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method getDriverName\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Cannot call method getKey\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Cannot call method getKeyName\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method getKeyType\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Cannot call method getModel\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 5
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method getQualifiedKeyName\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method getTable\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
@@ -14746,43 +13450,7 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Cannot call method isEmpty\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method isNotEmpty\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method map\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method model\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method orWhere\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Cannot call method qualifyColumn\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method qualifyColumns\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
@@ -14790,66 +13458,6 @@ parameters:
 		-
 			message: '#^Cannot call method take\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method unique\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method values\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method where\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call method with\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method collectMatches\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method collectRelated\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method collectSearchables\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method collectSorts\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method collectWiths\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Cannot call static method searchables\(\) on mixed\.$#'
-			identifier: staticMethod.nonObject
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
 
@@ -14932,12 +13540,6 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:prepareMatchFields\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:prepareOrders\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -14974,18 +13576,6 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:prepareSearchFields\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:prepareSearchFields\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:relationExists\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -15016,12 +13606,6 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Parameter \#1 \$array of function array_filter expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Filters\\SearchableFilter\)\: void given\.$#'
 			identifier: argument.type
 			count: 1
@@ -15034,49 +13618,13 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:with\(\) expects array\<array\|\(Closure\(Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\)\: mixed\)\|string\>\|string, array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#1 \$repository of method Binaryk\\LaravelRestify\\Fields\\EagerField\:\:getRelatedModel\(\) expects Binaryk\\LaravelRestify\\Repositories\\Repository, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#1 \$repository of method Binaryk\\LaravelRestify\\Fields\\EagerField\:\:getRelation\(\) expects Binaryk\\LaravelRestify\\Repositories\\Repository\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, Closure\(string\)\: bool given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Parameter \#2 \$callback of function tap expects \(callable\(Illuminate\\Database\\Eloquent\\Builder\)\: mixed\)\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#2 \$declared of method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:isDeclared\(\) expects list\<string\>, list given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
@@ -15094,19 +13642,7 @@ parameters:
 			path: src/Services/Search/RepositorySearchService.php
 
 		-
-			message: '#^Parameter \#2 \$query of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:mainQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
 			message: '#^Parameter \#2 \$query of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:showQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#2 \$searchablesCollection of method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:applyBelongsToJoins\(\) expects Binaryk\\LaravelRestify\\Filters\\SearchablesCollection, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
@@ -15114,24 +13650,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$string of function explode expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#2 \.\.\.\$arrays of function array_merge expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Parameter \#5 \$mainTable of method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:ensureLeftJoin\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:\$repository has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
 
@@ -15284,21 +13802,3 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/helpers.php
-
-		-
-			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
