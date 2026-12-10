@@ -35,6 +35,9 @@ class EagerField extends Field
 
     public ?string $forMcp = null;
 
+    /**
+     * @param  string  $attribute
+     */
     public function __construct($attribute, ?string $parentRepository = null)
     {
         parent::__construct(attribute: $attribute);

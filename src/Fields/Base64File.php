@@ -110,6 +110,10 @@ class Base64File extends File
         return $filename;
     }
 
+    /**
+     * @param  array<int|string, mixed>  $attributes
+     * @return array<int|string, mixed>
+     */
     protected function mergeExtraStorageColumnsForBase64(RestifyRequest $request, array $attributes): array
     {
         $base64Data = $request->input($this->attribute);

@@ -1252,26 +1252,8 @@ parameters:
 			path: src/Fields/Base64File.php
 
 		-
-			message: '#^Instanceof between Closure and Closure will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Fields/Base64File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Base64File\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Base64File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Base64File\:\:mergeExtraStorageColumnsForBase64\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Base64File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Base64File\:\:mergeExtraStorageColumnsForBase64\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Call to function is_array\(\) with array\<int\|string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Fields/Base64File.php
 
@@ -1308,7 +1290,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:input\(\) expects string\|null, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 3
 			path: src/Fields/Base64File.php
 
 		-
@@ -1330,20 +1312,14 @@ parameters:
 			path: src/Fields/Base64File.php
 
 		-
+			message: '#^Possibly invalid array key type \(callable\)\|string\|null\.$#'
+			identifier: array.invalidKey
+			count: 1
+			path: src/Fields/Base64File.php
+
+		-
 			message: '#^Property Binaryk\\LaravelRestify\\Fields\\File\:\:\$customFilename \(string\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Base64File.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/Fields/Base64File.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
 			count: 1
 			path: src/Fields/Base64File.php
 
@@ -1390,24 +1366,6 @@ parameters:
 			path: src/Fields/BelongsTo.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizeToAttach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizeToDetach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizeToSync\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizedToAttach\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -1422,72 +1380,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizedToSync\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:canAttach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:canSync\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:collectPivotFields\(\) return type with generic class Binaryk\\LaravelRestify\\Repositories\\PivotsCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:getSearchables\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:initializePivot\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:initializePivot\(\) has parameter \$relatedKey with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:initializePivot\(\) has parameter \$relationship with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:searchable\(\) has parameter \$attributes with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:validate\(\) has parameter \$pivot with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:validationCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Fields/BelongsTo.php
 
@@ -1510,32 +1402,8 @@ parameters:
 			path: src/Fields/BelongsTo.php
 
 		-
-			message: '#^Parameter \#2 \$pivot of method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizedToAttach\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Parameter \#2 \$pivot of method Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:authorizedToSync\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:\$pivotFields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:\$searchableCallback \(Closure\|null\) does not accept callable\(\)\: mixed\.$#'
 			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/BelongsTo.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsTo\:\:\$searchablesAttributes type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Fields/BelongsTo.php
 
@@ -1570,36 +1438,6 @@ parameters:
 			path: src/Fields/BelongsToMany.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:__construct\(\) has parameter \$relation with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:attachCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizeToAttach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizeToDetach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizeToSync\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizedToAttach\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -1618,67 +1456,7 @@ parameters:
 			path: src/Fields/BelongsToMany.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:canAttach\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:canSync\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:collectPivotFields\(\) return type with generic class Binaryk\\LaravelRestify\\Repositories\\PivotsCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:detachCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:initializePivot\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:initializePivot\(\) has parameter \$relatedKey with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:initializePivot\(\) has parameter \$relationship with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:validate\(\) has parameter \$pivot with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:validationCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Parameter \#1 \$attribute of method Binaryk\\LaravelRestify\\Fields\\EagerField\:\:__construct\(\) expects \(callable\(\)\: mixed\)\|string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: Binaryk\\LaravelRestify\\Fields\\Field, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Fields\\Field given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\|string,mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: Binaryk\\LaravelRestify\\Fields\\Field, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: Binaryk\\LaravelRestify\\Fields\\Field given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/BelongsToMany.php
@@ -1690,44 +1468,8 @@ parameters:
 			path: src/Fields/BelongsToMany.php
 
 		-
-			message: '#^Parameter \#1 \$pivot of method Binaryk\\LaravelRestify\\Repositories\\PivotsCollection\<\(int\|string\),Binaryk\\LaravelRestify\\Fields\\Field\>\:\:resolveFromPivot\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
+			message: '#^Parameter \#1 \$pivot of method Binaryk\\LaravelRestify\\Repositories\\PivotsCollection\<int\|string,Binaryk\\LaravelRestify\\Fields\\Field\>\:\:resolveFromPivot\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Parameter \#2 \$pivot of method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizedToAttach\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Parameter \#2 \$pivot of method Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:authorizedToSync\(\) expects Illuminate\\Database\\Eloquent\\Relations\\Pivot, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:\$attachCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:\$detachCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\BelongsToMany\:\:\$pivotFields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/BelongsToMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$value \(\(callable\(\)\: mixed\)\|string\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Fields/BelongsToMany.php
 
@@ -1852,20 +1594,8 @@ parameters:
 			path: src/Fields/EagerField.php
 
 		-
-			message: '#^Parameter \#1 \$string of function str expects string\|null, \(callable\)\|string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/EagerField.php
-
-		-
 			message: '#^Parameter \#2 \$needles of static method Illuminate\\Support\\Str\:\:startsWith\(\) expects iterable\<string\>\|string, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Fields/EagerField.php
-
-		-
-			message: '#^Part \$attribute \(\(callable\(\)\: mixed\)\|string\|null\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
 			count: 1
 			path: src/Fields/EagerField.php
 
@@ -1888,12 +1618,6 @@ parameters:
 			path: src/Fields/EagerField.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\EagerField\:\:\$relation \(string\) does not accept \(callable\)\|string\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/EagerField.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Fields\\EagerField\:\:\$repositoryClass \(string\) does not accept string\|null\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -1902,12 +1626,6 @@ parameters:
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Fields\\EagerField\:\:\$repositoryClass \(string\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: src/Fields/EagerField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$value \(\(callable\(\)\: mixed\)\|string\|null\) does not accept Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Fields/EagerField.php
 
@@ -1924,7 +1642,7 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Binary operation "\." between mixed and \(int\|string\) results in an error\.$#'
+			message: '#^Binary operation "\." between mixed and string results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
 			path: src/Fields/Field.php
@@ -1936,128 +1654,8 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Call to function is_callable\(\) with Closure will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Call to function is_callable\(\) with callable\(\)\: mixed will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Cannot call method hideFromShow\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:afterStore\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:afterUpdate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:append\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:default\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:endsWith\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:file\(\) should return Binaryk\\LaravelRestify\\Fields\\File but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromCallback\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromCallback\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromDefault\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromDefault\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromDefault\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromRequest\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromRequest\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromRequest\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromValue\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:fillAttributeFromValue\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/Field.php
 
@@ -2080,31 +1678,7 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getAttribute\(\) should return \(callable\(\)\: mixed\)\|string\|null but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getNumberExamples\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getRulesForRequest\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getStoringBulkRules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getStoringRules\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Fields/Field.php
@@ -2116,50 +1690,8 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getUpdatingBulkRules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:getUpdatingRules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:guessBeforeFillableCallable\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:image\(\) should return Binaryk\\LaravelRestify\\Fields\\Image but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:in\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:indexCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:label\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:label\(\) has parameter \$label with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/Field.php
 
@@ -2176,18 +1708,6 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:messages\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:messages\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:new\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -2200,68 +1720,8 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:notIn\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:qualifySortable\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:requiredWith\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:requiredWithAll\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:requiredWithout\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:requiredWithoutAll\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:resolveValueBeforeUpdate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:resolveValueBeforeUpdate\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:rules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:searchable\(\) has parameter \$attributes with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:serializeMessages\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Fields/Field.php
 
@@ -2272,127 +1732,31 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:serializeToValue\(\) has parameter \$request with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:startsWith\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeBulkCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeBulkRules\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeBulkRules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeRules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeRules\(\) should return \$this\(Binaryk\\LaravelRestify\\Fields\\Field\) but returns Binaryk\\LaravelRestify\\Fields\\Field\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:storingRules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:updateBulkRules\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:updateBulkRules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:updateCallback\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:updatingRules\(\) has parameter \$rules with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 3
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:exists\(\) expects array\|string, mixed given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:exists\(\) expects array\|string, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:file\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:file\(\) expects string\|null, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:has\(\) expects array\|string, mixed given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:has\(\) expects array\|string, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:input\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:input\(\) expects string\|null, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
 			count: 3
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#1 \$request of method Binaryk\\LaravelRestify\\Fields\\Field\:\:resolveDefaultValue\(\) expects Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Fields/Field.php
 
 		-
 			message: '#^Parameter \#1 \$string of function strtolower expects string, \(callable\)\|string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#1 \$value of method Binaryk\\LaravelRestify\\Fields\\Field\:\:value\(\) expects \(callable\(\)\: mixed\)\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/Field.php
@@ -2406,13 +1770,7 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
 			identifier: argument.type
-			count: 8
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#2 \$attribute of method Binaryk\\LaravelRestify\\Fields\\Field\:\:resolveAttribute\(\) expects string, \(callable\)\|string\|null given\.$#'
-			identifier: argument.type
-			count: 6
+			count: 2
 			path: src/Fields/Field.php
 
 		-
@@ -2434,7 +1792,58 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Part \$attribute \(mixed\) of encapsed string cannot be cast to string\.$#'
+			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, \(callable\)\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '''
+				#^Parameter \$rules of method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeBulkRules\(\) has typehint with deprecated interface Illuminate\\Contracts\\Validation\\Rule\:
+				see ValidationRule$#
+			'''
+			identifier: parameter.deprecatedInterface
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '''
+				#^Parameter \$rules of method Binaryk\\LaravelRestify\\Fields\\Field\:\:storeRules\(\) has typehint with deprecated interface Illuminate\\Contracts\\Validation\\Rule\:
+				see ValidationRule$#
+			'''
+			identifier: parameter.deprecatedInterface
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '''
+				#^Parameter \$rules of method Binaryk\\LaravelRestify\\Fields\\Field\:\:storingRules\(\) has typehint with deprecated interface Illuminate\\Contracts\\Validation\\Rule\:
+				see ValidationRule$#
+			'''
+			identifier: parameter.deprecatedInterface
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '''
+				#^Parameter \$rules of method Binaryk\\LaravelRestify\\Fields\\Field\:\:updateBulkRules\(\) has typehint with deprecated interface Illuminate\\Contracts\\Validation\\Rule\:
+				see ValidationRule$#
+			'''
+			identifier: parameter.deprecatedInterface
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '''
+				#^Parameter \$rules of method Binaryk\\LaravelRestify\\Fields\\Field\:\:updatingRules\(\) has typehint with deprecated interface Illuminate\\Contracts\\Validation\\Rule\:
+				see ValidationRule$#
+			'''
+			identifier: parameter.deprecatedInterface
+			count: 1
+			path: src/Fields/Field.php
+
+		-
+			message: '#^Part \$attribute \(\(callable\(\)\: mixed\)\|string\|null\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
 			count: 2
 			path: src/Fields/Field.php
@@ -2458,50 +1867,14 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
+			message: '#^Possibly invalid array key type \(callable\)\|string\|null\.$#'
 			identifier: array.invalidKey
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$afterStoreCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$afterUpdateCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$defaultCallback \(callable\(\)\: mixed\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Fields/Field.php
 
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$descriptionCallback \(Closure\|null\) does not accept callable\(\)\: mixed\.$#'
 			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$fillDefaultCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$indexCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: src/Fields/Field.php
 
@@ -2518,114 +1891,6 @@ parameters:
 			path: src/Fields/Field.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$resolveCallback \(Closure\) does not accept \(callable\(\)\: mixed\)\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$resolveCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$storeBulkCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$storeCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$toolInputSchemaCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$updateCallback \(Closure\) does not accept callable\(\)\: mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$value \(\(callable\(\)\: mixed\)\|string\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 7
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$valueBeforeUpdate has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$valueCallback \(callable\(\)\: mixed\) does not accept \(callable\(\)\: mixed\)\|string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$valueCallback \(callable\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$storingBulkRules \(array\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$storingRules \(array\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$updateBulkRules \(array\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$updatingRules \(array\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Result of && is always false\.$#'
-			identifier: booleanAnd.alwaysFalse
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Binary operation "\." between mixed and ''\.'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Binary operation "\." between non\-falsy\-string and \(callable\(\)\: mixed\)\|string\|null results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
@@ -2634,12 +1899,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$attribute on mixed\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Cannot call method fieldsForMcpIndex\(\) on class\-string\|object\.$#'
-			identifier: method.nonObject
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -2656,98 +1915,8 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:findFieldByAttribute\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:findFieldByAttribute\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:findFieldByAttribute\(\) has parameter \$default with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forIndex\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forMcpIndex\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forShow\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forStore\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forStoreBulk\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forUpdate\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:forUpdateBulk\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:inList\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:inRequest\(\) has parameter \$row with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:resolve\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withActions\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withActions\(\) has parameter \$row with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\FieldCollection\:\:withoutActions\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/FieldCollection.php
 
@@ -2770,30 +1939,6 @@ parameters:
 			path: src/Fields/FieldCollection.php
 
 		-
-			message: '#^Parameter \#1 \$object_or_class of function method_exists expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Fields/FieldCollection.php
-
-		-
 			message: '#^Binary operation "\." between mixed and ''\.'' results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
@@ -2812,79 +1957,25 @@ parameters:
 			path: src/Fields/File.php
 
 		-
-			message: '#^Instanceof between Closure and Closure will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:columnsThatShouldBeDeleted\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/File.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:getDeleteCallback\(\) should return Closure\|null but returns callable\(\)\: mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Fields/File.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:getStoragePath\(\) should return string\|null but returns \(callable\)\|string\|null\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:getStoragePath\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Fields/File.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:getStoringRules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:mergeExtraStorageColumns\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:mergeExtraStorageColumns\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:resolveUsingTemporaryUrl\(\) has parameter \$options with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:storeAs\(\) has parameter \$storeAs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\File\:\:storeFile\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$storeAsCallback$#'
-			identifier: parameter.notFound
-			count: 1
-			path: src/Fields/File.php
-
-		-
 			message: '#^Parameter \#1 \$abstract of function app expects string\|null, Binaryk\\LaravelRestify\\Repositories\\Storable\|\(callable&class\-string\<Binaryk\\LaravelRestify\\Repositories\\Storable\>\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Fields/File.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, Binaryk\\LaravelRestify\\Repositories\\Storable\|\(callable\(\)\: mixed\) given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Fields/File.php
@@ -2896,9 +1987,15 @@ parameters:
 			path: src/Fields/File.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:input\(\) expects string\|null, \(callable\)\|string\|null given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:has\(\) expects array\|string, \(callable\)\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
+			path: src/Fields/File.php
+
+		-
+			message: '#^Parameter \#1 \$key of method Illuminate\\Http\\Request\:\:input\(\) expects string\|null, \(callable\)\|string\|null given\.$#'
+			identifier: argument.type
+			count: 3
 			path: src/Fields/File.php
 
 		-
@@ -2998,50 +2095,14 @@ parameters:
 			path: src/Fields/File.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\File\:\:\$storeAs \(\(callable\(\)\: mixed\)\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
+			message: '#^Undefined variable\: \$attribute$#'
+			identifier: variable.undefined
 			count: 1
 			path: src/Fields/File.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
-			path: src/Fields/File.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:__construct\(\) has parameter \$relation with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/HasMany.php
 
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:authorizedToEnableRelationship\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:canEnableRelationship\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:canEnableRelationship\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/HasMany.php
 
@@ -3052,38 +2113,14 @@ parameters:
 			path: src/Fields/HasMany.php
 
 		-
-			message: '#^Parameter \#1 \$attribute of method Binaryk\\LaravelRestify\\Fields\\EagerField\:\:__construct\(\) expects \(callable\(\)\: mixed\)\|string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\HasMany\:\:\$canEnableRelationshipCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/HasMany.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasOne\:\:fillAttribute\(\) has parameter \$model with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/HasOne.php
-
-		-
-			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:exists\(\) expects string, \(callable\)\|string given\.$#'
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:exists\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/Fields/Image.php
 
 		-
-			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:url\(\) expects string, \(callable\)\|string given\.$#'
+			message: '#^Parameter \#1 \$path of method Illuminate\\Filesystem\\FilesystemAdapter\:\:url\(\) expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 2
-			path: src/Fields/Image.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\Field\:\:\$value \(\(callable\(\)\: mixed\)\|string\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 2
 			path: src/Fields/Image.php
 
@@ -3100,158 +2137,8 @@ parameters:
 			path: src/Fields/OrganicField.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorize\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorizedToPatch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorizedToSee\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorizedToStore\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorizedToUpdate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:authorizedToUpdateBulk\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canPatch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canSee\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canSeeWhen\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canSeeWhen\(\) should return Binaryk\\LaravelRestify\\Fields\\OrganicField but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canStore\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canUpdate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:canUpdateBulk\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromIndex\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromIndex\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromMcp\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromMcp\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromShow\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:hideFromShow\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isHidden\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isHiddenFromMcp\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isHiddenOnIndex\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isHiddenOnShow\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isReadonly\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnIndex\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnMcp\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Fields/OrganicField.php
 
@@ -3262,194 +2149,14 @@ parameters:
 			path: src/Fields/OrganicField.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnShow\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnShow\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Fields/OrganicField.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnStore\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnStoreBulk\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnUpdate\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:isShownOnUpdateBulk\(\) has parameter \$repository with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:readonly\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:readonly\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnIndex\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnIndex\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnMcp\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnMcp\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnShow\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:showOnShow\(\) has parameter \$callback with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, mixed given\.$#'
-			identifier: argument.type
-			count: 5
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$canPatchCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$canSeeCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$canStoreCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$canUpdateBulkCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$canUpdateCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$hiddenCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$hideFromMcpCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$messages type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$readonlyCallback has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$rules type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$showOnIndex has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$showOnMcp has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$showOnShow has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$storingBulkRules type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$storingRules type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$updateBulkRules type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fields/OrganicField.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Fields\\OrganicField\:\:\$updatingRules type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Strict comparison using \=\=\= between Closure\|null and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: src/Fields/OrganicField.php
 
@@ -4225,7 +2932,7 @@ parameters:
 			path: src/Filters/SearchableFilter.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Filters\\SearchableFilter\|string\)\: void given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\|string,mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Filters\\SearchableFilter\|string\)\: void given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Filters/SearchableFilter.php
@@ -5200,9 +3907,15 @@ parameters:
 			path: src/Http/Controllers/RepositoryAttachController.php
 
 		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 2
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryAttachController\:\:guessAttachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Http/Controllers/RepositoryAttachController.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryAttachController\:\:guessDetachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
 			path: src/Http/Controllers/RepositoryAttachController.php
 
 		-
@@ -5248,9 +3961,15 @@ parameters:
 			path: src/Http/Controllers/RepositoryDetachController.php
 
 		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 2
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDetachController\:\:guessAttachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Http/Controllers/RepositoryDetachController.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDetachController\:\:guessDetachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
 			path: src/Http/Controllers/RepositoryDetachController.php
 
 		-
@@ -5320,9 +4039,15 @@ parameters:
 			path: src/Http/Controllers/RepositorySyncController.php
 
 		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 2
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositorySyncController\:\:guessAttachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Http/Controllers/RepositorySyncController.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositorySyncController\:\:guessDetachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
 			path: src/Http/Controllers/RepositorySyncController.php
 
 		-
@@ -7771,12 +6496,6 @@ parameters:
 			path: src/Repositories/Casts/RepositoryCast.php
 
 		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 2
-			path: src/Repositories/Concerns/InteractsWithAttachers.php
-
-		-
 			message: '#^Call to function method_exists\(\) with Illuminate\\Database\\Eloquent\\Model and ''getUpdatedAtColumn'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -7885,7 +6604,7 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Binary operation "\." between mixed and \(int\|string\) results in an error\.$#'
+			message: '#^Binary operation "\." between mixed and string results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 2
 			path: src/Repositories/Repository.php
@@ -8826,6 +7545,18 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:getters\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: src/Repositories/Repository.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:guessAttachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Repositories/Repository.php
+
+		-
+			message: '#^Method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:guessDetachMethod\(\) should return \(callable\(\)\: mixed\)\|null but returns array\{Binaryk\\LaravelRestify\\Repositories\\Repository, non\-falsy\-string\}\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Repositories/Repository.php
 
@@ -9982,12 +8713,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 2
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Unsafe access to private property Binaryk\\LaravelRestify\\Repositories\\Repository\:\:\$prefixes through static\:\:\.$#'
 			identifier: staticClassAccess.privateProperty
 			count: 4
@@ -10714,12 +9439,6 @@ parameters:
 			path: src/helpers.php
 
 		-
-			message: '#^Function id\(\) should return Binaryk\\LaravelRestify\\Fields\\Field but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/helpers.php
-
-		-
 			message: '#^Function mcpSchema\(\) has parameter \$rules with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -10734,12 +9453,6 @@ parameters:
 		-
 			message: '#^Function rest\(\) has parameter \$models with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/helpers.php
-
-		-
-			message: '#^Function timestamp\(\) should return Binaryk\\LaravelRestify\\Fields\\Field but returns mixed\.$#'
-			identifier: return.type
 			count: 1
 			path: src/helpers.php
 

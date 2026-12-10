@@ -45,10 +45,13 @@ trait Attachable
     /**
      * The pivot table columns to retrieve.
      *
-     * @var array
+     * @var array<int|string, mixed>
      */
     public $pivotFields = [];
 
+    /**
+     * @return $this
+     */
     public function canAttach(callable|Closure $callback)
     {
         $this->canAttachCallback = $callback;
@@ -56,6 +59,9 @@ trait Attachable
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function canSync(callable|Closure $callback)
     {
         $this->canSyncCallback = $callback;
@@ -90,6 +96,9 @@ trait Attachable
             : true;
     }
 
+    /**
+     * @return $this
+     */
     public function authorizeToAttach(RestifyRequest $request)
     {
         $relatedRepositoryIds = Arr::wrap($request->input($request->relatedRepositoryKey()));
@@ -109,6 +118,9 @@ trait Attachable
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function authorizeToSync(RestifyRequest $request)
     {
         $canonicalKeys = $request->attributes->get(self::CANONICAL_SYNC_KEYS_ATTRIBUTE);
@@ -177,6 +189,9 @@ trait Attachable
         return is_callable($this->canDetachCallback);
     }
 
+    /**
+     * @return $this
+     */
     public function authorizeToDetach(RestifyRequest $request, Pivot $pivot)
     {
         if (! $this->authorizedToDetach($request, $pivot)) {
@@ -186,6 +201,11 @@ trait Attachable
         return $this;
     }
 
+    /**
+     * @param  mixed  $relationship
+     * @param  mixed  $relatedKey
+     * @return Pivot
+     */
     public function initializePivot(RestifyRequest $request, $relationship, $relatedKey)
     {
         if (! $relationship instanceof BelongsToMany) {
@@ -229,7 +249,7 @@ trait Attachable
     /**
      * Set the columns on the pivot table to retrieve.
      *
-     * @param  array|mixed  $fields
+     * @param  array<int|string, mixed>|mixed  $fields
      * @return $this
      */
     public function withPivot($fields)
@@ -242,11 +262,17 @@ trait Attachable
         return $this;
     }
 
+    /**
+     * @return PivotsCollection<int|string, mixed>
+     */
     public function collectPivotFields(): PivotsCollection
     {
         return PivotsCollection::make($this->pivotFields);
     }
 
+    /**
+     * @return $this
+     */
     public function validationCallback(Closure $validationCallback)
     {
         $this->validationCallback = $validationCallback;
@@ -254,6 +280,9 @@ trait Attachable
         return $this;
     }
 
+    /**
+     * @param  mixed  $pivot
+     */
     public function validate(RestifyRequest $request, $pivot): bool
     {
         if (is_callable($this->validationCallback)) {

@@ -12,8 +12,14 @@ use Illuminate\Http\Request;
 
 class HasMany extends EagerField
 {
+    /**
+     * @var mixed
+     */
     protected $canEnableRelationshipCallback;
 
+    /**
+     * @param  string  $relation
+     */
     public function __construct($relation, ?string $parentRepository = null)
     {
         parent::__construct($relation, $parentRepository);
@@ -67,6 +73,10 @@ class HasMany extends EagerField
         //
     }
 
+    /**
+     * @param  mixed  $callback
+     * @return $this
+     */
     public function canEnableRelationship($callback = true)
     {
         $this->canEnableRelationshipCallback = $callback;

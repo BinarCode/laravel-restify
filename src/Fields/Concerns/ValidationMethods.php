@@ -503,6 +503,7 @@ trait ValidationMethods
     /**
      * Field must be one of the given values.
      *
+     * @param  array<int|string, mixed>  $values
      * @return $this
      */
     public function in(array $values): self
@@ -515,6 +516,7 @@ trait ValidationMethods
     /**
      * Field must not be one of the given values.
      *
+     * @param  array<int|string, mixed>  $values
      * @return $this
      */
     public function notIn(array $values): self
@@ -568,7 +570,7 @@ trait ValidationMethods
     /**
      * Field is required with any of the given fields.
      *
-     * @param  array|string  $fields
+     * @param  array<int|string, string>|string  $fields
      * @return $this
      */
     public function requiredWith($fields): self
@@ -582,7 +584,7 @@ trait ValidationMethods
     /**
      * Field is required with all of the given fields.
      *
-     * @param  array|string  $fields
+     * @param  array<int|string, string>|string  $fields
      * @return $this
      */
     public function requiredWithAll($fields): self
@@ -596,7 +598,7 @@ trait ValidationMethods
     /**
      * Field is required without any of the given fields.
      *
-     * @param  array|string  $fields
+     * @param  array<int|string, string>|string  $fields
      * @return $this
      */
     public function requiredWithout($fields): self
@@ -610,7 +612,7 @@ trait ValidationMethods
     /**
      * Field is required without all of the given fields.
      *
-     * @param  array|string  $fields
+     * @param  array<int|string, string>|string  $fields
      * @return $this
      */
     public function requiredWithoutAll($fields): self
@@ -673,7 +675,7 @@ trait ValidationMethods
     /**
      * Field value must end with one of the given values.
      *
-     * @param  array|string  $values
+     * @param  array<int|string, string>|string  $values
      * @return $this
      */
     public function endsWith($values): self
@@ -687,7 +689,7 @@ trait ValidationMethods
     /**
      * Field value must start with one of the given values.
      *
-     * @param  array|string  $values
+     * @param  array<int|string, string>|string  $values
      * @return $this
      */
     public function startsWith($values): self
