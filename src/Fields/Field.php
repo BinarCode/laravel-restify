@@ -857,7 +857,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Force set values when store/update.
      *
-     * @param  callable|string  $value
+     * @param  mixed  $value
      * @return $this
      */
     public function value($value)
@@ -868,7 +868,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     }
 
     /**
-     * @param  callable|string  $value
+     * @param  mixed  $value
      * @return $this
      *
      * @deprecated

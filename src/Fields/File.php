@@ -283,8 +283,7 @@ class File extends Field implements DeletableContract, StorableContract
 
     /**
      * Get an array of the columns that should be deleted and their values.
-     */
-    /**
+     *
      * @return array<int|string, null>
      */
     protected function columnsThatShouldBeDeleted(): array

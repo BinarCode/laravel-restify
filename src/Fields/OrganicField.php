@@ -97,7 +97,7 @@ abstract class OrganicField extends BaseField
     public $showOnMcp = true;
 
     /**
-     * @var bool|callable|null
+     * @var Closure|null
      */
     public $hideFromMcpCallback;
 
@@ -152,7 +152,7 @@ abstract class OrganicField extends BaseField
     }
 
     /**
-     * @param  bool|callable  $callback
+     * @param  bool|Closure  $callback
      * @return $this
      */
     public function showOnMcp($callback = true)
@@ -165,7 +165,7 @@ abstract class OrganicField extends BaseField
     }
 
     /**
-     * @param  bool|callable  $callback
+     * @param  bool|Closure  $callback
      * @return $this
      */
     public function hideFromMcp($callback = true)
