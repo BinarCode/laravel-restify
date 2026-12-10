@@ -2895,7 +2895,7 @@ parameters:
 		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getValue\(\)\.$#'
 			identifier: method.notFound
-			count: 6
+			count: 4
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -2995,12 +2995,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDateTime\(\) should return DateTime\|null but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDistinctValues\(\) should return array\<int\|string, mixed\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -3022,12 +3016,6 @@ parameters:
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:guessColumnForQuery\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) invoked with 2 parameters, 3 required\.$#'
-			identifier: arguments.count
-			count: 2
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -3056,12 +3044,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$attribute of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:extractDistinctValues\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Parameter \#1 \$attribute of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
@@ -3157,12 +3139,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Parameter \#2 \$schema of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) expects Illuminate\\JsonSchema\\JsonSchema, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Parameter \#2 \$string of function explode expects string, int\|string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3206,24 +3182,6 @@ parameters:
 			identifier: callable.nonCallable
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: src/MCP/Actions/SchemaAttributes.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: src/MCP/Actions/SchemaAttributes.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/MCP/Actions/SchemaAttributes.php
 
 		-
 			message: '#^Offset ''description'' on array\{repository\: string, label\: string, description\: string, operations\: array\<int, array\{type\: string, name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, actions\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, getters\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>\} on left side of \?\? always exists and is not nullable\.$#'
@@ -4393,37 +4351,13 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Cannot call method all\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Cannot call method authorizeToAttach\(\) on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Cannot call method authorizeToDetach\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Cannot call method collectPivotFields\(\) on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Cannot call method collectPivotFields\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Cannot call method flatMap\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Repositories/Repository.php
@@ -4448,12 +4382,6 @@ parameters:
 
 		-
 			message: '#^Cannot call method makePartial\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Cannot call method mapWithKeys\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Repositories/Repository.php
@@ -4615,6 +4543,18 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\|string,mixed\>\:\:flatMap\(\) expects callable\(mixed, int\|string\)\: \(array\<string, mixed\>\|Illuminate\\Support\\Collection\<string, mixed\>\), Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Repositories/Repository.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\|string,mixed\>\:\:mapWithKeys\(\) expects callable\(mixed, int\|string\)\: array\<array\<int\|string, mixed\>\>, Closure\(Binaryk\\LaravelRestify\\Fields\\Field\)\: non\-empty\-array\<mixed, array\<int\|string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Repositories/Repository.php
+
+		-
 			message: '#^Parameter \#1 \$closure of method Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:usingClosure\(\) expects Closure, callable\(\)\: mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4747,12 +4687,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Parameter \#2 \$rules of static method Illuminate\\Support\\Facades\\Validator\:\:make\(\) expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Parameter \#2 \$string of function explode expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4802,12 +4736,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#3 \$fields of static method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:fillFields\(\) expects Illuminate\\Support\\Collection\<\(int\|string\), Binaryk\\LaravelRestify\\Fields\\Field\>, Binaryk\\LaravelRestify\\Repositories\\PivotsCollection\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Parameter \#3 \$messages of static method Illuminate\\Support\\Facades\\Validator\:\:make\(\) expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Repositories/Repository.php

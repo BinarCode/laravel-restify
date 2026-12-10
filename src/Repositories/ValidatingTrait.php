@@ -130,7 +130,7 @@ trait ValidatingTrait
      */
     public static function validatorForPatch(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
-        /** * @var Repository $on */
+        /** @var Repository $on */
         $on = $resource ?? static::resolveWith(static::newModel());
 
         $messages = $on->collectFields($request)
@@ -161,10 +161,10 @@ trait ValidatingTrait
      */
     public static function validatorForAttach(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
-        /** * @var Repository $on */
+        /** @var Repository $on */
         $on = $resource ?? static::resolveWith(static::newModel());
 
-        /** * @var BelongsToMany $field */
+        /** @var BelongsToMany $field */
         $field = $on::collectRelated()
             ->forManyToManyRelations($request)
             ->firstWhere('attribute', $request->relatedRepositoryKey());
@@ -194,7 +194,7 @@ trait ValidatingTrait
      */
     public static function validatorForUpdateBulk(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
-        /** * @var Repository $on */
+        /** @var Repository $on */
         $on = $resource ?? static::resolveWith(static::newModel());
 
         $messages = $on->collectFields($request)->flatMap(function ($k) {
