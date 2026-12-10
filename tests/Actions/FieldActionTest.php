@@ -14,6 +14,22 @@ use PHPUnit\Framework\Attributes\Test;
 class FieldActionTest extends IntegrationTestCase
 {
     #[Test]
+    public function attaching_an_action_to_a_field_makes_it_only_visible_on_show(): void
+    {
+        $action = new class extends Action
+        {
+            public function handle(RestifyRequest $request, Post $post): void {}
+        };
+
+        $this->assertTrue($action->showOnIndex);
+
+        Field::new('description')->action($action);
+
+        $this->assertFalse($action->showOnIndex);
+        $this->assertTrue($action->showOnShow);
+    }
+
+    #[Test]
     public function can_use_actionable_field(): void
     {
         $action = new class extends Action

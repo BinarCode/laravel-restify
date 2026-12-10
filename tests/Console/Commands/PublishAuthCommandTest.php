@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Binaryk\LaravelRestify\Tests\Console\Commands;
 
+use Binaryk\LaravelRestify\Commands\PublishAuthCommand;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
@@ -874,5 +875,27 @@ class PublishAuthCommandTest extends IntegrationTestCase
         exec('php -l '.escapeshellarg($path).' 2>&1', $output, $exitCode);
 
         $this->assertSame(0, $exitCode, "php -l failed for [{$path}]:\n".implode("\n", $output));
+    }
+
+    #[Test]
+    public function set_namespace_returns_the_published_contents(): void
+    {
+        $command = new class extends PublishAuthCommand
+        {
+            public function publish(string $stubDirectory, string $fileName, string $path, string $fullPath): string
+            {
+                return $this->setNamespace($stubDirectory, $fileName, $path, $fullPath);
+            }
+        };
+
+        $command->setLaravel($this->app);
+
+        $fullPath = $this->tempBasePath.'/Published.php';
+
+        $contents = $command->publish('/stubs/Auth', 'LoginController.stub', 'Http/Controllers/', $fullPath);
+
+        $this->assertStringContainsString('namespace App\\Http\\Controllers;', $contents);
+        $this->assertStringNotContainsString('{{namespace}}', $contents);
+        $this->assertSame($contents, $this->files->get($fullPath));
     }
 }

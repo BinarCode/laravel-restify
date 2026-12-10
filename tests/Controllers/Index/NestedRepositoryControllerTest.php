@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\Tests\Controllers\Index;
 
 use Binaryk\LaravelRestify\Fields\HasMany;
+use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Tests\Database\Factories\PostFactory;
 use Binaryk\LaravelRestify\Tests\Database\Factories\UserFactory;
 use Binaryk\LaravelRestify\Tests\Fixtures\Post\Post;
@@ -181,5 +182,28 @@ class NestedRepositoryControllerTest extends IntegrationTestCase
         ]);
 
         $this->deleteJson(UserRepository::route("$post->user_id/posts/$post->id"))->assertForbidden();
+    }
+
+    #[Test]
+    public function filtered_query_works_on_a_nested_route(): void
+    {
+        UserRepository::$related = [
+            'posts' => HasMany::make('posts', PostRepository::class),
+        ];
+
+        $user = UserFactory::one();
+
+        PostFactory::many(2, ['user_id' => $user->id]);
+        PostFactory::one();
+
+        PostRepository::partialMock()
+            ->shouldReceive('show')
+            ->andReturnUsing(fn (RestifyRequest $request) => response()->json([
+                'count' => $request->filteredQuery()->count(),
+            ]));
+
+        $this->getJson(UserRepository::route("$user->id/posts/1"))
+            ->assertOk()
+            ->assertJsonPath('count', 2);
     }
 }

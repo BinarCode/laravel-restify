@@ -370,12 +370,6 @@ parameters:
 			path: src/Commands/PolicyCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PublishAuthCommand\:\:setNamespace\(\) should return string but returns bool\|int\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Commands/PublishAuthCommand.php
-
-		-
 			message: '#^Binary operation "\-" between mixed and 1 results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 4
@@ -946,12 +940,6 @@ parameters:
 			path: src/Fields/BelongsToMany.php
 
 		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: src/Fields/Concerns/HasAction.php
-
-		-
 			message: '#^Binary operation "\." between mixed and ''\.attributes\.'' results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 2
@@ -1088,12 +1076,6 @@ parameters:
 			identifier: isset.property
 			count: 1
 			path: src/Fields/EagerField.php
-
-		-
-			message: '#^Access to an undefined static property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$uriKey\.$#'
-			identifier: staticProperty.notFound
-			count: 1
-			path: src/Fields/Field.php
 
 		-
 			message: '#^Binary operation "\." between \(callable\(\)\: mixed\)\|string\|null and ''\.'' results in an error\.$#'
@@ -1274,12 +1256,6 @@ parameters:
 
 		-
 			message: '#^Part \$column \(\(callable\(\)\: mixed\)\|string\|null\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Part \$key \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
 			count: 1
 			path: src/Fields/Field.php
@@ -1663,18 +1639,6 @@ parameters:
 			path: src/Filters/Filter.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:qualifyColumn\(\) should return string but returns string\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Parameter \#1 \$haystack of static method Illuminate\\Support\\Str\:\:contains\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
 			message: '#^Parameter \#1 \$object_or_class of function is_subclass_of expects object\|string, class\-string\<Binaryk\\LaravelRestify\\Repositories\\Repository\>\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1688,12 +1652,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Parameter \#3 \$subject of static method Illuminate\\Support\\Str\:\:replace\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Filters/Filter.php
@@ -2775,12 +2733,6 @@ parameters:
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.expr
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filteredQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Relations\\Relation\<Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model, mixed\>\.$#'
-			identifier: return.type
 			count: 1
 			path: src/Http/Requests/RestifyRequest.php
 
@@ -5181,12 +5133,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:ensureLeftJoin\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/Services/Search/RepositorySearchService.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Services\\Search\\RepositorySearchService\:\:initializeQueryUsingScout\(\) should return Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Relations\\Relation\<Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model, mixed\>\.$#'
-			identifier: return.type
 			count: 1
 			path: src/Services/Search/RepositorySearchService.php
 

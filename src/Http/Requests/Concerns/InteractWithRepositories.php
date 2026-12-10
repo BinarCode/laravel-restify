@@ -213,9 +213,9 @@ trait InteractWithRepositories
     }
 
     /**
-     * @return Builder<Model>
+     * @return Builder<Model>|Relation<Model, Model, mixed>
      */
-    public function filteredQuery(): Builder
+    public function filteredQuery(): Builder|Relation
     {
         return RepositorySearchService::make()->search($this, $this->repository());
     }
