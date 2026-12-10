@@ -7,12 +7,6 @@ parameters:
 			path: config/restify.php
 
 		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Actions\\Action\:\:indexQuery\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Actions/Action.php
-
-		-
 			message: '''
 				#^Call to deprecated method payload\(\) of class Binaryk\\LaravelRestify\\Actions\\Action\:
 				Use rules instead$#
@@ -784,12 +778,6 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Parameter \#1 \$column of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:mapColumnToRestifyField\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
 			message: '#^Parameter \#1 \$modelData of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:generateRepositoryForModel\(\) expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -827,12 +815,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, Closure\(mixed\)\: mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#2 \$column of static method Illuminate\\Support\\Facades\\Schema\:\:getColumnType\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
@@ -1716,7 +1698,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$haystack of static method Illuminate\\Support\\Str\:\:endsWith\(\) expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 1
 			path: src/Commands/RepositoryCommand.php
 
 		-
@@ -2905,12 +2887,6 @@ parameters:
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:serializeToValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, \(callable\(\)\: mixed\)\|null given\.$#'
-			identifier: argument.type
-			count: 3
 			path: src/Fields/Field.php
 
 		-
@@ -4156,7 +4132,7 @@ parameters:
 			path: src/Filters/SearchablesCollection.php
 
 		-
-			message: '#^Call to function is_numeric\(\) with TKey of numeric\-string will always evaluate to true\.$#'
+			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Filters/SearchablesCollection.php
@@ -6169,12 +6145,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Cannot access offset string\|null on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Cannot access property \$isRequired on mixed\.$#'
 			identifier: property.nonObject
 			count: 2
@@ -6397,7 +6367,7 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
@@ -7156,7 +7126,7 @@ parameters:
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: mixed, tool_name\: mixed\}\>\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
@@ -9610,48 +9580,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterStoringBulkValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterStoringValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterUpdatingBulkValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterUpdatingValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:deleted\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:savedBulk\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:storedBulk\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Filters\\Filter\:\:usingBelongsTo\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -11571,7 +11499,7 @@ parameters:
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Filters\\Filter\:\:\$column \(string\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
-			count: 2
+			count: 1
 			path: src/Repositories/Repository.php
 
 		-
@@ -12509,21 +12437,3 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/helpers.php
-
-		-
-			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
