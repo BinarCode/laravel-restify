@@ -156,6 +156,7 @@ class BootMcpTools
     /**
      * Discover all operations (CRUD, actions, getters) for a specific repository.
      *
+     * @param  class-string<Repository>  $repositoryClass
      * @return ToolsCollection<int, McpToolDefinition>
      */
     protected function discoverRepositoryOperations(string $repositoryClass): ToolsCollection
@@ -219,6 +220,7 @@ class BootMcpTools
     }
 
     /**
+     * @param  class-string<Repository>  $repositoryClass
      * @return Collection<int, McpToolDefinition>
      */
     protected function discoverActions(string $repositoryClass, Repository $repository): Collection
@@ -251,6 +253,7 @@ class BootMcpTools
     /**
      * Discover all getters for a repository.
      *
+     * @param  class-string<Repository>  $repositoryClass
      * @return Collection<int, McpToolDefinition>
      */
     protected function discoverGetters(string $repositoryClass, Repository $repository): Collection

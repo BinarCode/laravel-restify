@@ -24,7 +24,8 @@ use Laravel\Mcp\Server\Tool;
  * }
  *
  * @template TKey of array-key
- * @template TValue
+ *
+ * @template-covariant TValue
  *
  * @extends Collection<TKey, TValue>
  */
