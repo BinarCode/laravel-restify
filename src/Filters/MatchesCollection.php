@@ -18,6 +18,9 @@ use Illuminate\Support\Collection;
  */
 class MatchesCollection extends Collection
 {
+    /**
+     * @param  iterable<array-key, mixed>  $items
+     */
     public function __construct($items = [])
     {
         $unified = [];
@@ -48,11 +51,17 @@ class MatchesCollection extends Collection
         parent::__construct($unified);
     }
 
+    /**
+     * @return self<TKey, TValue>
+     */
     public function hydrateRepository(Repository $repository): self
     {
         return $this->each(fn (Filter $filter) => $filter->setRepository($repository));
     }
 
+    /**
+     * @return self<TKey, mixed>
+     */
     public function inQuery(RestifyRequest $request): self
     {
         return $this->filter(function (MatchFilter $filter) use ($request) {
@@ -83,11 +92,17 @@ class MatchesCollection extends Collection
         });
     }
 
+    /**
+     * @return self<TKey, mixed>
+     */
     public function authorized(RestifyRequest $request): self
     {
         return $this->filter(fn (MatchFilter $filter) => $filter->authorizedToSee($request));
     }
 
+    /**
+     * @return MatchesCollection<TKey, TValue>
+     */
     public function hydrateDefinition(RestifyRequest $request, Repository $repository): MatchesCollection
     {
         return $this->each(function (MatchFilter $filter) use ($repository, $request) {
@@ -103,13 +118,16 @@ class MatchesCollection extends Collection
         });
     }
 
+    /**
+     * @return $this
+     */
     public function normalize(): self
     {
         return $this;
     }
 
     /**
-     * @param  Builder|Relation  $builder
+     * @param  Builder<*>|Relation<*, *, *>  $builder
      * @return $this
      */
     public function apply(RestifyRequest $request, $builder): self

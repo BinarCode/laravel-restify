@@ -14,11 +14,17 @@ use Illuminate\Support\Collection;
 
 class GetterRequest extends RestifyRequest
 {
+    /**
+     * @return Collection<int, mixed>
+     */
     protected function availableGetters(): Collection
     {
         return collect($this->repository()->availableGetters($this));
     }
 
+    /**
+     * @return mixed
+     */
     public function getter()
     {
         return once(function () {
@@ -67,6 +73,10 @@ class GetterRequest extends RestifyRequest
             ->latest($this->model()->getKeyName());
     }
 
+    /**
+     * @param  int  $count
+     * @return array<int, mixed>
+     */
     public function collectRepositories(Getter $getter, $count, Closure $callback): array
     {
         $output = [];

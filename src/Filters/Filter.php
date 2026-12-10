@@ -31,8 +31,10 @@ abstract class Filter implements JsonSerializable
 
     public ?string $column = null;
 
+    /** @var (Closure(RestifyRequest): bool)|null */
     public ?Closure $canSeeCallback = null;
 
+    /** @var string|null */
     public static $uriKey;
 
     public ?string $relatedRepositoryKey = null;
@@ -64,8 +66,16 @@ abstract class Filter implements JsonSerializable
         $this->booted();
     }
 
+    /**
+     * @param  mixed  $value
+     * @return mixed
+     */
     abstract public function filter(RestifyRequest $request, Builder|Relation $query, $value);
 
+    /**
+     * @param  Closure(RestifyRequest): bool  $callback
+     * @return $this
+     */
     public function canSee(Closure $callback)
     {
         $this->canSeeCallback = $callback;
@@ -124,6 +134,10 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /**
+     * @param  mixed  $value
+     * @return bool
+     */
     public function invalidPayloadValue(Request $request, $value)
     {
         if (is_array($value)) {
@@ -186,6 +200,9 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /**
+     * @return array{key: string, url: string, display_key: mixed, label: string}|null
+     */
     public function getRelatedRepository(): ?array
     {
         return ($key = $this->getRelatedRepositoryKey())
@@ -259,6 +276,9 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /**
+     * @return void
+     */
     protected function booted() {}
 
     public function getType(): string

@@ -52,6 +52,8 @@ class SearchablesCollection extends Collection
 
     /**
      * Get searchable field names only (no filter objects).
+     *
+     * @return array<int, string>
      */
     public function fieldNames(): array
     {
@@ -84,6 +86,8 @@ class SearchablesCollection extends Collection
 
     /**
      * Process searchables for search functionality, creating SearchableFilter instances.
+     *
+     * @return Collection<TKey, Filter>
      */
     public function forSearch(Model $model, Repository $repository): Collection
     {
@@ -105,7 +109,7 @@ class SearchablesCollection extends Collection
     /**
      * Apply all searchable filters to the query with the given search value.
      *
-     * @param  Builder|Relation  $query
+     * @param  Builder<*>|Relation<*, *, *>  $query
      * @return $this
      */
     public function apply(RestifyRequest $request, $query, string $searchValue): self
@@ -117,6 +121,8 @@ class SearchablesCollection extends Collection
 
     /**
      * Set repository for all filters in the collection.
+     *
+     * @return self<TKey, TValue>
      */
     public function setRepository(Repository $repository): self
     {
@@ -129,6 +135,8 @@ class SearchablesCollection extends Collection
 
     /**
      * Qualify all column names with the model table.
+     *
+     * @return self<TKey, TValue>
      */
     public function qualifyColumns(Model $model): self
     {
@@ -142,6 +150,9 @@ class SearchablesCollection extends Collection
         });
     }
 
+    /**
+     * @return self<TKey, mixed>
+     */
     public function onlyBelongsTo(): self
     {
         return $this->filter(

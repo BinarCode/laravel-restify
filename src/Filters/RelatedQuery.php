@@ -4,12 +4,17 @@ namespace Binaryk\LaravelRestify\Filters;
 
 class RelatedQuery
 {
+    /** @var RelatedQueryCollection<array-key, RelatedQuery> */
     public RelatedQueryCollection $nested;
 
     public string $tree;
 
     public bool $serialized = false;
 
+    /**
+     * @param  array<int, string>  $columns
+     * @param  RelatedQueryCollection<array-key, RelatedQuery>|null  $nested
+     */
     public function __construct(
         public string $relation,
         public bool $loaded = false,
@@ -21,6 +26,9 @@ class RelatedQuery
         $this->serialized = false;
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function columns(): array
     {
         return $this->columns;

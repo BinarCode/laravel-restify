@@ -32,15 +32,26 @@ abstract class AdvancedFilter extends Filter
         return $this;
     }
 
+    /**
+     * @param  mixed  $default
+     * @return mixed
+     */
     protected function input(?string $key = null, $default = null)
     {
         return data_get($this->dataObject->value, $key, $default);
     }
 
+    /**
+     * @param  mixed  $default
+     * @return mixed
+     */
     protected function rest(?string $key = null, $default = null)
     {
         return data_get($this->dataObject->rest, $key, $default);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     abstract public function rules(Request $request): array;
 }

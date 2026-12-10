@@ -22,6 +22,8 @@ use Throwable;
 trait InteractWithRepositories
 {
     /**
+     * @param  string|null  $key
+     *
      * @throws Throwable
      */
     public function repository($key = null): Repository
@@ -85,6 +87,9 @@ trait InteractWithRepositories
         return $repository::newModel();
     }
 
+    /**
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     public function newQuery(?string $uriKey = null): Builder|Relation
     {
         if (! $this->isViaRepository()) {
@@ -99,6 +104,9 @@ trait InteractWithRepositories
         return $this->relatedEagerField()->getRelation();
     }
 
+    /**
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     public function modelQuery(?string $repositoryId = null, ?string $uriKey = null): Builder|Relation
     {
         return $this->newQuery($uriKey)->where(
@@ -125,6 +133,7 @@ trait InteractWithRepositories
 
     /**
      * @param  list<int|string>  $repositoryIds
+     * @return Builder<Model>|Relation<Model, Model, mixed>
      */
     public function modelsQuery(array $repositoryIds, ?string $uriKey = null): Builder|Relation
     {
@@ -174,6 +183,9 @@ trait InteractWithRepositories
         return once(fn () => $this->writableModelQuery(uriKey: $uriKey)->firstOrFail());
     }
 
+    /**
+     * @param  int|string|null  $id
+     */
     public function findModelOrFail($id = null, ?string $uriKey = null): Model
     {
         return $id
@@ -200,6 +212,9 @@ trait InteractWithRepositories
         return $parentRepository && $parentRepositoryId;
     }
 
+    /**
+     * @return Builder<Model>
+     */
     public function filteredQuery(): Builder
     {
         return RepositorySearchService::make()->search($this, $this->repository());

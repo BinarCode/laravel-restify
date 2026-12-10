@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 
 class MatchFilter extends Filter
 {
+    /** @var string|null */
     public static $uriKey = 'matches';
 
     public bool $negation = false;
@@ -19,6 +20,10 @@ class MatchFilter extends Filter
 
     public const TYPE = 'matchable';
 
+    /**
+     * @param  mixed  $value
+     * @return mixed
+     */
     public function filter(RestifyRequest $request, Builder|Relation $query, $value)
     {
         if (isset($this->resolver)) {

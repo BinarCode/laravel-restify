@@ -17,6 +17,7 @@ class SortableFilter extends Filter
 {
     use AppliesRelationJoin;
 
+    /** @var string|null */
     public static $uriKey = 'sortables';
 
     public string $direction = 'asc';
@@ -33,9 +34,9 @@ class SortableFilter extends Filter
     public const TYPE = 'sortable';
 
     /**
-     * @param  Builder  $query
+     * @param  Builder<*>|Relation<*, *, *>  $query
      * @param  string  $value
-     * @return Builder
+     * @return mixed
      */
     public function filter(RestifyRequest $request, Builder|Relation $query, $value)
     {
@@ -95,6 +96,10 @@ class SortableFilter extends Filter
         return $this->useJoin ?? (bool) config('restify.sort.use_joins_for_belongs_to', false);
     }
 
+    /**
+     * @param  Builder<*>|Relation<*, *, *>  $query
+     * @return Builder<*>|Relation<*, *, *>
+     */
     private function applyJoinSort(Builder|Relation $query, string $value): Builder|Relation
     {
         $relatedModel = $this->relation->getRelatedModel($this->repository);

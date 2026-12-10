@@ -5,6 +5,7 @@ namespace Binaryk\LaravelRestify\Http\Controllers;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
 use Binaryk\LaravelRestify\Restify;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
@@ -12,6 +13,9 @@ use Illuminate\Support\Str;
 
 class RestifyJsSetupController extends Controller
 {
+    /**
+     * @return JsonResponse
+     */
     public function __invoke(RestifyRequest $request)
     {
         if (App::environment('production')) {
@@ -24,6 +28,9 @@ class RestifyJsSetupController extends Controller
         ]);
     }
 
+    /**
+     * @return array<int, array<array-key, mixed>>
+     */
     private function repositories(RestifyRequest $request): array
     {
         $repositoriesPayload = [];
@@ -38,6 +45,9 @@ class RestifyJsSetupController extends Controller
         return $repositoriesPayload;
     }
 
+    /**
+     * @return array{domain: string, base: string}
+     */
     private function config(): array
     {
         return [
@@ -59,6 +69,9 @@ class RestifyJsSetupController extends Controller
         return $domain;
     }
 
+    /**
+     * @return void
+     */
     private function authorize(Request $request)
     {
         if ($request->input('token') !== config('restify.restifyjs.token')) {

@@ -5,6 +5,8 @@ namespace Binaryk\LaravelRestify\Filters;
 use Binaryk\LaravelRestify\Fields\BelongsTo;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Closure;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class SearchableFilter extends Filter
 {
@@ -16,10 +18,12 @@ class SearchableFilter extends Filter
 
     public const COLUMN_LOWER = 'lower';
 
+    /** @var array<int, mixed> */
     public array $computedColumns = [];
 
     public BelongsTo $belongsToField;
 
+    /** @var callable|null */
     protected $customClosure = null;
 
     private ?string $columnWrap = null;
@@ -27,6 +31,9 @@ class SearchableFilter extends Filter
     /** @var (callable(string): string)|null */
     private $valueTransformer = null;
 
+    /**
+     * @param  mixed  ...$arguments
+     */
     public static function make(...$arguments): static
     {
         $filter = new static(...$arguments);
@@ -92,6 +99,11 @@ class SearchableFilter extends Filter
         return $this;
     }
 
+    /**
+     * @param  Builder<*>|Relation<*, *, *>  $query
+     * @param  mixed  $value
+     * @return mixed
+     */
     public function filter(RestifyRequest $request, $query, $value)
     {
         // Use custom closure if available
@@ -154,6 +166,9 @@ class SearchableFilter extends Filter
         return $this;
     }
 
+    /**
+     * @param  mixed  ...$columns
+     */
     public function computed(...$columns): self
     {
         $this->computedColumns = collect($columns)->flatten()->all();
@@ -200,6 +215,9 @@ class SearchableFilter extends Filter
             : self::COLUMN_UPPER;
     }
 
+    /**
+     * @param  Builder<*>|Relation<*, *, *>  $query
+     */
     private function applyValueAndColumn(
         $query,
         string $column,
@@ -222,6 +240,9 @@ class SearchableFilter extends Filter
         $query->orWhereRaw("{$columnExpression} LIKE ?", ['%'.$transformedValue.'%']);
     }
 
+    /**
+     * @param  Builder<*>|Relation<*, *, *>  $query
+     */
     private function applyBelongsToSubquery(
         $query,
         string $column,

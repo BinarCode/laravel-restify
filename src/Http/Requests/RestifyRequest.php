@@ -32,6 +32,9 @@ class RestifyRequest extends FormRequest
     use InteractWithRepositories;
     use ResolvesRelatedModels;
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [];
@@ -300,6 +303,8 @@ class RestifyRequest extends FormRequest
     }
 
     /**
+     * @return array<array-key, mixed>
+     *
      * @throws JsonException
      */
     public function filters(): array

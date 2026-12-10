@@ -2185,48 +2185,6 @@ parameters:
 			path: src/Fields/OrganicField.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilter\:\:input\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/AdvancedFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilter\:\:input\(\) has parameter \$default with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/AdvancedFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilter\:\:rest\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/AdvancedFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilter\:\:rest\(\) has parameter \$default with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/AdvancedFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilter\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/AdvancedFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFilterPayloadDataObject\:\:__construct\(\) has parameter \$rest with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/AdvancedFilterPayloadDataObject.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\AdvancedFilterPayloadDataObject\:\:\$rest type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/AdvancedFilterPayloadDataObject.php
-
-		-
 			message: '#^Call to an undefined method object\:\:resolve\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -2253,24 +2211,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection\:\:apply\(\) has parameter \$query with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/AdvancedFiltersCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection\:\:apply\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/AdvancedFiltersCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection\:\:authorized\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/AdvancedFiltersCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection\:\:collectQueryFilters\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\AdvancedFiltersCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/AdvancedFiltersCollection.php
 
@@ -2317,30 +2257,6 @@ parameters:
 			path: src/Filters/Filter.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:authorizedToSee\(\) should return bool but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:booted\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:canSee\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:filter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -2349,30 +2265,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:filter\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:getRelatedRepository\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:invalidPayloadValue\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Filter\:\:invalidPayloadValue\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Filters/Filter.php
 
@@ -2455,12 +2347,6 @@ parameters:
 			path: src/Filters/Filter.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\Filter\:\:\$uriKey has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Filters/Filter.php
-
-		-
 			message: '#^Unable to resolve the template type TKey in call to function collect$#'
 			identifier: argument.templateType
 			count: 1
@@ -2491,12 +2377,6 @@ parameters:
 			path: src/Filters/MatchFilter.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:filter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/MatchFilter.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -2505,12 +2385,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:filter\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
 			count: 1
 			path: src/Filters/MatchFilter.php
 
@@ -2599,18 +2473,6 @@ parameters:
 			path: src/Filters/MatchFilter.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\MatchFilter\:\:\$uriKey has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Filters/MatchFilter.php
-
-		-
-			message: '#^Argument of an invalid type Illuminate\\Contracts\\Support\\Arrayable\<TKey of \(int\|string\), TValue\>\|iterable\<TKey of \(int\|string\), TValue\>\|null supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
 			message: '''
 				#^Call to deprecated method getColumn\(\) of class Binaryk\\LaravelRestify\\Filters\\Filter\:
 				use `column\(\)` instead$#
@@ -2652,48 +2514,6 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:apply\(\) has parameter \$builder with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:apply\(\) has parameter \$builder with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:authorized\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\MatchesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:hydrateDefinition\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\MatchesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:hydrateRepository\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\MatchesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:inQuery\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\MatchesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/MatchesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\MatchesCollection\:\:normalize\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\MatchesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/MatchesCollection.php
 
@@ -2758,44 +2578,8 @@ parameters:
 			path: src/Filters/RelatedDto.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:__construct\(\) has parameter \$related with generic class Binaryk\\LaravelRestify\\Filters\\RelatedQueryCollection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:getColumnsFor\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:getNestedFor\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\RelatedQueryCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:getRelatedQueryFor\(\) should return Binaryk\\LaravelRestify\\Filters\\RelatedQuery\|null but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:makeTreeForChild\(\) has parameter \$base with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:makeTreeForChild\(\) is unused\.$#'
 			identifier: method.unused
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:makeTreeForChild\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Filters/RelatedDto.php
 
@@ -2812,26 +2596,8 @@ parameters:
 			path: src/Filters/RelatedDto.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:searchInRelatedQuery\(\) should return Binaryk\\LaravelRestify\\Filters\\RelatedQuery\|null but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(Binaryk\\LaravelRestify\\Filters\\RelatedQuery, mixed\)\: void given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Binaryk\\LaravelRestify\\Filters\\RelatedQuery\>\:\:first\(\) expects \(callable\(Binaryk\\LaravelRestify\\Filters\\RelatedQuery, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Filters\\RelatedQuery\)\: \(Binaryk\\LaravelRestify\\Filters\\RelatedQuery\|null\) given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:first\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(Binaryk\\LaravelRestify\\Filters\\RelatedQuery\)\: \(Binaryk\\LaravelRestify\\Filters\\RelatedQuery\|null\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:\$nested type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Filters/RelatedDto.php
 
@@ -2842,117 +2608,15 @@ parameters:
 			path: src/Filters/RelatedDto.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:\$related with generic class Binaryk\\LaravelRestify\\Filters\\RelatedQueryCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:\$relatedArray type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\RelatedDto\:\:\$resolvedRelationships type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedDto.php
-
-		-
 			message: '#^Variable \$relatedQuery in PHPDoc tag @var does not exist\.$#'
 			identifier: varTag.variableNotFound
 			count: 1
 			path: src/Filters/RelatedDto.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedQuery\:\:__construct\(\) has parameter \$columns with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedQuery.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedQuery\:\:__construct\(\) has parameter \$nested with generic class Binaryk\\LaravelRestify\\Filters\\RelatedQueryCollection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/RelatedQuery.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\RelatedQuery\:\:columns\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/RelatedQuery.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\RelatedQuery\:\:\$nested with generic class Binaryk\\LaravelRestify\\Filters\\RelatedQueryCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/RelatedQuery.php
-
-		-
 			message: '#^Binary operation "\." between ''%%'' and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 4
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Cannot call method orWhere\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Cannot call method orWhereRaw\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:applyBelongsToSubquery\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:applyValueAndColumn\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:computed\(\) has parameter \$columns with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:filter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:filter\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:filter\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:make\(\) has parameter \$arguments with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Filters/SearchableFilter.php
 
 		-
@@ -2962,7 +2626,19 @@ parameters:
 			path: src/Filters/SearchableFilter.php
 
 		-
+			message: '#^Parameter \#1 \$column of method Illuminate\\Database\\Eloquent\\Builder\<\*\>\:\:orWhere\(\) expects array\<int\|string, mixed\>\|\(Closure\(Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Query\\Builder\)\: mixed\)\|Illuminate\\Contracts\\Database\\Query\\Expression\|string, Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Filters/SearchableFilter.php
+
+		-
 			message: '#^Parameter \#1 \$expression of static method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:selectRaw\(\) expects literal\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Filters/SearchableFilter.php
+
+		-
+			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<\*\>\:\:orWhereRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Filters/SearchableFilter.php
@@ -2986,18 +2662,6 @@ parameters:
 			path: src/Filters/SearchableFilter.php
 
 		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:\$computedColumns type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\SearchableFilter\:\:\$customClosure has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Filters/SearchableFilter.php
-
-		-
 			message: '#^Argument of an invalid type Illuminate\\Contracts\\Support\\Arrayable\<TKey of \(int\|string\), TValue\>\|iterable\<TKey of \(int\|string\), TValue\>\|null supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
@@ -3006,48 +2670,6 @@ parameters:
 		-
 			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:apply\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:apply\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:fieldNames\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:forSearch\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:onlyBelongsTo\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SearchablesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:qualifyColumns\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SearchablesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SearchablesCollection\:\:setRepository\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SearchablesCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/SearchablesCollection.php
 
@@ -3076,28 +2698,10 @@ parameters:
 			path: src/Filters/SearchablesCollection.php
 
 		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
 			message: '#^Result of && is always false\.$#'
 			identifier: booleanAnd.alwaysFalse
 			count: 1
 			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SelectFilter\:\:options\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Filters/SelectFilter.php
-
-		-
-			message: '#^Argument of an invalid type Illuminate\\Contracts\\Support\\Arrayable\<TKey of \(int\|string\), TValue\>\|iterable\<TKey of \(int\|string\), TValue\>\|null supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Filters/SortCollection.php
 
 		-
 			message: '#^Cannot access property \$column on mixed\.$#'
@@ -3114,54 +2718,6 @@ parameters:
 		-
 			message: '#^Cannot call method syncDirection\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:apply\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:authorized\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:forEager\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:hydrateDefinition\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:hydrateRepository\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:inRepository\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:normalize\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortCollection\:\:qualifyColumns\(\) return type with generic class Binaryk\\LaravelRestify\\Filters\\SortCollection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/SortCollection.php
 
@@ -3238,32 +2794,8 @@ parameters:
 			path: src/Filters/SortableFilter.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:applyJoinSort\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:applyJoinSort\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:applyJoinSort\(\) is unused\.$#'
 			identifier: method.unused
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:applyJoinSort\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:applyJoinSort\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/Filters/SortableFilter.php
 
@@ -3276,30 +2808,6 @@ parameters:
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:ensureLeftJoin\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:filter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:filter\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:filter\(\) should return Illuminate\\Database\\Eloquent\\Builder but returns mixed\.$#'
-			identifier: return.type
 			count: 1
 			path: src/Filters/SortableFilter.php
 
@@ -3340,7 +2848,7 @@ parameters:
 			path: src/Filters/SortableFilter.php
 
 		-
-			message: '#^Parameter \#2 \$direction of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderBy\(\) expects ''asc''\|''desc''\|SortDirection, string given\.$#'
+			message: '#^Parameter \#2 \$direction of method Illuminate\\Database\\Eloquent\\Builder\<\*\>\:\:orderBy\(\) expects ''asc''\|''desc''\|SortDirection, string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Filters/SortableFilter.php
@@ -3348,12 +2856,6 @@ parameters:
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:\$resolver \(callable\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: src/Filters/SortableFilter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Filters\\SortableFilter\:\:\$uriKey has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: src/Filters/SortableFilter.php
 
@@ -3370,26 +2872,8 @@ parameters:
 			path: src/Filters/SortableFilter.php
 
 		-
-			message: '#^Cannot call method orderByRaw\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Filters/Sorts/NaturalSortFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Sorts\\NaturalSortFilter\:\:__invoke\(\) has parameter \$query with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/Sorts/NaturalSortFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Sorts\\NaturalSortFilter\:\:__invoke\(\) has parameter \$request with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Filters/Sorts/NaturalSortFilter.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Filters\\Sorts\\NaturalSortFilter\:\:__invoke\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<\*\>\:\:orderByRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/Filters/Sorts/NaturalSortFilter.php
 
@@ -3712,12 +3196,6 @@ parameters:
 			path: src/Http/Controllers/Auth/LoginController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\Auth\\LogoutController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/Auth/LogoutController.php
-
-		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:createToken\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -3742,12 +3220,6 @@ parameters:
 			path: src/Http/Controllers/Auth/VerifyController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\Auth\\VerifyController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/Auth/VerifyController.php
-
-		-
 			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, array\<int, int\|string\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3766,12 +3238,6 @@ parameters:
 			path: src/Http/Controllers/Auth/VerifyController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\FieldDestroyController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/FieldDestroyController.php
-
-		-
 			message: '#^Cannot call method handleRequest\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -3784,20 +3250,8 @@ parameters:
 			path: src/Http/Controllers/PerformActionController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\PerformActionController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/PerformActionController.php
-
-		-
 			message: '#^Cannot call method handleRequest\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/PerformGetterController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\PerformGetterController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Http/Controllers/PerformGetterController.php
 
@@ -3808,20 +3262,8 @@ parameters:
 			path: src/Http/Controllers/PerformRepositoryActionController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\PerformRepositoryActionController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/PerformRepositoryActionController.php
-
-		-
 			message: '#^Cannot call method handleRequest\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/PerformRepositoryGetterController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\PerformRepositoryGetterController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Http/Controllers/PerformRepositoryGetterController.php
 
@@ -3907,12 +3349,6 @@ parameters:
 			path: src/Http/Controllers/ProfileUpdateController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryApplyFiltersController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryApplyFiltersController.php
-
-		-
 			message: '#^Cannot access property \$attachCallback on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -3921,12 +3357,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$detachCallback on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: src/Http/Controllers/RepositoryAttachController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryAttachController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Http/Controllers/RepositoryAttachController.php
 
@@ -3967,12 +3397,6 @@ parameters:
 			path: src/Http/Controllers/RepositoryDetachController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDetachController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryDetachController.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryDetachController\:\:belongsToManyField\(\) should return Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -3991,28 +3415,10 @@ parameters:
 			path: src/Http/Controllers/RepositoryDetachController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryFilterController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryFilterController.php
-
-		-
 			message: '#^Parameter \#1 \$string of function str_getcsv expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/Http/Controllers/RepositoryFilterController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryPatchController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryPatchController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositoryStoreBulkController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RepositoryStoreBulkController.php
 
 		-
 			message: '#^Cannot access property \$attachCallback on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
@@ -4023,12 +3429,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$detachCallback on Binaryk\\LaravelRestify\\Fields\\BelongsToMany\|null\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: src/Http/Controllers/RepositorySyncController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RepositorySyncController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Http/Controllers/RepositorySyncController.php
 
@@ -4081,91 +3481,19 @@ parameters:
 			path: src/Http/Controllers/RestController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:__call\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:errors\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:gate\(\) has parameter \$objects with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:gate\(\) has parameter \$policy with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:message\(\) has parameter \$msg with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:response\(\) has parameter \$data with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:response\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestController\:\:response\(\) has parameter \$status with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Parameter \#1 \$abilities of method Illuminate\\Contracts\\Auth\\Access\\Gate\:\:check\(\) expects iterable\|string\|UnitEnum, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Parameter \#1 \$type of class Binaryk\\LaravelRestify\\Exceptions\\Guard\\EntityNotFoundException constructor expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
-			message: '#^Parameter \#2 \$status of class Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse constructor expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RestController.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between true and false will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 4
 			path: src/Http/Controllers/RestController.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\Paginator\|Illuminate\\Pagination\\AbstractPaginator\:\:getCollection\(\)\.$#'
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\Paginator\<\(int\|string\), mixed\>\|Illuminate\\Pagination\\AbstractPaginator\<\(int\|string\), mixed\>\:\:getCollection\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\Paginator\|Illuminate\\Pagination\\AbstractPaginator\:\:toArray\(\)\.$#'
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\Paginator\<\(int\|string\), mixed\>\|Illuminate\\Pagination\\AbstractPaginator\<\(int\|string\), mixed\>\:\:toArray\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: src/Http/Controllers/RestResponse.php
@@ -4201,199 +3529,19 @@ parameters:
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Cannot call method id\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Cannot call method type\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
 			message: '#^Instanceof between Illuminate\\Database\\Eloquent\\Model and Illuminate\\Database\\Eloquent\\Model will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Instanceof between array and Illuminate\\Contracts\\Support\\Arrayable will always evaluate to false\.$#'
+			message: '#^Instanceof between array\<mixed\> and Illuminate\\Contracts\\Support\\Arrayable will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:__call\(\) has parameter \$args with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:__call\(\) has parameter \$func with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:beforeRespond\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:beforeRespond\(\) has parameter \$response with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:code\(\) has parameter \$code with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:created\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:data\(\) has parameter \$data with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:dump\(\) has parameter \$condition with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:getAttribute\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:getErrors\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:id\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:index\(\) has parameter \$meta with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:index\(\) has parameter \$paginator with generic class Illuminate\\Pagination\\AbstractPaginator but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:index\(\) has parameter \$paginator with generic interface Illuminate\\Contracts\\Pagination\\Paginator but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:line\(\) has parameter \$line with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:links\(\) has parameter \$links with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:message\(\) has parameter \$message with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:meta\(\) has parameter \$meta with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setAttributes\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setLink\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setLink\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setMeta\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setMeta\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:withResponse\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:withResponse\(\) has parameter \$request with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:withResponse\(\) has parameter \$response with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^PHPDoc tag @return with type \$this\(Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\)\|null is not subtype of native type Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Parameter \#1 \$attributes of method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setAttributes\(\) expects array, mixed given\.$#'
+			message: '#^Parameter \#1 \$attributes of method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:setAttributes\(\) expects array\<mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
@@ -4405,13 +3553,13 @@ parameters:
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Parameter \#1 \$string of function strtoupper expects string, mixed given\.$#'
+			message: '#^Parameter \#1 \$code of method Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:code\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Parameter \#2 \$args of function call_user_func_array expects array\<int\|string, mixed\>, mixed given\.$#'
+			message: '#^Parameter \#1 \$string of function strtoupper expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
@@ -4419,72 +3567,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 3
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$RESPONSE_DEFAULT_ATTRIBUTES has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$attributes type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$code \(int\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$errors type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$line \(int\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$links \(array\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$links type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$meta \(array\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Http/Controllers/RestResponse.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Controllers\\RestResponse\:\:\$meta type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Http/Controllers/RestResponse.php
 
@@ -4501,118 +3583,16 @@ parameters:
 			path: src/Http/Controllers/RestResponse.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestifyJsSetupController\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RestifyJsSetupController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestifyJsSetupController\:\:authorize\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Controllers/RestifyJsSetupController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestifyJsSetupController\:\:config\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestifyJsSetupController.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Controllers\\RestifyJsSetupController\:\:repositories\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Controllers/RestifyJsSetupController.php
-
-		-
 			message: '#^Parameter \#1 \$domain of method Binaryk\\LaravelRestify\\Http\\Controllers\\RestifyJsSetupController\:\:deleteFirstAndLastSlash\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/RestifyJsSetupController.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\AuthorizeRestify\:\:handle\(\) should return Illuminate\\Http\\Response but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Http/Middleware/AuthorizeRestify.php
-
-		-
-			message: '#^Cannot call method header\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\EnsureJsonApiHeaderMiddleware\:\:handle\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\EnsureJsonApiHeaderMiddleware\:\:handle\(\) has parameter \$guard with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\EnsureJsonApiHeaderMiddleware\:\:handle\(\) has parameter \$request with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$key of method Illuminate\\Support\\Collection\<int,string\>\:\:contains\(\) expects \(callable\(string, int\)\: bool\)\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Http\\Middleware\\EnsureJsonApiHeaderMiddleware\:\:\$acceptHeaders has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Http/Middleware/EnsureJsonApiHeaderMiddleware.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\RedirectIfAuthenticated\:\:handle\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\RedirectIfAuthenticated\:\:handle\(\) has parameter \$guard with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\RedirectIfAuthenticated\:\:handle\(\) has parameter \$request with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
-			message: '#^Parameter \#1 \$name of static method Illuminate\\Support\\Facades\\Auth\:\:guard\(\) expects string\|UnitEnum\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Middleware\\RestifyInjector\:\:handle\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Middleware/RestifyInjector.php
 
 		-
 			message: '#^Parameter \#3 \$guards \(array\<string\>\) of method Binaryk\\LaravelRestify\\Http\\Middleware\\RestifySanctumAuthenticate\:\:handle\(\) should be compatible with parameter \$guards \(string\) of method Illuminate\\Auth\\Middleware\\Authenticate\:\:handle\(\)$#'
@@ -4633,112 +3613,16 @@ parameters:
 			path: src/Http/Middleware/RestifySanctumAuthenticate.php
 
 		-
-			message: '#^Cannot call method first\(\) on mixed\.$#'
-			identifier: method.nonObject
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:availableActions\(\) should return Illuminate\\Support\\Collection\<int, mixed\> but returns Illuminate\\Support\\Collection\<int, Binaryk\\LaravelRestify\\Actions\\Action\|\(callable\(\)\: mixed\)\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Http/Requests/ActionRequest.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:action\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:availableActions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:collectRepositories\(\) has parameter \$count with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:collectRepositories\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Parameter \#1 \$count of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:chunk\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Parameter \#2 \$size of method Binaryk\\LaravelRestify\\Http\\Requests\\ActionRequest\:\:builder\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Requests/ActionRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:availableGetters\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:availableGetters\(\) should return Illuminate\\Support\\Collection\<int, mixed\> but returns Illuminate\\Support\\Collection\<int, Binaryk\\LaravelRestify\\Getters\\Getter\|\(callable\(\)\: mixed\)\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:collectRepositories\(\) has parameter \$count with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:collectRepositories\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:getter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Parameter \#1 \$count of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:chunk\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Parameter \#2 \$size of method Binaryk\\LaravelRestify\\Http\\Requests\\GetterRequest\:\:builder\(\) expects int, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Requests/GetterRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RepositoryStoreBulkRequest\:\:collectInput\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RepositoryStoreBulkRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RepositoryUpdateBulkRequest\:\:collectInput\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RepositoryUpdateBulkRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\ResetPasswordRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/ResetPasswordRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyLoginRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/RestifyLoginRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyPasswordEmailRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/RestifyPasswordEmailRequest.php
 
 		-
 			message: '#^Cannot call method all\(\) on mixed\.$#'
@@ -4759,33 +3643,15 @@ parameters:
 			path: src/Http/Requests/RestifyRequest.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filteredQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filteredQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder but returns Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filteredQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Relations\\Relation\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Http/Requests/RestifyRequest.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filters\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filters\(\) should return array but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:filters\(\) should return array\<mixed\> but returns mixed\.$#'
 			identifier: return.type
 			count: 2
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:findModelOrFail\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
 			path: src/Http/Requests/RestifyRequest.php
 
 		-
@@ -4795,56 +3661,8 @@ parameters:
 			path: src/Http/Requests/RestifyRequest.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelsQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelsQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:newQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:newQuery\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:relatedEagerField\(\) should return Binaryk\\LaravelRestify\\Fields\\EagerField but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:repository\(\) has parameter \$key with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Http/Requests/RestifyRequest.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Http/Requests/RestifyRequest.php
 
@@ -4867,7 +3685,7 @@ parameters:
 			path: src/Http/Requests/RestifyRequest.php
 
 		-
-			message: '#^Parameter \#1 \$repositoryId of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelQuery\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$repositoryId of method Binaryk\\LaravelRestify\\Http\\Requests\\RestifyRequest\:\:modelQuery\(\) expects string\|null, int\<min, \-1\>\|int\<1, max\>\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/Requests/RestifyRequest.php

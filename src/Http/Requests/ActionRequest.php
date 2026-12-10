@@ -14,11 +14,17 @@ use Illuminate\Support\Collection;
 
 class ActionRequest extends RestifyRequest
 {
+    /**
+     * @return Collection<int, mixed>
+     */
     protected function availableActions()
     {
         return $this->repository()->availableActions($this);
     }
 
+    /**
+     * @return mixed
+     */
     public function action()
     {
         return once(function () {
@@ -60,6 +66,10 @@ class ActionRequest extends RestifyRequest
             ->latest($this->model()->getKeyName());
     }
 
+    /**
+     * @param  int  $count
+     * @return array<int, mixed>
+     */
     public function collectRepositories(Action $action, $count, Closure $callback): array
     {
         $output = [];

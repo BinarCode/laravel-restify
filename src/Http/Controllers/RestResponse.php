@@ -38,6 +38,7 @@ use Throwable;
  */
 class RestResponse extends JsonResponse implements Responsable
 {
+    /** @var array<int, string> */
     public static $RESPONSE_DEFAULT_ATTRIBUTES = [
         'attributes',
         'line',
@@ -104,17 +105,23 @@ class RestResponse extends JsonResponse implements Responsable
      * The value of the attributes key MUST be an object (an “attributes object”).
      * Members of the attributes object (“attributes”) represent information
      * about the resource object in which it’s defined.
+     *
+     * @var array<array-key, mixed>
      */
     protected array $attributes;
 
     /**
      * Where specified, a meta member can be used to include non-standard meta-information.
      * The value of each meta member MUST be an object (a “meta object”).
+     *
+     * @var array<array-key, mixed>|null
      */
     protected ?array $meta = null;
 
     /**
      * A links object containing links related to the resource.
+     *
+     * @var array<array-key, mixed>
      */
     protected array $links;
 
@@ -128,10 +135,13 @@ class RestResponse extends JsonResponse implements Responsable
 
     private ?string $stack;
 
+    /** @var array<array-key, mixed> */
     private array $errors = [];
 
     /**
      * Key of the newly created resource.
+     *
+     * @var mixed
      */
     protected $id;
 
@@ -147,6 +157,9 @@ class RestResponse extends JsonResponse implements Responsable
      */
     public bool $debug = false;
 
+    /**
+     * @param  mixed  $data
+     */
     public function data($data = null): self
     {
         if (func_num_args()) {
@@ -164,7 +177,7 @@ class RestResponse extends JsonResponse implements Responsable
      * Set response errors.
      *
      * @param  mixed  $errors
-     * @return $this|null
+     * @return $this
      */
     public function errors($errors): self
     {
@@ -186,6 +199,9 @@ class RestResponse extends JsonResponse implements Responsable
         return $this;
     }
 
+    /**
+     * @param  int  $code
+     */
     public function code($code = self::REST_RESPONSE_SUCCESS_CODE): self
     {
         $this->code = $code;
@@ -193,6 +209,9 @@ class RestResponse extends JsonResponse implements Responsable
         return $this;
     }
 
+    /**
+     * @param  int|null  $line
+     */
     public function line($line): self
     {
         $this->line = $line;
@@ -235,6 +254,8 @@ class RestResponse extends JsonResponse implements Responsable
      * Magic to allow setting the response
      * code in method chaining.
      *
+     * @param  mixed  $func
+     * @param  array<array-key, mixed>  $args
      * @return $this|int|mixed|RestResponse
      */
     public function __call($func, $args)
@@ -281,6 +302,8 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set a root meta on response object.
      *
+     * @param  array-key  $name
+     * @param  mixed  $value
      * @return $this
      */
     public function setMeta($name, $value): self
@@ -293,6 +316,7 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set a root meta on response object.
      *
+     * @param  array<array-key, mixed>|Arrayable<array-key, mixed>|null  $meta
      * @return $this
      */
     public function meta($meta): self
@@ -309,6 +333,7 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set a root meta on response object.
      *
+     * @param  array<array-key, mixed>|Arrayable<array-key, mixed>  $links
      * @return $this
      */
     public function links($links): self
@@ -325,6 +350,8 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set a root link on response object.
      *
+     * @param  array-key  $name
+     * @param  mixed  $value
      * @return $this
      */
     public function setLink($name, $value): self
@@ -336,6 +363,8 @@ class RestResponse extends JsonResponse implements Responsable
 
     /**
      * Set message on response.
+     *
+     * @param  mixed  $message
      */
     public function message($message): self
     {
@@ -345,6 +374,7 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Get a response object root attribute.
      *
+     * @param  array-key  $name
      * @return mixed
      */
     public function getAttribute($name)
@@ -355,7 +385,8 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set attributes at root level.
      *
-     * @return mixed
+     * @param  array<array-key, mixed>  $attributes
+     * @return $this
      */
     public function setAttributes(array $attributes)
     {
@@ -367,7 +398,8 @@ class RestResponse extends JsonResponse implements Responsable
     /**
      * Set "id" at root level for a model.
      *
-     * @return mixed
+     * @param  mixed  $id
+     * @return $this
      */
     public function id($id): self
     {
@@ -416,6 +448,10 @@ class RestResponse extends JsonResponse implements Responsable
         return $this;
     }
 
+    /**
+     * @param  mixed  $response
+     * @return mixed
+     */
     public static function beforeRespond($response)
     {
         // The members data and errors MUST NOT coexist in the same document. - https://jsonapi.org/format/#introduction
@@ -485,17 +521,26 @@ class RestResponse extends JsonResponse implements Responsable
         return $this;
     }
 
+    /**
+     * @param  mixed  $response
+     * @param  mixed  $request
+     * @return void
+     */
     public function withResponse($response, $request)
     {
         //
     }
 
+    /**
+     * @return array<array-key, mixed>|null
+     */
     public function getErrors(): ?array
     {
         return $this->errors instanceof Arrayable ? $this->errors->toArray() : $this->errors;
     }
 
     /**
+     * @param  mixed  $condition
      * @return $this
      */
     public function dump(Throwable $exception, $condition)
@@ -539,11 +584,18 @@ class RestResponse extends JsonResponse implements Responsable
         return $this;
     }
 
+    /**
+     * @return self
+     */
     public static function created()
     {
         return (new self)->code(201);
     }
 
+    /**
+     * @param  AbstractPaginator<array-key, mixed>|Paginator<array-key, mixed>  $paginator
+     * @param  array<array-key, mixed>  $meta
+     */
     public static function index(AbstractPaginator|Paginator $paginator, array $meta = []): JsonResponse
     {
         return response()->json(

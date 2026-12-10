@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 
 class RestifyInjector
 {
+    /**
+     * @return mixed
+     */
     public function handle(Request $request, Closure $next)
     {
         app(Boot::class)->boot();

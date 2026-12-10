@@ -13,6 +13,9 @@ class RepositoryDetachController extends RepositoryController
 {
     use InteractsWithAttachers;
 
+    /**
+     * @return mixed
+     */
     public function __invoke(RepositoryDetachRequest $request)
     {
         $model = $request->findWritableModelOrFail();
