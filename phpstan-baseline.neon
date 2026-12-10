@@ -52,6 +52,12 @@ parameters:
 			path: src/Actions/Action.php
 
 		-
+			message: '#^Method Binaryk\\LaravelRestify\\Actions\\Action\:\:resolveVisibility\(\) should return bool but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Actions/Action.php
+
+		-
 			message: '#^Parameter \#1 \$object_or_class of function property_exists expects object\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -66,60 +72,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$allRules of callable Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction expects array\<string, array\<int, Illuminate\\Contracts\\Validation\\Rule\|string\>\>, array\<string, mixed\> given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnIndex \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnIndex \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnIndex \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnMcp \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnMcp \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnMcp \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnShow \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnShow \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Actions/Action.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Actions\\Action\:\:\$showOnShow \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Actions/Action.php
 
@@ -1519,12 +1471,6 @@ parameters:
 			path: src/Fields/File.php
 
 		-
-			message: '#^Undefined variable\: \$attribute$#'
-			identifier: variable.undefined
-			count: 1
-			path: src/Fields/File.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Fields\\HasMany\:\:authorizedToEnableRelationship\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -2248,6 +2194,12 @@ parameters:
 			path: src/Getters/Getter.php
 
 		-
+			message: '#^Method Binaryk\\LaravelRestify\\Getters\\Getter\:\:resolveVisibility\(\) should return bool but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Getters/Getter.php
+
+		-
 			message: '#^Parameter \#1 \$object_or_class of function property_exists expects object\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2262,60 +2214,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$allRules of callable Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction expects array\<string, array\<int, Illuminate\\Contracts\\Validation\\Rule\|string\>\>, array\<string, mixed\> given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnIndex \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnIndex \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnIndex \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnMcp \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnMcp \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnMcp \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnShow \(bool\) does not accept bool\|\(Closure\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnShow \(bool\) does not accept bool\|\(callable\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Getters/Getter.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Getters\\Getter\:\:\$showOnShow \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Getters/Getter.php
 
@@ -2469,12 +2367,6 @@ parameters:
 		-
 			message: '#^Negated boolean expression is always false\.$#'
 			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: src/Http/Controllers/ProfileUpdateController.php
-
-		-
-			message: '#^Parameter \#1 \$resource of method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:withResource\(\) expects Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Http/Controllers/ProfileUpdateController.php
 
@@ -5273,12 +5165,6 @@ parameters:
 			identifier: trait.unused
 			count: 1
 			path: src/Traits/PerformsRequestValidation.php
-
-		-
-			message: '#^Call to function is_callable\(\) with bool will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 3
-			path: src/Traits/Visibility.php
 
 		-
 			message: '#^Parameter \#2 \$allRules of callable Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction expects array\<string, array\<int, Illuminate\\Contracts\\Validation\\Rule\|string\>\>, array given\.$#'

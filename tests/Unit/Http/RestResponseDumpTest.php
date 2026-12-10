@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Binaryk\LaravelRestify\Tests\Unit\Http;
+
+use Binaryk\LaravelRestify\Http\Controllers\RestResponse;
+use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use PHPUnit\Framework\Attributes\Test;
+
+class RestResponseDumpTest extends IntegrationTestCase
+{
+    #[Test]
+    public function dumping_a_query_exception_does_not_crash_on_its_sqlstate_code(): void
+    {
+        Route::get('/dump-query-exception', function () {
+            try {
+                DB::select('select * from a_table_that_does_not_exist');
+            } catch (QueryException $exception) {
+                return (new RestResponse)->dump($exception, true)->respond();
+            }
+        });
+
+        $response = $this->getJson('/dump-query-exception')->assertOk();
+
+        $this->assertStringContainsString('a_table_that_does_not_exist', $response->getContent());
+    }
+}
