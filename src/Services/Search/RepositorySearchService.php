@@ -32,6 +32,9 @@ class RepositorySearchService
     /** @var Repository */
     protected $repository;
 
+    /**
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     public function search(RestifyRequest $request, Repository $repository): Builder|Relation
     {
         $this->repository = $repository;
@@ -108,6 +111,7 @@ class RepositorySearchService
 
     /**
      * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
      */
     public function prepareMatchFields(RestifyRequest $request, $query)
     {
@@ -119,8 +123,8 @@ class RepositorySearchService
     /**
      * Resolve orders.
      *
-     * @param  Builder  $query
-     * @return Builder
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
      */
     public function prepareOrders(RestifyRequest $request, $query)
     {
@@ -138,6 +142,10 @@ class RepositorySearchService
         return $query;
     }
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     public function prepareRelations(RestifyRequest $request, Builder|Relation $query): Builder|Relation
     {
         $eager = ($this->repository)::collectRelated()
@@ -268,6 +276,9 @@ class RepositorySearchService
         return false;
     }
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     */
     private function relationExists(Builder|Relation $query, string $relationPath): bool
     {
         try {
@@ -331,6 +342,9 @@ class RepositorySearchService
         return $query;
     }
 
+    /**
+     * @return callable(Builder<Model>|Relation<Model, Model, mixed>): mixed
+     */
     protected function applyIndexQuery(RestifyRequest $request, Repository $repository)
     {
         if ($request->isIndexRequest() || $request->isGlobalRequest()) {
@@ -344,6 +358,9 @@ class RepositorySearchService
         return fn ($query) => $query;
     }
 
+    /**
+     * @return Builder<Model>
+     */
     public function initializeQueryUsingScout(RestifyRequest $request, Repository $repository): Builder
     {
         try {
@@ -380,6 +397,10 @@ class RepositorySearchService
         };
     }
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     protected function applyFilters(RestifyRequest $request, Repository $repository, $query)
     {
         event(
@@ -394,6 +415,10 @@ class RepositorySearchService
         return $query;
     }
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return Builder<Model>|Relation<Model, Model, mixed>
+     */
     protected function applyGroupBy(RestifyRequest $request, Repository $repository, $query)
     {
         if (! $request->has('group_by')) {
@@ -448,6 +473,9 @@ class RepositorySearchService
 
     /**
      * Preemptively apply JOINs for all BelongsTo relationships that will be searched.
+     *
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @param  SearchablesCollection<array-key, mixed>  $searchablesCollection
      */
     private function applyBelongsToJoins(
         $query,

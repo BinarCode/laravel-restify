@@ -14,10 +14,13 @@ use Binaryk\LaravelRestify\Traits\Visibility;
 use Binaryk\LaravelRestify\Transaction;
 use Closure;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\JsonSchema\JsonSchema;
+use Illuminate\JsonSchema\Types\Type;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use JsonSerializable;
@@ -27,7 +30,7 @@ use ReturnTypeWillChange;
 /**
  * Class Action
  *
- * @method JsonResponse handle(Request $request, ?Model|Collection $models = null, ?int $row = null)
+ * @method JsonResponse handle(Request $request, Model|Collection<int, Model>|null $models = null, ?int $row = null)
  */
 abstract class Action implements JsonSerializable
 {
@@ -52,6 +55,10 @@ abstract class Action implements JsonSerializable
      */
     public bool $skipFieldFill = true;
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @return void
+     */
     public static function indexQuery(RestifyRequest $request, $query)
     {
         //
@@ -62,6 +69,9 @@ abstract class Action implements JsonSerializable
      */
     public string $description = '';
 
+    /**
+     * @return string
+     */
     public function name()
     {
         return Restify::humanize($this);
@@ -99,6 +109,8 @@ abstract class Action implements JsonSerializable
      * Get the payload available on the action.
      *
      *
+     * @return array<string, mixed>
+     *
      * @deprecated Use rules instead
      */
     public function payload(): array
@@ -108,6 +120,8 @@ abstract class Action implements JsonSerializable
 
     /**
      * Validation rules to be applied before the action is called.
+     *
+     * @return array<string, mixed>
      */
     public function rules(): array
     {
@@ -134,6 +148,9 @@ abstract class Action implements JsonSerializable
 
     //    abstract public function handle(ActionRequest $request, Collection $models): JsonResponse;
 
+    /**
+     * @return mixed
+     */
     public function handleRequest(ActionRequest $request)
     {
         if (! method_exists($this, 'handle')) {
@@ -240,6 +257,9 @@ abstract class Action implements JsonSerializable
         return $this->skipFieldFill;
     }
 
+    /**
+     * @return array<string, Type>
+     */
     public function toolSchema(JsonSchema $schema): array
     {
         return app(JsonSchemaFromRulesAction::class)($schema, $this->rules());

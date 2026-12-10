@@ -9,6 +9,13 @@ use Throwable;
 
 class Transaction
 {
+    /**
+     * @template TReturn
+     *
+     * @param  callable(string): TReturn  $callback
+     * @param  (callable(string): mixed)|null  $finished
+     * @return TReturn
+     */
     public static function run(callable $callback, ?callable $finished = null, ?ConnectionInterface $connection = null)
     {
         $connection ??= DB::connection();

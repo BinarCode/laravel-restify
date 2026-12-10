@@ -34,8 +34,14 @@ use Illuminate\Support\Facades\Route;
 
 class RoutesDefinition
 {
+    /**
+     * @var array<int|string, string|array<int, string>>
+     */
     private array $excludedMiddleware = [];
 
+    /**
+     * @return void
+     */
     public function __invoke(?string $uriKey = null)
     {
         $prefix = $uriKey ?: '{repository}';
@@ -207,6 +213,9 @@ class RoutesDefinition
             RestifyJsSetupController::class)->withoutMiddleware('auth:sanctum')->name('restifyjs.setup');
     }
 
+    /**
+     * @param  string|array<int, string>  ...$middleware
+     */
     public function withoutMiddleware(...$middleware): self
     {
         $this->excludedMiddleware = $middleware;

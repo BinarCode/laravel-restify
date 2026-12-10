@@ -8,6 +8,9 @@ use ReturnTypeWillChange;
 
 class ScopedRelatedItem implements JsonSerializable
 {
+    /**
+     * @param  array<array-key, mixed>  $data
+     */
     public function __construct(
         private readonly array $data,
     ) {}

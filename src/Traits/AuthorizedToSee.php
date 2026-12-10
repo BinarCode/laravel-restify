@@ -27,7 +27,7 @@ trait AuthorizedToSee
     /**
      * Set the callback to be run to authorize viewing the filter or action.
      *
-     * @return self
+     * @return $this
      */
     public function canSee(Closure $callback)
     {

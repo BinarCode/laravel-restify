@@ -25,6 +25,9 @@ class RoutesBoot
             ->defaultRoutes($config);
     }
 
+    /**
+     * @param  array<string, mixed>  $config
+     */
     public function defaultRoutes($config): self
     {
         Route::group($config, function () {
@@ -35,6 +38,9 @@ class RoutesBoot
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $config
+     */
     public function registerPrefixed($config): self
     {
         collect(Restify::$repositories)
@@ -53,6 +59,9 @@ class RoutesBoot
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $config
+     */
     public function registerPublic($config): self
     {
         collect(Restify::$repositories)

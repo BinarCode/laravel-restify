@@ -25,6 +25,8 @@ interface RestifySearchable
 
     /**
      * Get available attributes for query params search.
+     *
+     * @return array<array-key, mixed>
      */
     public static function searchables(): array;
 
@@ -43,8 +45,13 @@ interface RestifySearchable
      *
      * To use this filter we have to send in query:
      * [  'match' => [ 'id' => 1 ] ]
+     *
+     * @return array<array-key, mixed>
      */
     public static function matches(): array;
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function sorts(): array;
 }

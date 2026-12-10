@@ -39,12 +39,14 @@ class Restify
     /**
      * The callback used to render Restify's exceptions.
      *
-     * @var \Closure
+     * @var \Closure|string
      */
     public static $renderCallback;
 
     /**
      * Get the repository class name for a given key.
+     *
+     * @return class-string<Repository>|null
      */
     public static function repositoryClassForKey(string $key): ?string
     {
@@ -59,6 +61,8 @@ class Restify
 
     /**
      * Get the repository class for the prefix.
+     *
+     * @return class-string<Repository>|null
      */
     public static function repositoryClassForPrefix(string $prefix): ?string
     {
@@ -185,6 +189,8 @@ class Restify
     /**
      * Get the URI path prefix utilized by Restify.
      *
+     * @param  string|null  $plus
+     * @param  array<string, mixed>  $query
      * @return string
      */
     public static function path($plus = null, array $query = [])
@@ -215,6 +221,7 @@ class Restify
 
     /**
      * @param  \Closure|string  $callback
+     * @return void
      */
     public static function beforeEach($callback)
     {
@@ -225,12 +232,16 @@ class Restify
      * Set the callback used for intercepting any request exception.
      *
      * @param  \Closure|string  $callback
+     * @return void
      */
     public static function exceptionHandler($callback)
     {
         static::$renderCallback = $callback;
     }
 
+    /**
+     * @return array<int, class-string<Repository>>
+     */
     public static function globallySearchableRepositories(RestifyRequest $request): array
     {
         $searchableRepositories = array_filter(

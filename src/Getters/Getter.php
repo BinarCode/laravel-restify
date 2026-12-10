@@ -12,9 +12,12 @@ use Binaryk\LaravelRestify\Traits\Make;
 use Binaryk\LaravelRestify\Traits\ProxiesCanSeeToGate;
 use Binaryk\LaravelRestify\Traits\Visibility;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\JsonSchema\JsonSchema;
+use Illuminate\JsonSchema\Types\Type;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use JsonSerializable;
@@ -40,7 +43,7 @@ abstract class Getter implements JsonSerializable
     /**
      * The route action array.
      *
-     * @var array
+     * @var array<string, mixed>
      */
     public $action;
 
@@ -49,6 +52,9 @@ abstract class Getter implements JsonSerializable
      */
     public string $description = '';
 
+    /**
+     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     */
     public static function indexQuery(RestifyRequest $request, $query): void
     {
         //
@@ -61,12 +67,17 @@ abstract class Getter implements JsonSerializable
 
     /**
      * Validation rules to be applied to the getter parameters.
+     *
+     * @return array<string, mixed>
      */
     public function rules(): array
     {
         return [];
     }
 
+    /**
+     * @return array<string, Type>
+     */
     public function toolSchema(JsonSchema $schema): array
     {
         return app(JsonSchemaFromRulesAction::class)($schema, $this->rules());
@@ -126,6 +137,9 @@ abstract class Getter implements JsonSerializable
         return 'Not authorized to run this getter.';
     }
 
+    /**
+     * @param  string|array<int, string>  $middleware
+     */
     public function withoutMiddleware(string|array $middleware): self
     {
         $this->action['excluded_middleware'] = array_merge(
@@ -136,6 +150,9 @@ abstract class Getter implements JsonSerializable
         return $this;
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function excludedMiddleware(): array
     {
         return (array) ($this->action['excluded_middleware'] ?? []);

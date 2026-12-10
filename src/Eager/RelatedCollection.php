@@ -23,6 +23,9 @@ use Illuminate\Support\Collection;
  */
 class RelatedCollection extends Collection
 {
+    /**
+     * @return self<array-key, mixed>
+     */
     public function intoAssoc(): self
     {
         return $this->mapWithKeys(function ($value, $key) {
@@ -76,6 +79,9 @@ class RelatedCollection extends Collection
             })->filter();
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function forShow(RestifyRequest $request, Repository $repository): self
     {
         return $this->filter(function ($related) use ($request, $repository) {
@@ -87,6 +93,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function forIndex(RestifyRequest $request, Repository $repository): self
     {
         return $this->filter(function ($related) use ($request, $repository) {
@@ -98,6 +107,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function forMcp(RestifyRequest $request, Repository $repository): self
     {
         return $this->filter(function (Related $related) {
@@ -113,6 +125,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function inRequest(RestifyRequest $request, Repository $repository): self
     {
         return $this->filter(function (mixed $repositoryRelatedField, $repositoryRelatedKey) use (
@@ -142,6 +157,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<TKey, Related>
+     */
     public function mapIntoRelated(RestifyRequest $request, Repository $repository): self
     {
         return $this->map(function ($value, $key) use ($request, $repository) {
@@ -155,6 +173,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function authorized(RestifyRequest $request)
     {
         return $this
@@ -162,12 +183,18 @@ class RelatedCollection extends Collection
             ->filter(fn ($key, $value) => $key instanceof EagerField ? $key->authorize($request) : true);
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function onlySearchable(RestifyRequest $request): self
     {
         return $this->forBelongsToRelations($request)
             ->filter(fn (BelongsTo $field) => $field->isSearchable());
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function forRequest(RestifyRequest $request, Repository $repository): self
     {
         if (! $request->related()->hasRelated()) {
@@ -183,6 +210,9 @@ class RelatedCollection extends Collection
             ->when($repository->detectMcpRequest(), fn (self $collection) => $collection->forIndex($request, $repository));
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function unserialized(RestifyRequest $request, Repository $repository)
     {
         return $this->filter(function (Related $related) use ($request, $repository) {
@@ -194,6 +224,9 @@ class RelatedCollection extends Collection
         });
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public function markQuerySerialized(RestifyRequest $request, Repository $repository): self
     {
         return $this->each(function (Related $related) {

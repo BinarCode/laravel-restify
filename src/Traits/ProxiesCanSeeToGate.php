@@ -10,7 +10,8 @@ trait ProxiesCanSeeToGate
     /**
      * Indicate that the entity can be seen when a given authorization ability is available.
      *
-     * @return self
+     * @param  array<int, mixed>|null  $arguments
+     * @return $this
      */
     public function canSeeWhen(string $ability, ?array $arguments = [])
     {

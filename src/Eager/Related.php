@@ -26,7 +26,7 @@ class Related implements JsonSerializable
     /**
      * This is the default value.
      *
-     * @var callable|string|int
+     * @var mixed
      */
     private $value;
 
@@ -55,6 +55,9 @@ class Related implements JsonSerializable
         return $this->relation;
     }
 
+    /**
+     * @return mixed
+     */
     public function getValue()
     {
         return $this->value;

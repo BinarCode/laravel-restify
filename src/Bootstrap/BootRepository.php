@@ -6,7 +6,9 @@ use Binaryk\LaravelRestify\Repositories\Repository;
 
 class BootRepository
 {
-    /** * @var Repository */
+    /**
+     * @param  class-string<Repository>  $repository
+     */
     public function __construct(
         private string $repository
     ) {}

@@ -8,6 +8,9 @@ use Throwable;
 
 class RestifyHandler extends Handler
 {
+    /**
+     * @return array<array-key, mixed>
+     */
     protected function convertExceptionToArray(Throwable $e): array
     {
         $response = parent::convertExceptionToArray($e);

@@ -15,11 +15,18 @@ class ForgotPasswordNotification extends Notification implements ShouldQueue
         public string $url,
     ) {}
 
+    /**
+     * @param  mixed  $notifiable
+     * @return array<int, string>
+     */
     public function via($notifiable): array
     {
         return ['mail'];
     }
 
+    /**
+     * @param  mixed  $notifiable
+     */
     public function toMail($notifiable): MailMessage
     {
         return (new MailMessage)

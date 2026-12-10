@@ -9,6 +9,10 @@ use Exception;
  */
 class InstanceOfException extends Exception
 {
+    /**
+     * @param  string  $message
+     * @return static
+     */
     public static function because($message = '')
     {
         return new static($message);
