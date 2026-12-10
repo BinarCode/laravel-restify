@@ -11,8 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 /**
- * @template TKey of array-key
- * @template TValue
+ * @template TKey of array-key = array-key
+ * @template TValue of Field = Field
  *
  * @extends Collection<TKey, TValue>
  */

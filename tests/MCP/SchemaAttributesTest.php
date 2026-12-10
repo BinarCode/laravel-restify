@@ -319,6 +319,28 @@ class SchemaAttributesTest extends IntegrationTestCase
     }
 
     #[Test]
+    public function array_rules_pass_int_parameters_through_to_the_bounds(): void
+    {
+        $result = $this->convert([
+            'number' => ['numeric', ['between', 1, 9]],
+            'integer' => ['integer', ['max', 5]],
+        ]);
+
+        $this->assertSame(1, $result['number']->toArray()['minimum']);
+        $this->assertSame(9, $result['number']->toArray()['maximum']);
+        $this->assertSame(5, $result['integer']->toArray()['maximum']);
+    }
+
+    #[Test]
+    public function in_keeps_int_parameters_as_strings_on_a_string_type(): void
+    {
+        $result = $this->convert(['field' => ['string', ['in', 1, 2]]]);
+
+        $this->assertInstanceOf(StringType::class, $result['field']);
+        $this->assertSame(['1', '2'], $result['field']->toArray()['enum']);
+    }
+
+    #[Test]
     public function between_does_not_truncate_a_number_types_decimal_bounds(): void
     {
         $result = $this->convert(['field' => ['numeric', 'between:1.5,9.5']]);
