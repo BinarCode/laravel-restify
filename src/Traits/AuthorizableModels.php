@@ -119,6 +119,7 @@ trait AuthorizableModels
 
     /**
      * @param  string  $method
+     * @param  mixed  $model
      */
     public function authorizeToAttach(Request $request, $method, $model): bool
     {
@@ -144,6 +145,7 @@ trait AuthorizableModels
 
     /**
      * @param  string  $method
+     * @param  Collection<array-key, mixed>  $keys
      */
     public function authorizeToSync(Request $request, $method, Collection $keys): bool
     {
@@ -169,6 +171,8 @@ trait AuthorizableModels
 
     /**
      * @param  string  $method
+     * @param  mixed  $model
+     * @return void
      */
     public function authorizeToDetach(Request $request, $method, $model)
     {
@@ -191,6 +195,9 @@ trait AuthorizableModels
         $this->authorizeTo($request, 'updateBulk');
     }
 
+    /**
+     * @return void
+     */
     public function authorizeToDeleteBulk(Request $request)
     {
         $this->authorizeTo($request, 'deleteBulk');
@@ -215,6 +222,8 @@ trait AuthorizableModels
     }
 
     /**
+     * @param  iterable<string>|string  $ability
+     *
      * @throws AuthorizationException
      */
     public function authorizeTo(Request $request, iterable|string $ability): void
@@ -224,6 +233,9 @@ trait AuthorizableModels
         }
     }
 
+    /**
+     * @param  iterable<string>|string  $ability
+     */
     public function authorizedTo(Request $request, iterable|string $ability): bool
     {
         if (! static::authorizable()) {

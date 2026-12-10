@@ -25,7 +25,7 @@ use Illuminate\Support\Str;
  * @property string $original
  * @property string $changes
  * @property string $exception
- * @property ?array $meta
+ * @property ?array<string, mixed> $meta
  */
 class ActionLog extends Model
 {
@@ -47,6 +47,9 @@ class ActionLog extends Model
 
     public const ACTION_DELETED = 'Deleted';
 
+    /**
+     * @param  array<string, mixed>|null  $dirty
+     */
     public static function forRepositoryStored(Model $model, ?Authenticatable $user = null, ?array $dirty = null): self
     {
         return new static([
@@ -135,6 +138,9 @@ class ActionLog extends Model
         ]);
     }
 
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
     public static function register(
         string $name,
         Model $actionable,
@@ -162,6 +168,9 @@ class ActionLog extends Model
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $metas
+     */
     public function withMetas(array $metas): self
     {
         $this->meta = $metas;

@@ -4,6 +4,7 @@ namespace Binaryk\LaravelRestify\Services\Search;
 
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class GlobalSearch
@@ -18,10 +19,13 @@ class GlobalSearch
     /**
      * The repository class names that should be searched.
      *
-     * @var Collection
+     * @var iterable<array-key, class-string<Repository>>
      */
     public $repositories;
 
+    /**
+     * @param  iterable<array-key, class-string<Repository>>  $repositories
+     */
     public function __construct(RestifyRequest $request, $repositories)
     {
         $this->request = $request;
@@ -31,7 +35,7 @@ class GlobalSearch
     /**
      * Get the matching repositories.
      *
-     * @return array
+     * @return array<int, array<string, mixed>>
      */
     public function get()
     {
@@ -65,7 +69,7 @@ class GlobalSearch
     /**
      * Get the search results for the repositories.
      *
-     * @return array
+     * @return array<string, Collection<int, Model>>
      */
     protected function getSearchResults()
     {

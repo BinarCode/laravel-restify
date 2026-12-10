@@ -12,6 +12,10 @@ trait Visibility
 
     public bool $showOnMcp = true;
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnShow($callback = true)
     {
         $this->showOnShow = $callback;
@@ -19,6 +23,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnIndex($callback = true)
     {
         $this->showOnIndex = $callback;
@@ -26,6 +34,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool  $value
+     * @return $this
+     */
     public function onlyOnShow($value = true)
     {
         $this->showOnIndex = ! $value;
@@ -34,6 +46,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool  $value
+     * @return $this
+     */
     public function onlyOnIndex($value = true)
     {
         $this->showOnIndex = $value;
@@ -42,6 +58,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromShow($callback = true)
     {
         $this->showOnShow = is_callable($callback) ? function () use ($callback) {
@@ -52,6 +72,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromIndex($callback = true)
     {
         $this->showOnIndex = is_callable($callback) ? function () use ($callback) {
@@ -62,6 +86,9 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnShow(RestifyRequest $request, $repository): bool
     {
         if (is_callable($this->showOnShow)) {
@@ -71,16 +98,25 @@ trait Visibility
         return $this->showOnShow;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenOnShow(RestifyRequest $request, $repository): bool
     {
         return $this->isShownOnShow($request, $repository) === false;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnIndex(RestifyRequest $request, $repository): bool
     {
         return $this->isHiddenOnIndex($request, $repository) === false;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenOnIndex(RestifyRequest $request, $repository): bool
     {
         if (is_callable($this->showOnIndex)) {
@@ -90,6 +126,10 @@ trait Visibility
         return ! $this->showOnIndex;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnMcp($callback = true)
     {
         $this->showOnMcp = $callback;
@@ -97,6 +137,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool  $value
+     * @return $this
+     */
     public function onlyOnMcp($value = true)
     {
         $this->showOnIndex = ! $value;
@@ -106,6 +150,10 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromMcp($callback = true)
     {
         $this->showOnMcp = is_callable($callback) ? function () use ($callback) {
@@ -116,6 +164,9 @@ trait Visibility
         return $this;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnMcp(RestifyRequest $request, $repository): bool
     {
         if (is_callable($this->showOnMcp)) {
@@ -125,6 +176,9 @@ trait Visibility
         return $this->showOnMcp;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenFromMcp(RestifyRequest $request, $repository): bool
     {
         return $this->isShownOnMcp($request, $repository) === false;

@@ -9,6 +9,9 @@ use Exception;
  */
 class SanctumUserException extends Exception
 {
+    /**
+     * @return static
+     */
     public static function wrongConfiguration()
     {
         return new static('Auth provider should be [sanctum] in the configuration [restify.auth.provider].');

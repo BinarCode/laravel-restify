@@ -10,9 +10,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
+use Illuminate\JsonSchema\Types\Type;
 use Illuminate\Support\Collection;
 
 if (! function_exists('field')) {
+    /**
+     * @param  mixed  ...$args
+     */
     function field(...$args): Field
     {
         return Field::new(...$args);
@@ -27,6 +31,10 @@ if (! function_exists('isRestify')) {
 }
 
 if (! function_exists('data')) {
+    /**
+     * @param  array<string, array<string>|string>  $headers
+     * @param  int  $options
+     */
     function data(mixed $data = [], int $status = 200, array $headers = [], $options = 0): JsonResponse
     {
         return response()->json([
@@ -56,6 +64,9 @@ if (! function_exists('id')) {
 }
 
 if (! function_exists('rest')) {
+    /**
+     * @param  mixed  ...$models
+     */
     function rest(...$models): Serializer
     {
         $models = Collection::make($models)->flatten()->filter(fn (mixed $model): bool => $model instanceof Model);
@@ -152,8 +163,8 @@ if (! function_exists('mcpSchema')) {
     /**
      * Convert Laravel validation rules to MCP JSON Schema.
      *
-     * @param  array  $rules  Laravel validation rules
-     * @return array Array of Type instances keyed by attribute name
+     * @param  array<string, mixed>  $rules  Laravel validation rules
+     * @return array<string, Type> Array of Type instances keyed by attribute name
      */
     function mcpSchema(array $rules): array
     {

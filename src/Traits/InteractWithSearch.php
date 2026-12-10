@@ -28,6 +28,9 @@ trait InteractWithSearch
 
     public static int $defaultRelatablePerPage = 15;
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function searchables(): array
     {
         return static::$search;
@@ -64,21 +67,33 @@ trait InteractWithSearch
             ->all();
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function related(): array
     {
         return static::$related ?? [];
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function include(): array
     {
         return static::related();
     }
 
+    /**
+     * @return RelatedCollection<array-key, mixed>
+     */
     public static function collectRelated(): RelatedCollection
     {
         return RelatedCollection::make(static::include());
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function matches(): array
     {
         return empty(static::$match)
@@ -86,6 +101,9 @@ trait InteractWithSearch
             : static::$match;
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function sorts(): array
     {
         return empty(static::$sort)
@@ -93,12 +111,17 @@ trait InteractWithSearch
             : static::$sort;
     }
 
+    /**
+     * @return SortCollection<array-key, mixed>
+     */
     public static function collectSortables(RestifyRequest $request, Repository $repository): SortCollection
     {
         return static::collectSorts($request, $repository);
     }
 
     /**
+     * @return SortCollection<array-key, mixed>
+     *
      * @deprecated use collectSortables instead
      */
     public static function collectSorts(RestifyRequest $request, Repository $repository): SortCollection
@@ -114,6 +137,9 @@ trait InteractWithSearch
         return new SortCollection($requestSorts);
     }
 
+    /**
+     * @return Collection<array-key, SortableFilter>
+     */
     public static function collectFieldSorts(RestifyRequest $request, Repository $repository): Collection
     {
         return $repository->collectFields($request)
@@ -126,6 +152,9 @@ trait InteractWithSearch
             });
     }
 
+    /**
+     * @return SearchablesCollection<array-key, mixed>
+     */
     public static function collectSearchables(RestifyRequest $request, Repository $repository): SearchablesCollection
     {
         // Start with repository-level searchables
@@ -153,6 +182,9 @@ trait InteractWithSearch
             ->qualifyColumns($repository->model());
     }
 
+    /**
+     * @return Collection<array-key, SearchableFilter>
+     */
     public static function collectFieldSearchables(RestifyRequest $request, Repository $repository): Collection
     {
         return $repository->collectFields($request)
@@ -190,6 +222,9 @@ trait InteractWithSearch
             });
     }
 
+    /**
+     * @return MatchesCollection<array-key, mixed>
+     */
     public static function collectMatches(RestifyRequest $request, Repository $repository): MatchesCollection
     {
         $fieldMatches = static::collectFieldMatches($request, $repository);
@@ -202,6 +237,9 @@ trait InteractWithSearch
             ->hydrateDefinition($request, $repository);
     }
 
+    /**
+     * @return Collection<array-key, MatchFilter>
+     */
     public static function collectFieldMatches(RestifyRequest $request, Repository $repository): Collection
     {
         return $repository->collectFields($request)
@@ -227,6 +265,9 @@ trait InteractWithSearch
             });
     }
 
+    /**
+     * @param  string|null  $type
+     */
     public static function collectFilters($type): Collection
     {
         $filters = collect([
@@ -265,6 +306,9 @@ trait InteractWithSearch
         })->values();
     }
 
+    /**
+     * @return AdvancedFiltersCollection<array-key, mixed>
+     */
     public function collectAdvancedFilters(RestifyRequest $request): AdvancedFiltersCollection
     {
         return AdvancedFiltersCollection::make($this->filters($request))->authorized($request);

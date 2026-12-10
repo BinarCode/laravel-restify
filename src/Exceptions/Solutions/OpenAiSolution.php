@@ -47,6 +47,9 @@ class OpenAiSolution
         ])->render();
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getDocumentationLinks(): array
     {
         return [];

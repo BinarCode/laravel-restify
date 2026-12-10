@@ -10,6 +10,9 @@ use ReflectionParameter;
 
 class CustomRoutesBoot
 {
+    /**
+     * @param  list<class-string<Repository>>|null  $repositories
+     */
     public function __construct(
         private ?array $repositories = null
     ) {
