@@ -12,6 +12,9 @@ class RestifyRouteListCommand extends RouteListCommand
 
     protected $description = 'Display all registered Restify routes.';
 
+    /**
+     * @return array<array-key, mixed>
+     */
     protected function getRoutes()
     {
         $base = str(config('restify.base'))
@@ -39,6 +42,9 @@ class RestifyRouteListCommand extends RouteListCommand
         return $this->pluckColumns($routes);
     }
 
+    /**
+     * @return void
+     */
     protected function configureOptions()
     {
         parent::configureOptions();

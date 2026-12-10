@@ -18,6 +18,9 @@ class DevCommand extends Command
 
     protected $description = 'Add laravel-restify from a local directory.';
 
+    /**
+     * @return bool|int
+     */
     public function handle()
     {
         if (! $this->confirmToProceed()) {
@@ -43,6 +46,9 @@ class DevCommand extends Command
         return 0;
     }
 
+    /**
+     * @return void
+     */
     protected function addPackageToRootComposer()
     {
         $composer = json_decode(file_get_contents(base_path('composer.json')), true);
@@ -55,6 +61,9 @@ class DevCommand extends Command
         );
     }
 
+    /**
+     * @return void
+     */
     protected function addRepositoryToRootComposer()
     {
         $composer = json_decode(file_get_contents(base_path('composer.json')), true);
@@ -96,11 +105,19 @@ class DevCommand extends Command
         );
     }
 
+    /**
+     * @return void
+     */
     protected function composerUpdate()
     {
         $this->executeCommand('composer update binaryk/laravel-restify', getcwd());
     }
 
+    /**
+     * @param  string  $command
+     * @param  string|false  $path
+     * @return void
+     */
     protected function executeCommand($command, $path)
     {
         $process = (Process::fromShellCommandline($command, $path))->setTimeout(null);
@@ -121,11 +138,17 @@ class DevCommand extends Command
             : '*';
     }
 
+    /**
+     * @return string
+     */
     public function resolvePath()
     {
         return $this->option('path') ?: $this->resolveDefaultPath();
     }
 
+    /**
+     * @return string
+     */
     private function resolveDefaultPath()
     {
         return $this->option('git')

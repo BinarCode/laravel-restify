@@ -33,16 +33,27 @@ class FilterCommand extends GeneratorCommand
         return $this->replaceUsage($this->replaceModel(parent::buildClass($name)));
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceModel($stub)
     {
         return str_replace(['{{ parent }}', '{{parent}}'], $this->parent()['parent'], $stub);
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceUsage($stub)
     {
         return str_replace(['{{ usage }}', '{{usage}}'], $this->parent()['usage'], $stub);
     }
 
+    /**
+     * @return array{parent: string, usage: string, namespace: string}
+     */
     protected function parent(): array
     {
         if ($this->option('sort')) {

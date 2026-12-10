@@ -12,6 +12,10 @@ use Illuminate\Support\Str;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Finder\Finder;
 
+/**
+ * @phpstan-type FieldData array{name: string, type: string, restify_field: string|null}
+ * @phpstan-type ModelData array{class: string, name: string, file_path: string|false, namespace: string, table: string|null, fields: list<FieldData>}
+ */
 class GenerateRepositoriesCommand extends Command
 {
     use ConfirmableTrait;
@@ -122,6 +126,9 @@ class GenerateRepositoriesCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @return Collection<int, ModelData>
+     */
     protected function discoverModels(): Collection
     {
         $models = collect();
@@ -220,6 +227,9 @@ class GenerateRepositoriesCommand extends Command
         return null;
     }
 
+    /**
+     * @return list<FieldData>
+     */
     protected function analyzeModelFields(string $className): array
     {
         $fields = [];
@@ -326,6 +336,10 @@ class GenerateRepositoriesCommand extends Command
         return $field;
     }
 
+    /**
+     * @param  Collection<int, ModelData>  $models
+     * @return Collection<int, ModelData>
+     */
     protected function filterModels(Collection $models): Collection
     {
         // Filter by --only option
@@ -376,6 +390,9 @@ class GenerateRepositoriesCommand extends Command
         $this->info("Selected: {$choice} structure");
     }
 
+    /**
+     * @param  Collection<int, ModelData>  $models
+     */
     protected function showPreview(Collection $models): void
     {
         $this->newLine();
@@ -460,6 +477,10 @@ class GenerateRepositoriesCommand extends Command
         $this->newLine();
     }
 
+    /**
+     * @param  Collection<int, ModelData>  $models
+     * @return Collection<int, non-falsy-string>
+     */
     protected function checkExistingRepositories(Collection $models): Collection
     {
         return $models->filter(function ($model) {
@@ -471,6 +492,9 @@ class GenerateRepositoriesCommand extends Command
         });
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function generateRepositoryForModel(array $modelData): string
     {
         $repositoryPath = $this->getRepositoryFilePath($modelData);
@@ -495,6 +519,9 @@ class GenerateRepositoriesCommand extends Command
         return 'generated';
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function generateRepositoryContent(array $modelData): string
     {
         $className = $modelData['name'].'Repository';
@@ -527,6 +554,9 @@ class {$className} extends Repository
 PHP;
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function generateFields(array $modelData): string
     {
         $fieldsCode = [];
@@ -549,6 +579,9 @@ PHP;
         return implode("\n", $fieldsCode);
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function getRepositoryNamespace(array $modelData): string
     {
         $baseNamespace = 'App\\Restify';
@@ -560,6 +593,9 @@ PHP;
         return $baseNamespace;
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function getRepositoryPath(array $modelData): string
     {
         $namespace = $this->getRepositoryNamespace($modelData);
@@ -568,6 +604,9 @@ PHP;
         return str_replace('\\', '/', str_replace('App\\', 'app/', $namespace)).'/'.$className.'.php';
     }
 
+    /**
+     * @param  ModelData  $modelData
+     */
     protected function getRepositoryFilePath(array $modelData): string
     {
         return base_path($this->getRepositoryPath($modelData));

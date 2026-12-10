@@ -7,12 +7,6 @@ parameters:
 			path: config/restify.php
 
 		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Actions\\Action\:\:indexQuery\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Actions/Action.php
-
-		-
 			message: '''
 				#^Call to deprecated method payload\(\) of class Binaryk\\LaravelRestify\\Actions\\Action\:
 				Use rules instead$#
@@ -466,62 +460,8 @@ parameters:
 			path: src/Commands/DevCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:addPackageToRootComposer\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:addRepositoryToRootComposer\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:composerUpdate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:executeCommand\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:executeCommand\(\) has parameter \$command with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:executeCommand\(\) has parameter \$path with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:handle\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:resolveDefaultPath\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:resolvePath\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Parameter \#1 \$command of static method Symfony\\Component\\Process\\Process\:\:fromShellCommandline\(\) expects string, mixed given\.$#'
-			identifier: argument.type
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\DevCommand\:\:resolvePath\(\) should return string but returns array\|float\|int\<min, \-1\>\|int\<1, max\>\|string\|true\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Commands/DevCommand.php
 
@@ -550,13 +490,7 @@ parameters:
 			path: src/Commands/DevCommand.php
 
 		-
-			message: '#^Parameter \#2 \$cwd of static method Symfony\\Component\\Process\\Process\:\:fromShellCommandline\(\) expects string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/DevCommand.php
-
-		-
-			message: '#^Parameter \#2 \$needles of static method Illuminate\\Support\\Str\:\:contains\(\) expects iterable\<string\>\|string, mixed given\.$#'
+			message: '#^Parameter \#2 \$cwd of static method Symfony\\Component\\Process\\Process\:\:fromShellCommandline\(\) expects string\|null, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Commands/DevCommand.php
@@ -574,88 +508,10 @@ parameters:
 			path: src/Commands/DevCommand.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:buildClass\(\) should return string but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:handle\(\) should return bool\|null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
 			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:parent\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:replaceModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:replaceModel\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:replaceUsage\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\FilterCommand\:\:replaceUsage\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/FilterCommand.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''            '' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''App\\\\Restify\\\\Domains\\\\'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Binary operation "\." between mixed and ''Repository'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 3
-			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
 			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
@@ -664,86 +520,8 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Cannot access offset ''class'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Cannot access offset ''fields'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Cannot access offset ''name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 10
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Cannot access offset ''restify_field'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Cannot access offset ''table'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:analyzeModelFields\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:checkExistingRepositories\(\) has parameter \$models with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:checkExistingRepositories\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:discoverModels\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:filterModels\(\) has parameter \$models with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:filterModels\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:generateFields\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:generateRepositoryContent\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:generateRepositoryForModel\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:discoverModels\(\) should return Illuminate\\Support\\Collection\<int, array\{class\: string, name\: string, file_path\: string\|false, namespace\: string, table\: string\|null, fields\: list\<array\{name\: string, type\: string, restify_field\: string\|null\}\>\}\> but returns Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
 
@@ -754,85 +532,13 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:getRepositoryFilePath\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:getRepositoryNamespace\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:getRepositoryPath\(\) has parameter \$modelData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:showPreview\(\) has parameter \$models with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_filter expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$column of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:mapColumnToRestifyField\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$modelData of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:generateRepositoryForModel\(\) expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$modelData of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:getRepositoryFilePath\(\) expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$modelData of method Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:getRepositoryPath\(\) expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
 			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of function count expects array\|Countable, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, Closure\(mixed\)\: mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Parameter \#2 \$column of static method Illuminate\\Support\\Facades\\Schema\:\:getColumnType\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(array\{name\: string, type\: string, restify_field\: string\|null\}\)\: bool\)\|null, Closure\(mixed\)\: \(string\|null\) given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
@@ -850,68 +556,8 @@ parameters:
 			path: src/Commands/GenerateRepositoriesCommand.php
 
 		-
-			message: '#^Part \$field\[''restify_field''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$firstModel\[''class''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$firstModel\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$modelClass \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$modelData\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 5
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$model\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$repo \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Part \$tableName \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
 			message: '#^Property Binaryk\\LaravelRestify\\Commands\\GenerateRepositoriesCommand\:\:\$chosenStructure \(string\) does not accept array\|string\.$#'
 			identifier: assign.propertyType
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Commands/GenerateRepositoriesCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
 			count: 1
 			path: src/Commands/GenerateRepositoriesCommand.php
 
@@ -922,103 +568,25 @@ parameters:
 			path: src/Commands/GetterCommand.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Call to an undefined method object\:\:collectFields\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
 			message: '#^Call to function method_exists\(\) with Binaryk\\LaravelRestify\\Fields\\Field and ''guessFieldType'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Commands/GraphqlGenerateCommand.php
 
 		-
-			message: '#^Cannot access property \$attribute on mixed\.$#'
-			identifier: property.nonObject
+			message: '#^Call to protected method resolveAttribute\(\) of class Binaryk\\LaravelRestify\\Fields\\Field\.$#'
+			identifier: method.protected
 			count: 3
 			path: src/Commands/GraphqlGenerateCommand.php
 
 		-
-			message: '#^Cannot call method resolveAttribute\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:buildSchemaContent\(\) has parameter \$mutations with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:buildSchemaContent\(\) has parameter \$queries with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:buildSchemaContent\(\) has parameter \$types with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:checkExistingFiles\(\) has parameter \$repositories with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:checkExistingFiles\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:generateResolvers\(\) has parameter \$repositories with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:generateSchema\(\) has parameter \$repositories with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getOutputPath\(\) should return string but returns array\|float\|int\<min, \-1\>\|int\<1, max\>\|string\|true\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:checkExistingFiles\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Commands/GraphqlGenerateCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getRelationshipTypeName\(\) has parameter \$field with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getRepositories\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getRepositoryUriKey\(\) should return string but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getOutputPath\(\) should return string but returns array\|float\|int\<min, \-1\>\|int\<1, max\>\|string\|true\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Commands/GraphqlGenerateCommand.php
@@ -1030,116 +598,8 @@ parameters:
 			path: src/Commands/GraphqlGenerateCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:shouldGenerateRelationshipType\(\) has parameter \$field with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:showPreview\(\) has parameter \$repositories with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:__call\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:__call\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:__call\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:__get\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:__get\(\) has parameter \$key with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:can\(\) has parameter \$permission with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:cannot\(\) has parameter \$permission with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:getKey\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Method class@anonymous/src/Commands/GraphqlGenerateCommand\.php\:617\:\:id\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$field of method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:mapFieldToGraphQLType\(\) expects Binaryk\\LaravelRestify\\Fields\\Field, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$repositoryName of method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:generateResolverClass\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$repositoryName of method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getGraphQLTypeName\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$repositoryName of method Binaryk\\LaravelRestify\\Commands\\GraphqlGenerateCommand\:\:getRepositoryClass\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$string of function strtolower expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of function count expects array\|Countable, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
-			identifier: argument.type
+			message: '#^Method Binaryk\\LaravelRestify\\Fields\\Field\:\:resolveAttribute\(\) invoked with 0 parameters, 2 required\.$#'
+			identifier: arguments.count
 			count: 3
 			path: src/Commands/GraphqlGenerateCommand.php
 
@@ -1147,30 +607,6 @@ parameters:
 			message: '#^Part \$fieldName \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
 			count: 3
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Part \$file \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Part \$repo \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 2
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Commands/GraphqlGenerateCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
 			path: src/Commands/GraphqlGenerateCommand.php
 
 		-
@@ -1186,32 +622,14 @@ parameters:
 			path: src/Commands/PolicyCommand.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
 			message: '#^Cannot access offset ''path'' on Illuminate\\Contracts\\Foundation\\Application\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/Commands/PolicyCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:buildClass\(\) should return string but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:buildClass\(\) should return string but returns string\|null\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:guessPolicyName\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Commands/PolicyCommand.php
 
@@ -1222,129 +640,15 @@ parameters:
 			path: src/Commands/PolicyCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceModel\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceQualifiedModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceQualifiedModel\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceUserImport\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PolicyCommand\:\:replaceUserImport\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 4
-			path: src/Commands/PolicyCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PrepareSanctumCommand\:\:runProcess\(\) has parameter \$command with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/PrepareSanctumCommand.php
-
-		-
-			message: '#^Parameter \#1 \$command of class Symfony\\Component\\Process\\Process constructor expects array\<string\>, array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/PrepareSanctumCommand.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Commands\\PublishAuthCommand\:\:setNamespace\(\) should return string but returns bool\|int\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Commands/PublishAuthCommand.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 3
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\+" between mixed and 1 results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
 			message: '#^Binary operation "\-" between mixed and 1 results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 4
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''App\\\\'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''App\\\\Models\\\\'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''Detected repository…'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''Domain/'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''Domains/'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''Domains\\\\'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between ''Repository will be…'' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
 			path: src/Commands/RepositoryCommand.php
 
 		-
@@ -1354,45 +658,9 @@ parameters:
 			path: src/Commands/RepositoryCommand.php
 
 		-
-			message: '#^Binary operation "\." between mixed and ''\\\\'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 3
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between mixed and ''\\\\Domain\\\\'' results in an error\.$#'
-			identifier: binaryOp.invalid
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between mixed and ''\\\\Domains\\\\'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 6
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Binary operation "\.\=" between mixed and non\-falsy\-string results in an error\.$#'
-			identifier: assignOp.invalid
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset ''imports'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset ''namespace'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
 			path: src/Commands/RepositoryCommand.php
 
 		-
@@ -1402,200 +670,8 @@ parameters:
 			path: src/Commands/RepositoryCommand.php
 
 		-
-			message: '#^Cannot access offset ''pattern'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset ''relation'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset ''relations'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset \(float\|int\) on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Cannot access offset 0 on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 6
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:analyzeRepositoryPath\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:analyzeRepositoryPath\(\) has parameter \$modelName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:analyzeRepositoryPath\(\) has parameter \$pathParts with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:applyPathPattern\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:applyPathPattern\(\) has parameter \$modelName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:applyPathPattern\(\) has parameter \$pattern with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:buildFactory\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:buildMigration\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:buildModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:buildPolicy\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:detectHasManyRelationships\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:detectHasManyRelationships\(\) has parameter \$modelClass with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:detectHasManyRelationships\(\) has parameter \$tableName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findExistingRepositoryPath\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findModelInApp\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findModelInApp\(\) has parameter \$searchName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRelatedModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRelatedModel\(\) has parameter \$modelName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRepositoriesInPath\(\) has parameter \$baseFolder with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRepositoriesInPath\(\) has parameter \$searchPath with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:findRepositoryForModel\(\) has parameter \$modelClass with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:generateBelongsToRelationship\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:generateBelongsToRelationship\(\) has parameter \$column with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:generateFieldsFromSchema\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:generateRelationshipsFromSchema\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:getDefaultNamespace\(\) should return string but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:guessBaseModelClass\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:guessQualifiedModelName\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
 			count: 1
 			path: src/Commands/RepositoryCommand.php
 
@@ -1606,121 +682,7 @@ parameters:
 			path: src/Commands/RepositoryCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:isModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:isModel\(\) has parameter \$className with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:promptForModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceFields\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceFields\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceModel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceModel\(\) has parameter \$class with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceModel\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceRelationships\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:replaceRelationships\(\) has parameter \$stub with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:searchForModelClass\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:searchForModelClass\(\) has parameter \$modelName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_unique expects an array of values castable to string, array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_unique expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$array of function end expects array\|object, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 5
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_exists expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$dirs of method Symfony\\Component\\Finder\\Finder\:\:in\(\) expects array\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$haystack of static method Illuminate\\Support\\Str\:\:endsWith\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, mixed given\.$#'
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Commands/RepositoryCommand.php
@@ -1728,102 +690,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$string of function trim expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$subject of static method Illuminate\\Support\\Str\:\:beforeLast\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of function count expects array\|Countable, mixed given\.$#'
-			identifier: argument.type
-			count: 7
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Str\:\:plural\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 4
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Str\:\:singular\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#2 \$array of function implode expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#2 \$needles of static method Illuminate\\Support\\Str\:\:contains\(\) expects iterable\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#2 \$string2 of function strcasecmp expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#2 \.\.\.\$arrays of function array_merge expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 12
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$class \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$foundModel \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$foundModels\[\$choice \- 1\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$foundModels\[0\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$import \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Part \$model \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/RepositoryCommand.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\Commands\\RepositoryCommand\:\:\$confirmedModelClass has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: src/Commands/RepositoryCommand.php
 
@@ -1842,18 +708,6 @@ parameters:
 		-
 			message: '#^Cannot call method replaceFirst\(\) on mixed\.$#'
 			identifier: method.nonObject
-			count: 1
-			path: src/Commands/RestifyRouteListCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RestifyRouteListCommand\:\:configureOptions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Commands/RestifyRouteListCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\RestifyRouteListCommand\:\:getRoutes\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/Commands/RestifyRouteListCommand.php
 
@@ -1924,14 +778,8 @@ parameters:
 			path: src/Commands/SetupCommand.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\SetupCommand\:\:findUserModels\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Commands/SetupCommand.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\Commands\\SetupCommand\:\:handle\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Binaryk\\LaravelRestify\\Commands\\SetupCommand\:\:findUserModels\(\) should return list\<string\> but returns list\<mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Commands/SetupCommand.php
 
@@ -1945,12 +793,6 @@ parameters:
 			message: '#^Parameter \#1 \$haystack of function str_contains expects string, string\|false given\.$#'
 			identifier: argument.type
 			count: 5
-			path: src/Commands/SetupCommand.php
-
-		-
-			message: '#^Parameter \#1 \$userModel of method Binaryk\\LaravelRestify\\Commands\\SetupCommand\:\:updateUserModelConfig\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/Commands/SetupCommand.php
 
 		-
@@ -1984,21 +826,9 @@ parameters:
 			path: src/Commands/SetupCommand.php
 
 		-
-			message: '#^Part \$model \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/SetupCommand.php
-
-		-
-			message: '#^Part \$selectedModel \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 3
-			path: src/Commands/SetupCommand.php
-
-		-
 			message: '#^Possibly invalid array key type mixed\.$#'
 			identifier: offsetAccess.invalidOffset
-			count: 2
+			count: 1
 			path: src/Commands/SetupCommand.php
 
 		-
@@ -3529,12 +2359,6 @@ parameters:
 			message: '#^Negated boolean expression is always false\.$#'
 			identifier: booleanNot.alwaysFalse
 			count: 3
-			path: src/Fields/Field.php
-
-		-
-			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Fields/Field.php
 
 		-
@@ -5455,7 +4279,7 @@ parameters:
 			path: src/Filters/SearchablesCollection.php
 
 		-
-			message: '#^Call to function is_numeric\(\) with TKey of numeric\-string will always evaluate to true\.$#'
+			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Filters/SearchablesCollection.php
@@ -7450,12 +6274,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Cannot access offset string\|null on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Cannot access property \$isRequired on mixed\.$#'
 			identifier: property.nonObject
 			count: 2
@@ -7678,7 +6496,7 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
@@ -8437,7 +7255,7 @@ parameters:
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: mixed, tool_name\: mixed\}\>\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
@@ -10897,48 +9715,6 @@ parameters:
 			path: src/Repositories/Repository.php
 
 		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterStoringBulkValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterStoringValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterUpdatingBulkValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:afterUpdatingValidation\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 3
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:deleted\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:savedBulk\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
-			message: '#^Call to Binaryk\\LaravelRestify\\Repositories\\Repository\:\:storedBulk\(\) on a separate line has no effect\.$#'
-			identifier: staticMethod.resultUnused
-			count: 1
-			path: src/Repositories/Repository.php
-
-		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Filters\\Filter\:\:usingBelongsTo\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -12846,7 +11622,7 @@ parameters:
 		-
 			message: '#^Property Binaryk\\LaravelRestify\\Filters\\Filter\:\:\$column \(string\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
-			count: 2
+			count: 1
 			path: src/Repositories/Repository.php
 
 		-
@@ -13802,21 +12578,3 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/helpers.php
-
-		-
-			message: '#^Call to function is_numeric\(\) with TKey of TKey of numeric\-string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Filters/SearchablesCollection.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
