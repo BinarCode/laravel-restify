@@ -2,9 +2,12 @@
 
 namespace Binaryk\LaravelRestify\Tests\Actions;
 
+use Binaryk\LaravelRestify\Tests\Fixtures\Post\InvalidatePostAction;
 use Binaryk\LaravelRestify\Tests\Fixtures\Post\PostRepository;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
 use Illuminate\Testing\Fluent\AssertableJson;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class ListActionsControllerTest extends IntegrationTestCase
 {
@@ -68,5 +71,39 @@ class ListActionsControllerTest extends IntegrationTestCase
                     ->where('data.1.uriKey', 'invalidate-post-action')
                     ->etc()
             );
+    }
+
+    #[Test]
+    #[TestWith(['showOnShow', true, 1])]
+    #[TestWith(['showOnShow', false, 0])]
+    #[TestWith(['hideFromShow', true, 0])]
+    #[TestWith(['hideFromShow', false, 1])]
+    public function visibility_accepts_a_closure_on_the_show_listing(string $method, bool $closureResult, int $expected): void
+    {
+        $this->mockPosts(1, 1);
+
+        PostRepository::partialMock()->shouldReceive('actions')->andReturn([
+            InvalidatePostAction::new()->{$method}(fn () => $closureResult),
+        ]);
+
+        $this->getJson(PostRepository::route('1/actions'))
+            ->assertSuccessful()
+            ->assertJsonCount($expected, 'data');
+    }
+
+    #[Test]
+    #[TestWith(['showOnIndex', true, 1])]
+    #[TestWith(['showOnIndex', false, 0])]
+    #[TestWith(['hideFromIndex', true, 0])]
+    #[TestWith(['hideFromIndex', false, 1])]
+    public function visibility_accepts_a_closure_on_the_index_listing(string $method, bool $closureResult, int $expected): void
+    {
+        PostRepository::partialMock()->shouldReceive('actions')->andReturn([
+            InvalidatePostAction::new()->{$method}(fn () => $closureResult),
+        ]);
+
+        $this->getJson(PostRepository::route('actions'))
+            ->assertSuccessful()
+            ->assertJsonCount($expected, 'data');
     }
 }

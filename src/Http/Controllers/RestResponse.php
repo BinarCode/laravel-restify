@@ -548,8 +548,10 @@ class RestResponse extends JsonResponse implements Responsable
         if ($condition) {
             $this->debug = true;
 
+            $code = $exception->getCode();
+
             $this->line($exception->getLine())
-                ->code($exception->getCode())
+                ->code(is_int($code) ? $code : self::REST_RESPONSE_ERROR_CODE)
                 ->file($exception->getFile())
                 ->errors($exception->getMessage())
                 ->stack($exception->getTraceAsString());

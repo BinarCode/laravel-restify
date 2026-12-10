@@ -2,6 +2,7 @@
 
 namespace Binaryk\LaravelRestify\Tests\Fields;
 
+use Binaryk\LaravelRestify\Fields\File;
 use Binaryk\LaravelRestify\Fields\Image;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\AvatarFile;
@@ -11,6 +12,7 @@ use Binaryk\LaravelRestify\Tests\Fixtures\User\UserRepository;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\Test;
 
 class FileTest extends IntegrationTestCase
 {
@@ -216,5 +218,24 @@ class FileTest extends IntegrationTestCase
 
         Storage::disk('customDisk')->assertMissing('avatar.jpg');
         Storage::disk('customDisk')->assertExists('newAvatar.jpg');
+    }
+
+    #[Test]
+    public function custom_store_callback_returning_a_scalar_fills_the_field_attribute(): void
+    {
+        UserRepository::partialMock()
+            ->shouldReceive('fields')
+            ->andReturn([
+                field('name'),
+                File::make('avatar')->store(fn () => 'custom/avatar.jpg'),
+            ]);
+
+        $user = $this->mockUsers()->first();
+
+        $this->postJson(UserRepository::route($user), [
+            'avatar' => UploadedFile::fake()->image('image.jpg'),
+        ])->assertOk();
+
+        $this->assertSame('custom/avatar.jpg', User::query()->findOrFail($user->getKey())->avatar);
     }
 }
