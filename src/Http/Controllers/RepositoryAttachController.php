@@ -13,6 +13,9 @@ class RepositoryAttachController extends RepositoryController
 {
     use InteractsWithAttachers;
 
+    /**
+     * @return mixed
+     */
     public function __invoke(RepositoryAttachRequest $request)
     {
         $model = $request->findWritableModelOrFail();

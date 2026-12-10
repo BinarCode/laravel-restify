@@ -11,6 +11,9 @@ use Illuminate\Routing\Controller;
 
 class VerifyController extends Controller
 {
+    /**
+     * @return mixed
+     */
     public function __invoke(Request $request, int $id, string $hash)
     {
         $frontendUrl = config('restify.auth.user_verify_url');

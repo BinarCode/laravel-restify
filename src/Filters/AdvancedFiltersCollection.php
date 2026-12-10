@@ -14,16 +14,25 @@ use Illuminate\Support\Collection;
  */
 class AdvancedFiltersCollection extends Collection
 {
+    /**
+     * @return self<int, mixed>
+     */
     public function authorized(RestifyRequest $request): self
     {
         return $this->filter(fn (Filter $filter) => $filter->authorizedToSee($request))->values();
     }
 
+    /**
+     * @return self<TKey, TValue>
+     */
     public function apply(RestifyRequest $request, $query): self
     {
         return $this->each(fn (AdvancedFilter $filter) => $filter->filter($request, $query, $filter->dataObject->value));
     }
 
+    /**
+     * @return self<array-key, mixed>
+     */
     public static function collectQueryFilters(RestifyRequest $request, Repository $repository): self
     {
         if (! $filters = $request->filters()) {

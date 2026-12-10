@@ -6,6 +6,9 @@ use Binaryk\LaravelRestify\Http\Requests\IndexRepositoryActionRequest;
 
 class PerformActionController extends RepositoryController
 {
+    /**
+     * @return mixed
+     */
     public function __invoke(IndexRepositoryActionRequest $request)
     {
         $_SERVER['restify.requestClass'] = IndexRepositoryActionRequest::class;

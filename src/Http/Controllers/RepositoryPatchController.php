@@ -7,6 +7,9 @@ use Binaryk\LaravelRestify\Repositories\Repository;
 
 class RepositoryPatchController extends RepositoryController
 {
+    /**
+     * @return mixed
+     */
     public function __invoke(RepositoryPatchRequest $request)
     {
         $model = $request->writableModelQuery()->lockForUpdate()->firstOrFail();

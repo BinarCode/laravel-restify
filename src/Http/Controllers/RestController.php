@@ -88,6 +88,10 @@ abstract class RestController extends BaseController
         return $this->config;
     }
 
+    /**
+     * @param  string  $policy
+     * @param  mixed  ...$objects
+     */
     public function gate($policy, ...$objects): self
     {
         foreach ($objects as $object) {
@@ -120,6 +124,9 @@ abstract class RestController extends BaseController
         return null;
     }
 
+    /**
+     * @param  mixed  $msg
+     */
     public function message($msg): RestResponse
     {
         return $this->response()->message($msg);
@@ -128,6 +135,7 @@ abstract class RestController extends BaseController
     /**
      * Returns with a list of errors.
      *
+     * @param  array<array-key, mixed>  $errors
      * @return JsonResponse
      *
      * @throws BindingResolutionException
@@ -139,6 +147,11 @@ abstract class RestController extends BaseController
             ->errors($errors);
     }
 
+    /**
+     * @param  mixed  $data
+     * @param  int  $status
+     * @param  array<string, mixed>  $headers
+     */
     protected function response($data = null, $status = 200, array $headers = []): RestResponse
     {
         if (empty($this->response)) {
@@ -148,6 +161,9 @@ abstract class RestController extends BaseController
         return $this->response;
     }
 
+    /**
+     * @param  array<array-key, mixed>  $parameters
+     */
     public function __call($method, $parameters)
     {
         $this->response();

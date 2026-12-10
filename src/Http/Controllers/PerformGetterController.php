@@ -6,6 +6,9 @@ use Binaryk\LaravelRestify\Http\Requests\GetterRequest;
 
 class PerformGetterController extends RepositoryController
 {
+    /**
+     * @return mixed
+     */
     public function __invoke(GetterRequest $request)
     {
         $getter = $request->getter();

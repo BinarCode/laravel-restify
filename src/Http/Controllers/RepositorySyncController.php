@@ -11,6 +11,9 @@ class RepositorySyncController extends RepositoryController
 {
     use InteractsWithAttachers;
 
+    /**
+     * @return mixed
+     */
     public function __invoke(RepositorySyncRequest $request)
     {
         $model = $request->findWritableModelOrFail();

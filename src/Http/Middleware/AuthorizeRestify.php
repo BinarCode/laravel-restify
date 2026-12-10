@@ -5,7 +5,6 @@ namespace Binaryk\LaravelRestify\Http\Middleware;
 use Binaryk\LaravelRestify\Exceptions\UnauthorizedException;
 use Binaryk\LaravelRestify\Restify;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 class AuthorizeRestify
 {
@@ -14,7 +13,7 @@ class AuthorizeRestify
      *
      * @param  Request  $request
      * @param  \Closure  $next
-     * @return Response
+     * @return mixed
      *
      * @throws UnauthorizedException
      */

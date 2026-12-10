@@ -6,6 +6,9 @@ use Illuminate\Support\Collection;
 
 class RepositoryStoreBulkRequest extends RestifyRequest
 {
+    /**
+     * @return Collection<array-key, mixed>
+     */
     public function collectInput(): Collection
     {
         return Collection::make($this->payload());

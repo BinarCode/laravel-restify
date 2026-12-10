@@ -3,10 +3,14 @@
 namespace Binaryk\LaravelRestify\Http\Controllers;
 
 use Binaryk\LaravelRestify\Http\Requests\RepositoryFiltersRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 
 class RepositoryFilterController extends RepositoryController
 {
+    /**
+     * @return JsonResponse
+     */
     public function __invoke(RepositoryFiltersRequest $request)
     {
         $repository = $request->repository();

@@ -5,10 +5,14 @@ namespace Binaryk\LaravelRestify\Http\Controllers;
 use Binaryk\LaravelRestify\Contracts\Deletable;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Repositories\DeleteField;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 
 class FieldDestroyController extends Controller
 {
+    /**
+     * @return Response
+     */
     public function __invoke(RestifyRequest $request)
     {
         $repository = $request->repositoryWith(

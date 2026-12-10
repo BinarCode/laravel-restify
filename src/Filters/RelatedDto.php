@@ -8,18 +8,25 @@ use Illuminate\Support\Stringable;
 
 class RelatedDto
 {
+    /** @var RelatedQueryCollection<array-key, RelatedQuery> */
     public RelatedQueryCollection $related;
 
+    /** @var array<mixed> */
     public array $nested = [];
 
+    /** @var array<int, string> */
     public array $resolvedRelationships = [];
 
+    /** @var array<string, RelatedQuery> */
     public array $relatedArray = [];
 
     private bool $loaded = false;
 
     public string $rootKey = '';
 
+    /**
+     * @param  RelatedQueryCollection<array-key, RelatedQuery>|null  $related
+     */
     public function __construct(
         ?RelatedQueryCollection $related = null,
     ) {
@@ -39,6 +46,9 @@ class RelatedDto
         return (bool) $this->getRelatedQueryFor($relation);
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getColumnsFor(string $relation): array
     {
         return $this->getRelatedQueryFor($relation)?->columns() ?: ['*'];
@@ -49,6 +59,9 @@ class RelatedDto
         return collect($this->relatedArray)->first(fn ($object, $key) => str_contains($key, $relation));
     }
 
+    /**
+     * @return RelatedQueryCollection<array-key, RelatedQuery>|null
+     */
     public function getNestedFor(string $relation): ?RelatedQueryCollection
     {
         return $this->getRelatedQueryFor($relation)?->nested;
@@ -95,6 +108,10 @@ class RelatedDto
         return null;
     }
 
+    /**
+     * @param  array<string>  $base
+     * @return array<string>
+     */
     private function makeTreeForChild(RelatedQuery $relatedQuery, array &$base = []): array
     {
         if (! $relatedQuery->nested->count()) {
