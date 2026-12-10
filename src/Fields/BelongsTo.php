@@ -14,6 +14,9 @@ class BelongsTo extends EagerField implements Sortable
 {
     use Attachable;
 
+    /**
+     * @var array<int|string, mixed>|null
+     */
     public ?array $searchablesAttributes = null;
 
     public ?\Closure $searchableCallback = null;
@@ -48,6 +51,8 @@ class BelongsTo extends EagerField implements Sortable
 
     /**
      * Override the parent searchable method to handle BelongsTo-specific multiple attributes
+     *
+     * @param  mixed  ...$attributes
      */
     public function searchable(...$attributes): self
     {
@@ -140,6 +145,8 @@ class BelongsTo extends EagerField implements Sortable
 
     /**
      * Get the searchable attributes specific to BelongsTo relationships
+     *
+     * @return array<int|string, mixed>
      */
     public function getSearchables(): array
     {

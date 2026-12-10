@@ -53,6 +53,9 @@ class FieldCollection extends Collection
         })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function resolve($repository): self
     {
         return $this->each(function ($field) use ($repository) {
@@ -60,6 +63,9 @@ class FieldCollection extends Collection
         });
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forIndex(RestifyRequest $request, $repository): self
     {
         return $this
@@ -69,6 +75,9 @@ class FieldCollection extends Collection
             })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forMcpIndex(RestifyRequest $request, $repository): self
     {
         // If this is an MCP request and repository has fieldsForMcpIndex method
@@ -90,6 +99,9 @@ class FieldCollection extends Collection
         return $this->forIndex($request, $repository);
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forShow(RestifyRequest $request, $repository): self
     {
         return $this
@@ -99,6 +111,9 @@ class FieldCollection extends Collection
             })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forStore(RestifyRequest $request, $repository): self
     {
         return $this
@@ -108,6 +123,10 @@ class FieldCollection extends Collection
             })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     * @param  int|string|null  $row
+     */
     public function withActions(RestifyRequest $request, $repository, $row = null): self
     {
         return $this
@@ -158,6 +177,9 @@ class FieldCollection extends Collection
         return $this->authorizeActionsToSee($request)->authorizeActionsToRun($request, $model);
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function withoutActions(RestifyRequest $request, $repository): self
     {
         return $this
@@ -165,6 +187,9 @@ class FieldCollection extends Collection
             ->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forStoreBulk(RestifyRequest $request, $repository): self
     {
         return $this->filter(function (Field $field) use ($repository, $request) {
@@ -172,6 +197,9 @@ class FieldCollection extends Collection
         })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forUpdate(RestifyRequest $request, $repository): self
     {
         return $this
@@ -181,6 +209,9 @@ class FieldCollection extends Collection
             })->values();
     }
 
+    /**
+     * @param  Repository  $repository
+     */
     public function forUpdateBulk(RestifyRequest $request, $repository): self
     {
         return $this->filter(function (Field $field) use ($repository, $request) {
@@ -290,6 +321,11 @@ class FieldCollection extends Collection
         $taken[isset($matches[1]) ? (int) $matches[1] : 0] = true;
     }
 
+    /**
+     * @param  mixed  $attribute
+     * @param  mixed  $default
+     * @return Field|null
+     */
     public function findFieldByAttribute($attribute, $default = null)
     {
         foreach ($this->items as $field) {
@@ -301,6 +337,9 @@ class FieldCollection extends Collection
         return null;
     }
 
+    /**
+     * @param  int|string|null  $row
+     */
     public function inRequest(RestifyRequest $request, $row = null): self
     {
         return $this

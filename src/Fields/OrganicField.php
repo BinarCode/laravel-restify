@@ -16,40 +16,95 @@ abstract class OrganicField extends BaseField
 {
     use ProxiesCanSeeToGate;
 
+    /**
+     * @var callable|null
+     */
     public $canSeeCallback;
 
+    /**
+     * @var callable|null
+     */
     public $canUpdateCallback;
 
+    /**
+     * @var callable|null
+     */
     public $canPatchCallback;
 
+    /**
+     * @var callable|null
+     */
     public $canUpdateBulkCallback;
 
+    /**
+     * @var callable|null
+     */
     public $canStoreCallback;
 
+    /**
+     * @var mixed
+     */
     public $readonlyCallback;
 
+    /**
+     * @var mixed
+     */
     public $hiddenCallback;
 
+    /**
+     * @var array<int|string, mixed>
+     */
     public array $rules = [];
 
+    /**
+     * @var array<int|string, mixed>
+     */
     public array $storingRules = [];
 
+    /**
+     * @var array<int|string, mixed>
+     */
     public array $storingBulkRules = [];
 
+    /**
+     * @var array<int|string, mixed>
+     */
     public array $updateBulkRules = [];
 
+    /**
+     * @var array<int|string, mixed>
+     */
     public array $updatingRules = [];
 
+    /**
+     * @var array<string, mixed>
+     */
     public array $messages = [];
 
+    /**
+     * @var mixed
+     */
     public $showOnIndex = true;
 
+    /**
+     * @var mixed
+     */
     public $showOnShow = true;
 
+    /**
+     * @var mixed
+     */
     public $showOnMcp = true;
 
+    /**
+     * @var bool|callable|null
+     */
     public $hideFromMcpCallback;
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnShow($callback = true)
     {
         $this->showOnShow = $callback;
@@ -57,6 +112,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnIndex($callback = true)
     {
         $this->showOnIndex = $callback;
@@ -64,6 +123,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromShow($callback = true)
     {
         $this->showOnShow = is_callable($callback) ? function () use ($callback) {
@@ -74,6 +137,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromIndex($callback = true)
     {
         $this->showOnIndex = is_callable($callback) ? function () use ($callback) {
@@ -84,6 +151,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function showOnMcp($callback = true)
     {
         $this->showOnMcp = $callback instanceof Closure
@@ -93,6 +164,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function hideFromMcp($callback = true)
     {
         $this->hideFromMcpCallback = $callback instanceof Closure
@@ -102,6 +177,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnShow(RestifyRequest $request, $repository): bool
     {
         if ($this->isHidden($request)) {
@@ -120,11 +198,17 @@ abstract class OrganicField extends BaseField
         return $this->showOnShow;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenOnShow(RestifyRequest $request, $repository): bool
     {
         return $this->isShownOnShow($request, $repository) === false;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnIndex(RestifyRequest $request, $repository): bool
     {
         if ($this->isHidden($request)) {
@@ -139,6 +223,9 @@ abstract class OrganicField extends BaseField
         return $this->isHiddenOnIndex($request, $repository) === false;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenOnIndex(RestifyRequest $request, $repository): bool
     {
         if (is_callable($this->showOnIndex)) {
@@ -148,6 +235,9 @@ abstract class OrganicField extends BaseField
         return ! $this->showOnIndex;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnMcp(RestifyRequest $request, $repository): bool
     {
         // Check if field is hidden from MCP
@@ -198,6 +288,9 @@ abstract class OrganicField extends BaseField
         return $this->showOnMcp;
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isHiddenFromMcp(RestifyRequest $request, $repository): bool
     {
         return with($this->hideFromMcpCallback, function ($callback) use ($request, $repository) {
@@ -209,36 +302,57 @@ abstract class OrganicField extends BaseField
         });
     }
 
+    /**
+     * @return mixed
+     */
     public function authorize(Request $request)
     {
         return $this->authorizedToSee($request);
     }
 
+    /**
+     * @return mixed
+     */
     public function authorizedToSee(Request $request)
     {
         return $this->canSeeCallback ? call_user_func($this->canSeeCallback, $request) : true;
     }
 
+    /**
+     * @return mixed
+     */
     public function authorizedToUpdate(Request $request)
     {
         return $this->canUpdateCallback ? call_user_func($this->canUpdateCallback, $request) : true;
     }
 
+    /**
+     * @return mixed
+     */
     public function authorizedToPatch(Request $request)
     {
         return $this->canPatchCallback ? call_user_func($this->canPatchCallback, $request) : true;
     }
 
+    /**
+     * @return mixed
+     */
     public function authorizedToUpdateBulk(Request $request)
     {
         return $this->canUpdateBulkCallback ? call_user_func($this->canUpdateBulkCallback, $request) : true;
     }
 
+    /**
+     * @return mixed
+     */
     public function authorizedToStore(Request $request)
     {
         return $this->canStoreCallback ? call_user_func($this->canStoreCallback, $request) : true;
     }
 
+    /**
+     * @return $this
+     */
     public function canSee(Closure $callback)
     {
         $this->canSeeCallback = $callback;
@@ -246,6 +360,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function canUpdate(Closure $callback)
     {
         $this->canUpdateCallback = $callback;
@@ -253,6 +370,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function canPatch(Closure $callback)
     {
         $this->canPatchCallback = $callback;
@@ -260,6 +380,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function canUpdateBulk(Closure $callback)
     {
         $this->canUpdateBulkCallback = $callback;
@@ -267,6 +390,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function canStore(Closure $callback)
     {
         $this->canStoreCallback = $callback;
@@ -274,6 +400,10 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @param  bool|callable  $callback
+     * @return $this
+     */
     public function readonly($callback = true)
     {
         $this->readonlyCallback = $callback;
@@ -281,6 +411,9 @@ abstract class OrganicField extends BaseField
         return $this;
     }
 
+    /**
+     * @return bool
+     */
     public function isReadonly(RestifyRequest $request)
     {
         return with($this->readonlyCallback, function ($callback) use ($request) {
@@ -292,6 +425,9 @@ abstract class OrganicField extends BaseField
         });
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnUpdate(RestifyRequest $request, $repository): bool
     {
         // Check MCP-specific visibility for MCP requests
@@ -302,6 +438,9 @@ abstract class OrganicField extends BaseField
         return ! $this->isReadonly($request);
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnUpdateBulk(RestifyRequest $request, $repository): bool
     {
         // Check MCP-specific visibility for MCP requests
@@ -312,6 +451,9 @@ abstract class OrganicField extends BaseField
         return ! $this->isReadonly($request);
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnStore(RestifyRequest $request, $repository): bool
     {
         // Check MCP-specific visibility for MCP requests
@@ -322,6 +464,9 @@ abstract class OrganicField extends BaseField
         return ! $this->isReadonly($request);
     }
 
+    /**
+     * @param  mixed  $repository
+     */
     public function isShownOnStoreBulk(RestifyRequest $request, $repository): bool
     {
         // Check MCP-specific visibility for MCP requests
@@ -332,6 +477,9 @@ abstract class OrganicField extends BaseField
         return ! $this->isReadonly($request);
     }
 
+    /**
+     * @return bool
+     */
     public function isHidden(RestifyRequest $request)
     {
         return with($this->hiddenCallback, function ($callback) use ($request) {

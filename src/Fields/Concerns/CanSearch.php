@@ -11,6 +11,9 @@ trait CanSearch
 
     protected ?string $searchableType = null;
 
+    /**
+     * @param  mixed  ...$attributes
+     */
     public function searchable(...$attributes): self
     {
         // Handle case where false is passed to disable searchable

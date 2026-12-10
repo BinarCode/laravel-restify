@@ -19,17 +19,20 @@ class BelongsToMany extends EagerField
     /**
      * Callback used to attach.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $attachCallback;
 
     /**
      * Callback used to detach.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $detachCallback;
 
+    /**
+     * @param  string  $relation
+     */
     public function __construct($relation, ?string $parentRepository = null)
     {
         parent::__construct($relation, $parentRepository);
@@ -89,6 +92,9 @@ class BelongsToMany extends EagerField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function attachCallback(callable|Closure $callback)
     {
         $this->attachCallback = $callback;
@@ -96,6 +102,9 @@ class BelongsToMany extends EagerField
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function detachCallback(callable|Closure $callback)
     {
         $this->detachCallback = $callback;

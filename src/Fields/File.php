@@ -25,21 +25,21 @@ class File extends Field implements DeletableContract, StorableContract
     /**
      * The callback that should be used to determine the file's storage name.
      *
-     * @var callable|null
+     * @var callable|string|null
      */
     public $storeAs;
 
     /**
      * The column where the file's original name should be stored.
      *
-     * @var string
+     * @var string|null
      */
     public $originalNameColumn;
 
     /**
      * The column where the file's size should be stored.
      *
-     * @var string
+     * @var string|null
      */
     public $sizeColumn;
 
@@ -82,7 +82,7 @@ class File extends Field implements DeletableContract, StorableContract
     /**
      * Specify the callback or the name that should be used to determine the file's storage name.
      *
-     * @param  callable|string  $storeAsCallback
+     * @param  callable|string  $storeAs
      * @return $this
      */
     public function storeAs($storeAs): self
@@ -95,6 +95,7 @@ class File extends Field implements DeletableContract, StorableContract
     /**
      * Resolve a temporary URL for s3 compatible disks.
      *
+     * @param  array<string, mixed>  $options
      * @return $this
      */
     public function resolveUsingTemporaryUrl(
@@ -193,6 +194,9 @@ class File extends Field implements DeletableContract, StorableContract
         return null;
     }
 
+    /**
+     * @return string|false
+     */
     protected function storeFile(Request $request, string $requestAttribute)
     {
         $file = $this->resolveFileFromRequest($request);
@@ -257,6 +261,8 @@ class File extends Field implements DeletableContract, StorableContract
      * Merge the specified extra file information columns into the storable attributes.
      *
      * @param  Request  $request
+     * @param  array<int|string, mixed>  $attributes
+     * @return array<int|string, mixed>
      */
     protected function mergeExtraStorageColumns($request, array $attributes): array
     {
@@ -277,6 +283,9 @@ class File extends Field implements DeletableContract, StorableContract
 
     /**
      * Get an array of the columns that should be deleted and their values.
+     */
+    /**
+     * @return array<int|string, null>
      */
     protected function columnsThatShouldBeDeleted(): array
     {
@@ -368,6 +377,9 @@ class File extends Field implements DeletableContract, StorableContract
         return $this;
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getStoringRules(): array
     {
         $rules = parent::getStoringRules();

@@ -63,50 +63,54 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Field value.
      *
-     * @var string|callable|null
+     * @var mixed
      */
     public $value;
 
     /**
      * In case of the update, this will keep the previous value.
+     *
+     * @var mixed
      */
     public $valueBeforeUpdate;
 
     /**
      * Closure to resolve the index method.
+     *
+     * @var callable|null
      */
     private $indexCallback;
 
     /**
-     * @var Closure
+     * @var callable|null
      */
     public $showCallback;
 
     /**
      * Callback called when the value is filled, this callback will do not override the fill action.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $storeCallback;
 
     /**
      * Callback called when the value is filled from a store bulk, this callback will do not override the fill action.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $storeBulkCallback;
 
     /**
      * Callback called when update.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $updateCallback;
 
     /**
      * Closure be used to resolve the field's value.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $resolveCallback;
 
@@ -115,7 +119,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
      *
      * Make sure you assign the attribute to the model over this callback.
      *
-     * @var Closure
+     * @var callable|null
      */
     public $fillCallback;
 
@@ -129,31 +133,44 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Closure be used for the field's default value.
      *
-     * @var callable
+     * @var mixed
      */
     protected $defaultCallback;
 
     /**
      * Closure be used for the field's default value when store/update.
      *
-     * @var callable
+     * @var mixed
      */
     protected $valueCallback;
 
+    /**
+     * @var mixed
+     */
     protected $fillDefaultCallback;
 
     /**
      * Closure be used to be called after the field value stored.
+     *
+     * @var callable|null
      */
     public $afterStoreCallback;
 
     /**
      * Closure be used to be called after the field value changed.
+     *
+     * @var callable|null
      */
     public $afterUpdateCallback;
 
+    /**
+     * @var string|callable|null
+     */
     public $label;
 
+    /**
+     * @var callable|null
+     */
     public $toolInputSchemaCallback = null;
 
     /**
@@ -190,6 +207,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         }
     }
 
+    /**
+     * @return $this
+     */
     public function indexCallback(callable|Closure $callback)
     {
         $this->indexCallback = $callback;
@@ -208,6 +228,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function storeCallback(callable|Closure $callback)
     {
         $this->storeCallback = $callback;
@@ -215,6 +238,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function storeBulkCallback(callable|Closure $callback)
     {
         $this->storeBulkCallback = $callback;
@@ -222,6 +248,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function updateCallback(callable|Closure $callback)
     {
         $this->updateCallback = $callback;
@@ -262,6 +291,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Fill attribute with value from the request or delegate this action to the user defined callback.
      *
+     * @param  Model  $model
      * @return mixed|void
      */
     public function fillAttribute(RestifyRequest $request, $model, ?int $bulkRow = null)
@@ -317,6 +347,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
 
     /**
      * Fill the model with value from the request.
+     *
+     * @param  Model  $model
+     * @param  string|callable|null  $attribute
+     * @return void
      */
     protected function fillAttributeFromRequest(RestifyRequest $request, $model, $attribute, ?int $bulkRow = null)
     {
@@ -338,6 +372,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
 
     /**
      * Fill the model with value from the callback.
+     *
+     * @param  Model  $model
+     * @param  string|callable|null  $attribute
+     * @return void
      */
     protected function fillAttributeFromCallback(RestifyRequest $request, $model, $attribute, ?int $bulkRow = null)
     {
@@ -355,6 +393,8 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Fill the model with the value from value.
      *
+     * @param  Model  $model
+     * @param  string|callable|null  $attribute
      * @return Field
      */
     protected function fillAttributeFromValue(RestifyRequest $request, $model, $attribute)
@@ -370,6 +410,11 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @param  Model  $model
+     * @param  string|callable|null  $attribute
+     * @return $this
+     */
     protected function fillAttributeFromDefault(RestifyRequest $request, $model, $attribute)
     {
         if ($model->{$attribute}) {
@@ -398,7 +443,8 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Validation rules for store.
      *
-     * @return Field
+     * @param  array<int|string, mixed>|Rule|string|Unique  $rules
+     * @return $this
      */
     public function storingRules($rules)
     {
@@ -407,6 +453,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @param  array<int|string, mixed>|Rule|string|Unique  $rules
+     * @return $this
+     */
     public function storeBulkRules($rules)
     {
         $this->storingBulkRules = ($rules instanceof Rule || is_string($rules) || $rules instanceof Unique) ? func_get_args() : $rules;
@@ -414,6 +464,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @param  array<int|string, mixed>|Rule|string|Unique  $rules
+     * @return $this
+     */
     public function updateBulkRules($rules)
     {
         $this->updateBulkRules = ($rules instanceof Rule || is_string($rules) || $rules instanceof Unique) ? func_get_args() : $rules;
@@ -424,6 +478,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Alias for storingRules - to maintain it consistent.
      *
+     * @param  array<int|string, mixed>|Rule|string|Unique  $rules
      * @return $this
      */
     public function storeRules($rules)
@@ -434,7 +489,8 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Validation rules for update.
      *
-     * @return Field
+     * @param  array<int|string, mixed>|Rule|string|Unique  $rules
+     * @return $this
      */
     public function updatingRules($rules)
     {
@@ -446,6 +502,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Validation rules for store.
      *
+     * @param  mixed  $rules
      * @return Field
      */
     public function rules($rules)
@@ -461,6 +518,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $messages
+     * @return $this
+     */
     public function messages(array $messages)
     {
         $this->messages = $messages;
@@ -468,6 +529,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function serializeMessages(): array
     {
         $messages = [];
@@ -479,26 +543,41 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $messages;
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getStoringRules(): array
     {
         return array_merge($this->rules, $this->storingRules);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getStoringBulkRules(): array
     {
         return array_merge($this->rules, $this->storingBulkRules);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getUpdatingRules(): array
     {
         return array_merge($this->rules, $this->updatingRules);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getUpdatingBulkRules(): array
     {
         return array_merge($this->rules, $this->updateBulkRules);
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getRulesForRequest(RestifyRequest $request): array
     {
         $rules = [];
@@ -537,7 +616,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
      * Resolve the attribute's value for display.
      *
      * @param  mixed  $repository
-     * @param  string|null  $attribute
+     * @param  string|callable|null  $attribute
      * @return $this
      */
     public function resolveForShow($repository, $attribute = null)
@@ -627,7 +706,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
      * Resolve the given attribute from the given repository.
      *
      * @param  mixed  $repository
-     * @param  string  $attribute
+     * @param  string|callable|null  $attribute
      * @return mixed
      */
     protected function resolveAttribute($repository, $attribute)
@@ -635,6 +714,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return data_get($repository, str_replace('->', '.', $attribute));
     }
 
+    /**
+     * @param  mixed  $repository
+     * @return void
+     */
     protected function resolveValueBeforeUpdate(RestifyRequest $request, $repository)
     {
         if ($request->isUpdateRequest()) {
@@ -653,6 +736,10 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         });
     }
 
+    /**
+     * @param  string|callable|null  $label
+     * @return $this
+     */
     public function label($label)
     {
         $this->label = $label;
@@ -660,6 +747,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @param  RestifyRequest  $request
+     */
     public function serializeToValue($request)
     {
         return [
@@ -670,6 +760,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     /**
      * Set the callback to be used for determining the field's default value.
      *
+     * @param  mixed  $callback
      * @return $this
      */
     public function default($callback)
@@ -705,6 +796,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function afterUpdate(callable|Closure $callback)
     {
         $this->afterUpdateCallback = $callback;
@@ -712,6 +806,9 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function afterStore(callable|Closure $callback)
     {
         $this->afterStoreCallback = $callback;
@@ -771,6 +868,7 @@ class Field extends OrganicField implements JsonSerializable, Matchable, Sortabl
     }
 
     /**
+     * @param  callable|string  $value
      * @return $this
      *
      * @deprecated
