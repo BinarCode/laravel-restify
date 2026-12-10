@@ -7,8 +7,14 @@ use Binaryk\LaravelRestify\Models\ActionLog;
 
 class ActionLogRepository extends Repository
 {
+    /**
+     * @var class-string<ActionLog>
+     */
     public static $model = ActionLog::class;
 
+    /**
+     * @return array<int, mixed>
+     */
     public function fields(RestifyRequest $request): array
     {
         return [

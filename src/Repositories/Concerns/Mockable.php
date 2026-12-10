@@ -20,7 +20,7 @@ trait Mockable
     /**
      * The resolved object instances.
      *
-     * @var array
+     * @var array<string, mixed>
      */
     public static $resolvedInstance;
 
@@ -131,6 +131,7 @@ trait Mockable
     /**
      * Clear a resolved repository instance.
      *
+     * @param  string  $name
      * @return void
      */
     public static function clearResolvedInstance($name)

@@ -6,6 +6,7 @@ use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -187,6 +188,8 @@ trait InteractsWithCache
 
     /**
      * Get cached index data or execute the callback to generate it.
+     *
+     * @return array<string, mixed>
      */
     protected function cacheIndex(RestifyRequest $request, callable $callback): array
     {
@@ -344,6 +347,8 @@ trait InteractsWithCache
 
     /**
      * Get the cache store instance.
+     *
+     * @return Repository
      */
     protected function getCacheStore()
     {
@@ -366,6 +371,8 @@ trait InteractsWithCache
 
     /**
      * Check if the cache store supports tagging.
+     *
+     * @param  object  $store
      */
     public static function cacheStoreSupportsTagging($store): bool
     {

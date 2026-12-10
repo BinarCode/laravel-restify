@@ -6,6 +6,8 @@ trait RepositoryEvents
 {
     /**
      * The array of booted repositories.
+     *
+     * @var array<class-string, bool>
      */
     protected static array $booted = [];
 

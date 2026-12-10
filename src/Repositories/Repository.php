@@ -39,6 +39,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany as EloquentBelongsToMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\ConditionallyLoadsAttributes;
@@ -81,20 +82,20 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *
  * @property string $type
  *
- * @method array fieldsForIndex(RestifyRequest $request) Define fields for index operations. Override to customize field visibility on listing.
- * @method array fieldsForShow(RestifyRequest $request) Define fields for show operations. Override to customize field visibility on detail view.
- * @method array fieldsForStore(RestifyRequest $request) Define fields for store operations. Override to customize field availability on creation.
- * @method array fieldsForUpdate(RestifyRequest $request) Define fields for update operations. Override to customize field availability on updates.
- * @method array fieldsForStoreBulk(RestifyRequest $request) Define fields for bulk store operations. Override for bulk creation handling.
- * @method array fieldsForUpdateBulk(RestifyRequest $request) Define fields for bulk update operations. Override for bulk update handling.
- * @method array fieldsForGetter(RestifyRequest $request) Define fields for getter operations. Override to customize getter responses.
- * @method array fieldsForMcpIndex(RestifyRequest $request) Define fields for MCP index operations. Override to optimize token usage for AI listing (saves 60-70% tokens).
- * @method array fieldsForMcpShow(RestifyRequest $request) Define fields for MCP show operations. Override to provide focused fields for AI detail views (saves 40-50% tokens).
- * @method array fieldsForMcpStore(RestifyRequest $request) Define fields for MCP store operations. Override to specify fields AI agents can use for creation.
- * @method array fieldsForMcpUpdate(RestifyRequest $request) Define fields for MCP update operations. Override to limit fields AI agents can modify.
- * @method array fieldsForMcpStoreBulk(RestifyRequest $request) Define fields for MCP bulk store operations. Override for efficient AI bulk creation.
- * @method array fieldsForMcpUpdateBulk(RestifyRequest $request) Define fields for MCP bulk update operations. Override for efficient AI bulk updates.
- * @method array fieldsForMcpGetter(RestifyRequest $request) Define fields for MCP getter operations. Override to provide analytical/computed fields for AI.
+ * @method array<int|string, mixed> fieldsForIndex(RestifyRequest $request) Define fields for index operations. Override to customize field visibility on listing.
+ * @method array<int|string, mixed> fieldsForShow(RestifyRequest $request) Define fields for show operations. Override to customize field visibility on detail view.
+ * @method array<int|string, mixed> fieldsForStore(RestifyRequest $request) Define fields for store operations. Override to customize field availability on creation.
+ * @method array<int|string, mixed> fieldsForUpdate(RestifyRequest $request) Define fields for update operations. Override to customize field availability on updates.
+ * @method array<int|string, mixed> fieldsForStoreBulk(RestifyRequest $request) Define fields for bulk store operations. Override for bulk creation handling.
+ * @method array<int|string, mixed> fieldsForUpdateBulk(RestifyRequest $request) Define fields for bulk update operations. Override for bulk update handling.
+ * @method array<int|string, mixed> fieldsForGetter(RestifyRequest $request) Define fields for getter operations. Override to customize getter responses.
+ * @method array<int|string, mixed> fieldsForMcpIndex(RestifyRequest $request) Define fields for MCP index operations. Override to optimize token usage for AI listing (saves 60-70% tokens).
+ * @method array<int|string, mixed> fieldsForMcpShow(RestifyRequest $request) Define fields for MCP show operations. Override to provide focused fields for AI detail views (saves 40-50% tokens).
+ * @method array<int|string, mixed> fieldsForMcpStore(RestifyRequest $request) Define fields for MCP store operations. Override to specify fields AI agents can use for creation.
+ * @method array<int|string, mixed> fieldsForMcpUpdate(RestifyRequest $request) Define fields for MCP update operations. Override to limit fields AI agents can modify.
+ * @method array<int|string, mixed> fieldsForMcpStoreBulk(RestifyRequest $request) Define fields for MCP bulk store operations. Override for efficient AI bulk creation.
+ * @method array<int|string, mixed> fieldsForMcpUpdateBulk(RestifyRequest $request) Define fields for MCP bulk update operations. Override for efficient AI bulk updates.
+ * @method array<int|string, mixed> fieldsForMcpGetter(RestifyRequest $request) Define fields for MCP getter operations. Override to provide analytical/computed fields for AI.
  */
 class Repository implements JsonSerializable, RestifySearchable
 {
@@ -133,6 +134,8 @@ class Repository implements JsonSerializable, RestifySearchable
      * The list of relations available for the show or index.
      *
      * e.g. ?related=users
+     *
+     * @var array<array-key, mixed>
      */
     public static array $related;
 
@@ -145,21 +148,29 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * The list of searchable fields.
+     *
+     * @var array<array-key, mixed>
      */
     public static array $search = [];
 
     /**
      * The list of matchable fields.
+     *
+     * @var array<array-key, mixed>
      */
     public static array $match;
 
     /**
      * The list of fields to be sortable.
+     *
+     * @var array<array-key, mixed>
      */
     public static array $sort;
 
     /**
      * The list of fields that can be used for grouping.
+     *
+     * @var array<int, string>
      */
     public static array $groupBy = [];
 
@@ -195,21 +206,29 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * The list of middlewares for the current repository.
+     *
+     * @var array<array-key, mixed>
      */
     public static array $middleware = [];
 
     /**
      * The list of attach callable's.
+     *
+     * @var array<string, mixed>
      */
     public static array $attachers = [];
 
     /**
      * The list of detach callable's.
+     *
+     * @var array<string, mixed>
      */
     public static array $detachers = [];
 
     /**
      * Specify whether the repository could be accessed public.
+     *
+     * @var bool|array<array-key, mixed>
      */
     public static bool|array $public = false;
 
@@ -222,11 +241,15 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * Extra fields attached to the repository. Useful when display pivot fields.
+     *
+     * @var array<int, Field>
      */
     public array $extraFields = [];
 
     /**
      * A collection of pivots for the nested relationships.
+     *
+     * @var PivotsCollection<array-key, Field>
      */
     private PivotsCollection $pivots;
 
@@ -350,6 +373,9 @@ class Repository implements JsonSerializable, RestifySearchable
             : $description;
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function filters(RestifyRequest $request): array
     {
         return [];
@@ -418,11 +444,17 @@ class Repository implements JsonSerializable, RestifySearchable
             ->assignComputedFieldLabels();
     }
 
+    /**
+     * @return array<int, Field>
+     */
     public function extraFields(RestifyRequest $request): array
     {
         return $this->extraFields;
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     public function withExtraFields(array $fields): self
     {
         $this->extraFields = $fields;
@@ -430,6 +462,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  PivotsCollection<array-key, Field>  $pivots
+     */
     public function withPivots(PivotsCollection $pivots): self
     {
         $this->pivots = $pivots;
@@ -437,6 +472,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @return PivotsCollection<array-key, Field>|null
+     */
     public function getPivots(): ?PivotsCollection
     {
         return isset($this->pivots)
@@ -444,6 +482,9 @@ class Repository implements JsonSerializable, RestifySearchable
             : null;
     }
 
+    /**
+     * @param  Model  $resource
+     */
     public function withResource($resource): self
     {
         $this->resource = $resource;
@@ -467,7 +508,7 @@ class Repository implements JsonSerializable, RestifySearchable
      * Handle dynamic static method calls into the method.
      *
      * @param  string  $method
-     * @param  array  $parameters
+     * @param  array<array-key, mixed>  $parameters
      * @return mixed
      */
     public static function __callStatic($method, $parameters)
@@ -478,6 +519,8 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * Forward calls to the model (getKey() for example).
      *
+     * @param  string  $method
+     * @param  array<array-key, mixed>  $parameters
      * @return mixed
      */
     public function __call($method, $parameters)
@@ -494,9 +537,11 @@ class Repository implements JsonSerializable, RestifySearchable
      *
      * However all options could be customized by passing an $options argument
      *
+     * @param  array<string, mixed>  $attributes
      * @param  bool  $wrap  Choose the routes defined in the @routes method, should be wrapped in a group with attributes by default.
      *                      If true then all routes will be grouped in a configuration attributes passed by restify, otherwise
      *                      you should take care of that, by adding $router->group($attributes) in the @routes method
+     * @return void
      */
     public static function routes(Router $router, array $attributes, $wrap = true)
     {
@@ -586,6 +631,10 @@ class Repository implements JsonSerializable, RestifySearchable
             })->all();
     }
 
+    /**
+     * @param  RestifyRequest  $request
+     * @return array<string, bool>|null
+     */
     public function resolveShowMeta($request)
     {
         if ($request->boolean('withMeta')) {
@@ -599,6 +648,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this->policyMeta($request);
     }
 
+    /**
+     * @return array<string, bool>
+     */
     protected function policyMeta(Request $request): array
     {
         return [
@@ -609,6 +661,9 @@ class Repository implements JsonSerializable, RestifySearchable
         ];
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function resolveShowPivots(RestifyRequest $request): array
     {
         if (is_null($pivots = $this->getPivots())) {
@@ -623,6 +678,9 @@ class Repository implements JsonSerializable, RestifySearchable
             ->all();
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function resolveIndexPivots(RestifyRequest $request): array
     {
         return $this->resolveShowPivots($request);
@@ -632,6 +690,7 @@ class Repository implements JsonSerializable, RestifySearchable
      * Return a list with relationship for the current model.
      *
      * @param  RestifyRequest  $request
+     * @return array<array-key, mixed>
      */
     public function resolveRelationships($request): array
     {
@@ -662,7 +721,8 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * Returns the format of the metadata for individual item in the index response.
      *
-     * @return array
+     * @param  RestifyRequest  $request
+     * @return array<string, bool>|null
      */
     public function resolveIndexMeta($request)
     {
@@ -680,13 +740,17 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * Return a list with relationship for the current model.
      *
-     * @return array
+     * @param  RestifyRequest  $request
+     * @return array<array-key, mixed>
      */
     public function resolveIndexRelationships($request)
     {
         return $this->resolveRelationships($request);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function indexAsArray(RestifyRequest $request): array
     {
         return $this->cacheIndex($request, function () use ($request) {
@@ -696,6 +760,8 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * Perform the actual index array generation logic.
+     *
+     * @return array<array-key, mixed>
      */
     protected function performIndexAsArray(RestifyRequest $request): array
     {
@@ -764,6 +830,9 @@ class Repository implements JsonSerializable, RestifySearchable
         ]);
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function index(RestifyRequest $request)
     {
         return response()->json(
@@ -780,21 +849,39 @@ class Repository implements JsonSerializable, RestifySearchable
         return $items;
     }
 
+    /**
+     * @param  Collection<int, Model>  $items
+     * @param  array<string, mixed>  $paginationMeta
+     * @return array<string, mixed>|null
+     */
     public function resolveIndexMainMeta(RestifyRequest $request, Collection $items, array $paginationMeta): ?array
     {
         return $paginationMeta;
     }
 
+    /**
+     * @param  Collection<int, Model>  $items
+     * @param  array<string, mixed>  $links
+     * @return array<string, mixed>|null
+     */
     public function resolveIndexLinks(RestifyRequest $request, Collection $items, array $links): ?array
     {
         return $links;
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return array<array-key, mixed>
+     */
     public function showAsArray(RestifyRequest $request, $repositoryId): array
     {
         return $this->serializeForShow($request);
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function show(RestifyRequest $request, $repositoryId)
     {
         return data(
@@ -825,6 +912,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $logConnection->transaction(fn (): mixed => $modelConnection->transaction($callback));
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function store(RestifyRequest $request)
     {
         $actionFields = $this
@@ -871,6 +961,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return data($this->serializeForShow($request), 201, ['Location' => static::uriTo($this->resource)]);
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function storeBulk(RepositoryStoreBulkRequest $request)
     {
         $actionFieldsByRow = [];
@@ -917,6 +1010,10 @@ class Repository implements JsonSerializable, RestifySearchable
         return data($entities);
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function update(RestifyRequest $request, $repositoryId)
     {
         $actionFields = $this
@@ -947,6 +1044,10 @@ class Repository implements JsonSerializable, RestifySearchable
         return data($this->serializeForShow($request));
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function patch(RestifyRequest $request, $repositoryId)
     {
         $keys = $request->json()->keys();
@@ -991,6 +1092,10 @@ class Repository implements JsonSerializable, RestifySearchable
         return data($this->serializeForShow($request));
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function updateBulk(RestifyRequest $request, $repositoryId, int $row)
     {
         return $request->forBulkRow($row, fn () => $this->updateBulkRow($request, $row));
@@ -1044,6 +1149,10 @@ class Repository implements JsonSerializable, RestifySearchable
             ->authorizedUpdateBulk($request);
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function deleteBulk(RestifyRequest $request, $repositoryId, int $row)
     {
         static::transactionFor($this->resource, function () use ($request) {
@@ -1059,6 +1168,11 @@ class Repository implements JsonSerializable, RestifySearchable
         return ok(code: 204);
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @param  Collection<int, Pivot>  $pivots
+     * @return JsonResponse
+     */
     public function attach(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
         $eagerField = $this->authorizeBelongsToMany($request)->belongsToManyField($request);
@@ -1087,7 +1201,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
-     * @param  Collection<int, Model>  $pivots
+     * @param  Collection<int, Pivot>  $pivots
      */
     private function pivotConnection(Collection $pivots): ConnectionInterface
     {
@@ -1096,6 +1210,11 @@ class Repository implements JsonSerializable, RestifySearchable
         return $writer->getConnection();
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @param  Collection<int, mixed>  $pivots
+     * @return JsonResponse
+     */
     public function sync(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
         $eagerField = $this->authorizeBelongsToMany($request)->belongsToManyField($request);
@@ -1149,6 +1268,11 @@ class Repository implements JsonSerializable, RestifySearchable
         }
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @param  Collection<int, Pivot>  $pivots
+     * @return JsonResponse
+     */
     public function detach(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
         /** * @var BelongsToMany $eagerField */
@@ -1166,6 +1290,10 @@ class Repository implements JsonSerializable, RestifySearchable
         return data($deleted, 204);
     }
 
+    /**
+     * @param  string|int|null  $repositoryId
+     * @return JsonResponse
+     */
     public function destroy(RestifyRequest $request, $repositoryId)
     {
         $status = static::transactionFor($this->resource, function () {
@@ -1177,6 +1305,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return ok(code: 204);
     }
 
+    /**
+     * @param  array<string, mixed>|null  $payload
+     */
     public function allowToUpdate(RestifyRequest $request, $payload = null): self
     {
         $this->authorizeToUpdate($request);
@@ -1188,6 +1319,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>|null  $payload
+     */
     public function allowToPatch(RestifyRequest $request, $payload = null): self
     {
         $this->authorizeToUpdate($request);
@@ -1199,6 +1333,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  Collection<int, Model>  $attachers
+     */
     public function allowToAttach(RestifyRequest $request, Collection $attachers): self
     {
         $methodGuesser = 'attach'.Str::studly($request->relatedRepositoryKey());
@@ -1210,6 +1347,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  Collection<int, mixed>  $attachers
+     */
     public function allowToSync(RestifyRequest $request, Collection $attachers): self
     {
         $methodGuesser = 'sync'.Str::studly($request->relatedRepositoryKey());
@@ -1219,6 +1359,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  Collection<int, Model>  $attachers
+     */
     public function allowToDetach(RestifyRequest $request, Collection $attachers): self
     {
         $methodGuesser = 'detach'.Str::studly($request->relatedRepositoryKey());
@@ -1230,6 +1373,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>|null  $payload
+     */
     public function allowToUpdateBulk(RestifyRequest $request, $payload = null): self
     {
         $this->authorizeToUpdateBulk($request);
@@ -1241,6 +1387,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  mixed  $payload
+     */
     public function allowToDestroyBulk(RestifyRequest $request, $payload = null): self
     {
         $this->authorizeToDeleteBulk($request);
@@ -1248,6 +1397,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>|null  $payload
+     */
     public function allowToStore(RestifyRequest $request, $payload = null): self
     {
         static::authorizeToStore($request);
@@ -1259,6 +1411,10 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>|null  $payload
+     * @param  int|string|null  $row
+     */
     public function allowToBulkStore(RestifyRequest $request, $payload = null, $row = null): self
     {
         static::authorizeToStoreBulk($request);
@@ -1270,6 +1426,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function allowToDestroy(RestifyRequest $request)
     {
         $this->authorizeToDelete($request);
@@ -1278,6 +1437,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
+     * @param  Request  $request
      * @return $this
      *
      * @throws AuthorizationException
@@ -1289,41 +1449,79 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  Collection<int, Model>  $repositories
+     * @param  RestifyRequest  $request
+     * @return void
+     */
     public static function storedBulk(Collection $repositories, $request)
     {
         //
     }
 
+    /**
+     * @param  Collection<int, Model>  $repositories
+     * @param  RestifyRequest  $request
+     * @return void
+     */
     public static function updatedBulk(Collection $repositories, $request)
     {
         //
     }
 
+    /**
+     * @param  Collection<int, Model>  $repositories
+     * @param  RestifyRequest  $request
+     * @return void
+     */
     public static function savedBulk(Collection $repositories, $request)
     {
         //
     }
 
+    /**
+     * @param  Collection<int, array<string, mixed>>  $repositories
+     * @param  RestifyRequest  $request
+     * @return void
+     */
     public static function deletedBulk(Collection $repositories, $request)
     {
         //
     }
 
+    /**
+     * @param  mixed  $model
+     * @param  mixed  $request
+     * @return void
+     */
     public static function updated($model, $request)
     {
         //
     }
 
+    /**
+     * @param  bool|null  $status
+     * @param  RestifyRequest  $request
+     * @return void
+     */
     public static function deleted($status, $request)
     {
         //
     }
 
+    /**
+     * @param  mixed  $content
+     * @param  int  $status
+     * @param  array<string, mixed>  $headers
+     */
     public function response($content = '', $status = 200, array $headers = []): RestResponse
     {
         return new RestResponse($content, $status, $headers);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function serializeForShow(RestifyRequest $request): array
     {
         return $this->filter([
@@ -1339,6 +1537,9 @@ class Repository implements JsonSerializable, RestifySearchable
         ]);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function serializeForIndex(RestifyRequest $request): array
     {
         $data = $this->filter([
@@ -1392,13 +1593,18 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * Fill each field separately.
      *
-     * @return Collection
+     * @param  Collection<array-key, Field>  $fields
+     * @return Collection<array-key, mixed>
      */
     protected static function fillFields(RestifyRequest $request, Model $model, Collection $fields)
     {
         return $fields->map(fn (Field $field) => $field->fillAttribute($request, $model));
     }
 
+    /**
+     * @param  Collection<array-key, Field>  $fields
+     * @return Collection<array-key, mixed>
+     */
     protected static function fillBulkFields(
         RestifyRequest $request,
         Model $model,
@@ -1415,16 +1621,25 @@ class Repository implements JsonSerializable, RestifySearchable
         return Str::replaceFirst('//', '/', Restify::path().'/'.static::uriKey().'/'.$model->getKey());
     }
 
+    /**
+     * @return Collection<array-key, mixed>
+     */
     public static function collectMiddlewares(RestifyRequest $request): Collection
     {
         return collect(static::$middleware);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public static function getAttachers(): array
     {
         return static::$attachers;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public static function getDetachers(): array
     {
         return static::$detachers;
@@ -1455,6 +1670,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this->eagerState ?? '';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function restifyjsSerialize(RestifyRequest $request): array
     {
         return [
@@ -1514,6 +1732,9 @@ class Repository implements JsonSerializable, RestifySearchable
         return $this;
     }
 
+    /**
+     * @param  string|null  $forMcp
+     */
     public function forMcp($forMcp): self
     {
         $this->forMcp = $forMcp;

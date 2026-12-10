@@ -9,6 +9,9 @@ use Illuminate\Support\Collection;
 
 trait ResolvesActions
 {
+    /**
+     * @return Collection<int, Action|callable>
+     */
     public function availableActions(ActionRequest $request)
     {
         $actions = $request->isForRepositoryRequest()
@@ -20,6 +23,9 @@ trait ResolvesActions
             ->values();
     }
 
+    /**
+     * @return Collection<int, callable>
+     */
     public function resolveInvokableActions(ActionRequest $request): Collection
     {
         return $this->resolveActions($request)
@@ -27,6 +33,9 @@ trait ResolvesActions
             ->values();
     }
 
+    /**
+     * @return Collection<int, Action>
+     */
     public function resolveIndexActions(ActionRequest $request): Collection
     {
         return $this->resolveActions($request)
@@ -37,6 +46,9 @@ trait ResolvesActions
             ))->values();
     }
 
+    /**
+     * @return Collection<int, Action>
+     */
     public function resolveShowActions(ActionRequest $request): Collection
     {
         return $this->resolveActions($request)
@@ -49,11 +61,17 @@ trait ResolvesActions
             ))->values();
     }
 
+    /**
+     * @return Collection<int, mixed>
+     */
     public function resolveActions(RestifyRequest $request): Collection
     {
         return collect(array_values($this->filter($this->actions($request))));
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function actions(RestifyRequest $request): array
     {
         return [];
