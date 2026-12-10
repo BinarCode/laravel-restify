@@ -39,16 +39,28 @@ class PolicyCommand extends GeneratorCommand
         return str_replace(['{{ class }}', '{{class}}'], $class, $stub);
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceModel($stub)
     {
         return str_replace(['{{ model }}', '{{model}}'], class_basename($this->guessQualifiedModel()), $stub);
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceQualifiedModel($stub)
     {
         return str_replace('{{ modelQualified }}', $this->guessQualifiedModel(), $stub);
     }
 
+    /**
+     * @param  string  $stub
+     * @return string|null
+     */
     protected function replaceUserImport($stub)
     {
         $qualifiedModel = $this->guessQualifiedModel();
@@ -78,6 +90,9 @@ class PolicyCommand extends GeneratorCommand
         return str_replace('/', '\\', $this->rootNamespace().'Models/'.$model);
     }
 
+    /**
+     * @return string
+     */
     protected function guessPolicyName()
     {
         $name = $this->getNameInput();
@@ -118,7 +133,7 @@ class PolicyCommand extends GeneratorCommand
     /**
      * Get the console command options.
      *
-     * @return array
+     * @return list<array{0: string, 1: string|null, 2: int, 3: string}>
      */
     protected function getOptions()
     {

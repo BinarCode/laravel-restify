@@ -5,6 +5,7 @@ namespace Binaryk\LaravelRestify\Commands;
 use Binaryk\LaravelRestify\Fields\Field;
 use Binaryk\LaravelRestify\Http\Requests\RepositoryStoreRequest;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
+use Binaryk\LaravelRestify\Repositories\Repository;
 use Binaryk\LaravelRestify\Restify;
 use Illuminate\Console\Command;
 use Illuminate\Console\ConfirmableTrait;
@@ -93,6 +94,9 @@ class GraphqlGenerateCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @return Collection<array-key, string>
+     */
     protected function getRepositories(): Collection
     {
         // Ensure repositories are loaded
@@ -103,6 +107,9 @@ class GraphqlGenerateCommand extends Command
             ->map(fn ($repo) => class_basename($repo));
     }
 
+    /**
+     * @param  Collection<array-key, string>  $repositories
+     */
     protected function showPreview(Collection $repositories, string $outputPath, string $schemaFile): void
     {
         $this->newLine();
@@ -213,6 +220,10 @@ class GraphqlGenerateCommand extends Command
         $this->newLine();
     }
 
+    /**
+     * @param  Collection<array-key, string>  $repositories
+     * @return Collection<int, string>
+     */
     protected function checkExistingFiles(string $outputPath, string $schemaFile, Collection $repositories): Collection
     {
         $existingFiles = collect();
@@ -236,6 +247,9 @@ class GraphqlGenerateCommand extends Command
         return $existingFiles;
     }
 
+    /**
+     * @param  Collection<array-key, string>  $repositories
+     */
     protected function generateSchema(Collection $repositories): string
     {
         $types = [];
@@ -266,6 +280,9 @@ class GraphqlGenerateCommand extends Command
         return $this->buildSchemaContent($types, $queries, $mutations);
     }
 
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     protected function generateType(string $repositoryClass, string $typeName): string
     {
         if (! class_exists($repositoryClass)) {
@@ -302,6 +319,9 @@ class GraphqlGenerateCommand extends Command
         return "type {$typeName} {\n{$fieldsString}\n}";
     }
 
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     protected function generateInputType(string $repositoryClass, string $typeName): string
     {
         if (! class_exists($repositoryClass)) {
@@ -433,6 +453,9 @@ class GraphqlGenerateCommand extends Command
         return 'String'; // Default fallback
     }
 
+    /**
+     * @param  Field  $field
+     */
     protected function shouldGenerateRelationshipType($field): bool
     {
         // For now, keep it simple and just return basic types
@@ -440,12 +463,18 @@ class GraphqlGenerateCommand extends Command
         return false;
     }
 
+    /**
+     * @param  Field  $field
+     */
     protected function getRelationshipTypeName($field): string
     {
         // This would be used if we decide to generate nested relationship types
         return 'String';
     }
 
+    /**
+     * @param  Collection<array-key, string>  $repositories
+     */
     protected function generateResolvers(Collection $repositories, string $outputPath): int
     {
         $resolverPath = $outputPath.'/Resolvers';
@@ -530,6 +559,11 @@ class {$repositoryName}Resolver
 PHP;
     }
 
+    /**
+     * @param  list<string>  $types
+     * @param  list<string>  $queries
+     * @param  list<string>  $mutations
+     */
     protected function buildSchemaContent(array $types, array $queries, array $mutations): string
     {
         $typesString = implode("\n\n", $types);
@@ -552,6 +586,9 @@ type Mutation {
 GRAPHQL;
     }
 
+    /**
+     * @return class-string<Repository>
+     */
     protected function getRepositoryClass(string $repositoryName): string
     {
         $repositoryClass = Collection::make(Restify::$repositories)
@@ -569,6 +606,9 @@ GRAPHQL;
         return Str::singular(str_replace('Repository', '', $repositoryName));
     }
 
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     protected function getRepositoryUriKey(string $repositoryClass): string
     {
         if (! class_exists($repositoryClass)) {
@@ -616,31 +656,52 @@ GRAPHQL;
         // Create a mock user that always returns true for permissions
         $mockUser = new class
         {
+            /**
+             * @param  mixed  $permission
+             */
             public function can($permission): bool
             {
                 return true;
             }
 
+            /**
+             * @param  mixed  $permission
+             */
             public function cannot($permission): bool
             {
                 return false;
             }
 
+            /**
+             * @return int
+             */
             public function id()
             {
                 return 1;
             }
 
+            /**
+             * @return int
+             */
             public function getKey()
             {
                 return 1;
             }
 
+            /**
+             * @param  string  $key
+             * @return null
+             */
             public function __get($key)
             {
                 return null;
             }
 
+            /**
+             * @param  string  $method
+             * @param  array<int, mixed>  $parameters
+             * @return bool|null
+             */
             public function __call($method, $parameters)
             {
                 // Return true for any method call that might be permission related

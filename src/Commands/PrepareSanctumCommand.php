@@ -123,6 +123,9 @@ class PrepareSanctumCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @param  list<string>  $command
+     */
     protected function runProcess(array $command): void
     {
         $process = new Process($command);

@@ -12,6 +12,9 @@ class SetupCommand extends Command
 
     protected $description = 'Should be run when you firstly install the package. It will setup everything for you.';
 
+    /**
+     * @return void
+     */
     public function handle()
     {
         $this->comment('Installing Laravel API...');
@@ -186,7 +189,7 @@ class SetupCommand extends Command
     /**
      * Find User models in the App namespace.
      *
-     * @return array
+     * @return list<string>
      */
     protected function findUserModels()
     {

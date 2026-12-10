@@ -22,6 +22,9 @@ class RepositoryCommand extends GeneratorCommand
 
     protected $type = 'Repository';
 
+    /**
+     * @var string|null
+     */
     protected $confirmedModelClass = null;
 
     public function handle()
@@ -128,6 +131,11 @@ class RepositoryCommand extends GeneratorCommand
         return $stub;
     }
 
+    /**
+     * @param  string  $stub
+     * @param  string  $class
+     * @return string
+     */
     protected function replaceModel($stub, $class)
     {
         $model = str_replace(['DummyClass', '{{ modelBase }}', '{{modelBase}}'], "$class::class", $stub);
@@ -139,11 +147,17 @@ class RepositoryCommand extends GeneratorCommand
         return str_replace(['DummyClass', '{{ model }}', '{{model}}'], $qualifiedModel.';', $model);
     }
 
+    /**
+     * @return string
+     */
     protected function guessBaseModelClass()
     {
         return class_basename($this->guessQualifiedModelName());
     }
 
+    /**
+     * @return string
+     */
     protected function guessQualifiedModelName()
     {
         // If we already have a confirmed model from discovery, use it
@@ -193,6 +207,9 @@ class RepositoryCommand extends GeneratorCommand
         return $result;
     }
 
+    /**
+     * @return void
+     */
     protected function buildMigration()
     {
         $table = Str::snake(Str::pluralStudly(class_basename($this->guessQualifiedModelName())));
@@ -212,6 +229,9 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @return $this
+     */
     protected function buildPolicy()
     {
         $this->call('restify:policy', [
@@ -222,6 +242,9 @@ class RepositoryCommand extends GeneratorCommand
         return $this;
     }
 
+    /**
+     * @return void
+     */
     protected function buildModel()
     {
         $model = $this->guessQualifiedModelName();
@@ -235,6 +258,9 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @return void
+     */
     protected function buildFactory()
     {
         $factory = Str::studly(class_basename($this->guessQualifiedModelName()));
@@ -324,6 +350,10 @@ class RepositoryCommand extends GeneratorCommand
         return rtrim($rootNamespace, '\\').'\\Restify';
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceFields($stub)
     {
         $fields = $this->generateFieldsFromSchema();
@@ -336,6 +366,10 @@ class RepositoryCommand extends GeneratorCommand
         return str_replace('{{ fields }}', implode("\n", $fields), $stub);
     }
 
+    /**
+     * @param  string  $stub
+     * @return string
+     */
     protected function replaceRelationships($stub)
     {
         $relationships = $this->generateRelationshipsFromSchema();
@@ -367,6 +401,9 @@ class RepositoryCommand extends GeneratorCommand
         return $stub;
     }
 
+    /**
+     * @return list<string>
+     */
     protected function generateFieldsFromSchema()
     {
         $modelClass = $this->guessQualifiedModelName();
@@ -489,6 +526,10 @@ class RepositoryCommand extends GeneratorCommand
         return $field;
     }
 
+    /**
+     * @param  string  $searchName
+     * @return array<int, string>
+     */
     protected function findModelInApp($searchName)
     {
         $models = [];
@@ -526,6 +567,10 @@ class RepositoryCommand extends GeneratorCommand
         return array_unique($models);
     }
 
+    /**
+     * @param  string  $className
+     * @return bool
+     */
     protected function isModel($className)
     {
         try {
@@ -543,6 +588,9 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @return string
+     */
     protected function promptForModel()
     {
         $this->warn('Model not found.');
@@ -598,6 +646,10 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @param  string  $modelName
+     * @return array<int, string>
+     */
     protected function searchForModelClass($modelName)
     {
         $models = [];
@@ -624,6 +676,9 @@ class RepositoryCommand extends GeneratorCommand
         return array_unique($models);
     }
 
+    /**
+     * @return array{relations: list<string>, imports: array<int, string>}
+     */
     protected function generateRelationshipsFromSchema()
     {
         $modelClass = $this->guessQualifiedModelName();
@@ -676,6 +731,10 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @param  string  $column
+     * @return array{relation: string, imports: list<string>}
+     */
     protected function generateBelongsToRelationship($column)
     {
         $relationName = Str::camel(Str::beforeLast($column, '_id'));
@@ -709,6 +768,11 @@ class RepositoryCommand extends GeneratorCommand
         }
     }
 
+    /**
+     * @param  string  $modelClass
+     * @param  string  $tableName
+     * @return list<array{relation: string, imports: list<string>}>
+     */
     protected function detectHasManyRelationships($modelClass, $tableName)
     {
         $relationships = [];
@@ -760,6 +824,10 @@ class RepositoryCommand extends GeneratorCommand
         return $relationships;
     }
 
+    /**
+     * @param  string  $modelName
+     * @return string|null
+     */
     protected function findRelatedModel($modelName)
     {
         // Common locations to check
@@ -785,6 +853,9 @@ class RepositoryCommand extends GeneratorCommand
         return null;
     }
 
+    /**
+     * @param  string  $modelClass
+     */
     protected function findRepositoryForModel($modelClass): ?string
     {
         $modelBaseName = class_basename($modelClass);
@@ -862,6 +933,9 @@ class RepositoryCommand extends GeneratorCommand
         return null;
     }
 
+    /**
+     * @return array{path: string, namespace: string, pattern: string, depth: int, isInRestify: bool}|null
+     */
     protected function findExistingRepositoryPath()
     {
         try {
@@ -898,7 +972,9 @@ class RepositoryCommand extends GeneratorCommand
     }
 
     /**
-     * @return list<array{path: string, namespace: string, pattern: mixed, depth: int, isInRestify: bool}>
+     * @param  string  $searchPath
+     * @param  string  $baseFolder
+     * @return list<array{path: string, namespace: string, pattern: string, depth: int, isInRestify: bool}>
      */
     protected function findRepositoriesInPath($searchPath, $baseFolder = '')
     {
@@ -948,6 +1024,11 @@ class RepositoryCommand extends GeneratorCommand
         return $repositoryPaths;
     }
 
+    /**
+     * @param  array<int, string>  $pathParts
+     * @param  string  $modelName
+     * @return string|null
+     */
     protected function analyzeRepositoryPath($pathParts, $modelName)
     {
         if (empty($pathParts)) {
@@ -986,6 +1067,11 @@ class RepositoryCommand extends GeneratorCommand
         return 'custom';
     }
 
+    /**
+     * @param  string  $modelName
+     * @param  string  $pattern
+     * @return string
+     */
     protected function applyPathPattern($modelName, $pattern)
     {
         switch ($pattern) {
