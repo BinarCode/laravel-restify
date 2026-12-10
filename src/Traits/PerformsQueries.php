@@ -24,7 +24,7 @@ trait PerformsQueries
      * paginated rows, so the pagination meta, links and filter results still account for rows it hides.
      *
      * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
-     * @return Builder<Model>|Relation<Model, Model, mixed>
+     * @return Builder<Model>|Relation<Model, Model, mixed>|void
      */
     public static function indexQuery(RestifyRequest $request, Builder|Relation $query)
     {
@@ -33,7 +33,7 @@ trait PerformsQueries
 
     /**
      * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
-     * @return Builder<Model>|Relation<Model, Model, mixed>
+     * @return Builder<Model>|Relation<Model, Model, mixed>|void
      */
     public static function showQuery(RestifyRequest $request, Builder|Relation $query)
     {
