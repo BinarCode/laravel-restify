@@ -50,6 +50,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use JsonSerializable;
 use ReturnTypeWillChange;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -633,7 +634,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  RestifyRequest  $request
-     * @return array<string, bool>|null
+     * @return array<string, mixed>|null
      */
     public function resolveShowMeta($request)
     {
@@ -722,7 +723,7 @@ class Repository implements JsonSerializable, RestifySearchable
      * Returns the format of the metadata for individual item in the index response.
      *
      * @param  RestifyRequest  $request
-     * @return array<string, bool>|null
+     * @return array<string, mixed>|null
      */
     public function resolveIndexMeta($request)
     {
@@ -831,7 +832,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
-     * @return JsonResponse
+     * @return Response
      */
     public function index(RestifyRequest $request)
     {
@@ -880,7 +881,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function show(RestifyRequest $request, $repositoryId)
     {
@@ -913,7 +914,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
-     * @return JsonResponse
+     * @return Response
      */
     public function store(RestifyRequest $request)
     {
@@ -962,7 +963,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
-     * @return JsonResponse
+     * @return Response
      */
     public function storeBulk(RepositoryStoreBulkRequest $request)
     {
@@ -1012,7 +1013,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function update(RestifyRequest $request, $repositoryId)
     {
@@ -1046,7 +1047,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function patch(RestifyRequest $request, $repositoryId)
     {
@@ -1094,7 +1095,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function updateBulk(RestifyRequest $request, $repositoryId, int $row)
     {
@@ -1151,7 +1152,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function deleteBulk(RestifyRequest $request, $repositoryId, int $row)
     {
@@ -1171,7 +1172,7 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * @param  string|int|null  $repositoryId
      * @param  Collection<int, Pivot>  $pivots
-     * @return JsonResponse
+     * @return Response
      */
     public function attach(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
@@ -1213,7 +1214,7 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * @param  string|int|null  $repositoryId
      * @param  Collection<int, mixed>  $pivots
-     * @return JsonResponse
+     * @return Response
      */
     public function sync(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
@@ -1271,7 +1272,7 @@ class Repository implements JsonSerializable, RestifySearchable
     /**
      * @param  string|int|null  $repositoryId
      * @param  Collection<int, Pivot>  $pivots
-     * @return JsonResponse
+     * @return Response
      */
     public function detach(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
@@ -1292,7 +1293,7 @@ class Repository implements JsonSerializable, RestifySearchable
 
     /**
      * @param  string|int|null  $repositoryId
-     * @return JsonResponse
+     * @return Response
      */
     public function destroy(RestifyRequest $request, $repositoryId)
     {
@@ -1412,7 +1413,7 @@ class Repository implements JsonSerializable, RestifySearchable
     }
 
     /**
-     * @param  array<string, mixed>|null  $payload
+     * @param  array<int, array<string, mixed>>|null  $payload
      * @param  int|string|null  $row
      */
     public function allowToBulkStore(RestifyRequest $request, $payload = null, $row = null): self
