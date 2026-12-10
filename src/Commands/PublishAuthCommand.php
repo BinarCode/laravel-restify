@@ -772,11 +772,15 @@ class PublishAuthCommand extends Command
     {
         $path = substr(str_replace('/', '\\', $path), 0, -1);
 
-        return $this->files->put($fullPath, str_replace(
+        $contents = str_replace(
             '{{namespace}}',
             $this->laravel->getNamespace().$path,
             $this->files->get(__DIR__.$stubDirectory.'/'.$fileName)
-        ));
+        );
+
+        $this->files->put($fullPath, $contents);
+
+        return $contents;
     }
 
     /**

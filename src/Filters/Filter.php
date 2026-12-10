@@ -108,11 +108,13 @@ abstract class Filter implements JsonSerializable
 
     public function qualifyColumn(): string
     {
-        if (Str::contains($this->column, '.attributes')) {
-            return Str::replace('.attributes', '', $this->column);
+        $column = (string) $this->column;
+
+        if (Str::contains($column, '.attributes')) {
+            return Str::replace('.attributes', '', $column);
         }
 
-        return $this->column;
+        return $column;
     }
 
     public function getQueryKey(): ?string

@@ -76,7 +76,7 @@ class RelatedDto
 
     public function isResolved(string $relationship): bool
     {
-        return array_key_exists($relationship, $this->resolvedRelationships);
+        return in_array($relationship, $this->resolvedRelationships, true);
     }
 
     public function reset(): self

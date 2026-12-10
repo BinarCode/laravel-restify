@@ -13,11 +13,7 @@ trait HasAction
 
     public function action(Action $action): self
     {
-        if (! $action->onlyOnShow()) {
-            $key = $action::$uriKey;
-
-            abort(400, "The action $key should be only for show.");
-        }
+        $action->onlyOnShow();
 
         $this->actionHandler = $action;
 
