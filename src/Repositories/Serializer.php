@@ -30,6 +30,10 @@ class Serializer implements JsonSerializable, Responsable
 
     protected bool $withoutHiddenAttributes = false;
 
+    /**
+     * @param  array<array-key, mixed>  $related
+     * @param  array<string, mixed>|null  $meta
+     */
     public function __construct(
         private Repository $repository,
         private array $related = [],
@@ -46,6 +50,9 @@ class Serializer implements JsonSerializable, Responsable
         return $this;
     }
 
+    /**
+     * @param  mixed  ...$related
+     */
     public function related(...$related): self
     {
         $this->related = collect(Arr::wrap($related))->flatten()->all();
@@ -77,6 +84,9 @@ class Serializer implements JsonSerializable, Responsable
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $meta
+     */
     public function indexMeta(array $meta): self
     {
         $this->meta = $meta;
@@ -98,6 +108,9 @@ class Serializer implements JsonSerializable, Responsable
         return $this;
     }
 
+    /**
+     * @param  Collection<array-key, Model>  $models
+     */
     public function models(Collection $models): self
     {
         if ($models->count() === 1) {

@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 trait Testing
 {
+    /**
+     * @param  array<string, mixed>  $query
+     */
     public static function route(
         string|Model|null $path = null,
         array $query = [],
@@ -45,7 +48,7 @@ trait Testing
     }
 
     /**
-     * @param  Action  $action
+     * @param  class-string<Action>  $action
      */
     public static function action(string $action, string|int|null $key = null): string
     {

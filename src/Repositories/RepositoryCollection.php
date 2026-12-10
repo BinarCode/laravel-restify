@@ -9,8 +9,8 @@ class RepositoryCollection
     /**
      * Get the pagination links for the response.
      *
-     * @param  array  $paginated
-     * @return array
+     * @param  array<array-key, mixed>  $paginated
+     * @return array<string, mixed>
      */
     public static function paginationLinks($paginated)
     {
@@ -29,8 +29,8 @@ class RepositoryCollection
     /**
      * Gather the meta data for the response.
      *
-     * @param  array  $paginated
-     * @return array
+     * @param  array<array-key, mixed>  $paginated
+     * @return array<array-key, mixed>
      */
     public static function meta($paginated)
     {

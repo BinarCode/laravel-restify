@@ -4,6 +4,7 @@ namespace Binaryk\LaravelRestify\Repositories;
 
 use Binaryk\LaravelRestify\Fields\BelongsToMany;
 use Binaryk\LaravelRestify\Fields\Field;
+use Binaryk\LaravelRestify\Fields\FieldCollection;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Illuminate\Validation\Validator as ConcreteValidator;
 trait ValidatingTrait
 {
     /**
-     * @return Collection
+     * @return FieldCollection<array-key, Field>
      */
     abstract public function collectFields(RestifyRequest $request);
 
@@ -24,6 +25,7 @@ trait ValidatingTrait
     abstract public static function newModel();
 
     /**
+     * @param  array<string, mixed>|null  $plainPayload
      * @return \Illuminate\Contracts\Validation\Validator
      */
     public static function validatorForStoring(RestifyRequest $request, ?array $plainPayload = null)
@@ -52,6 +54,10 @@ trait ValidatingTrait
         });
     }
 
+    /**
+     * @param  array<array-key, mixed>|null  $plainPayload
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
     public static function validatorForStoringBulk(RestifyRequest $request, ?array $plainPayload = null)
     {
         $on = static::resolveWith(static::newModel());
@@ -77,12 +83,20 @@ trait ValidatingTrait
 
     /**
      * Validate a resource update request.
+     *
+     * @param  Repository|null  $resource
+     * @return void
      */
     public static function validateForUpdate(RestifyRequest $request, $resource = null)
     {
         static::validatorForUpdate($request, $resource)->validate();
     }
 
+    /**
+     * @param  Repository|null  $resource
+     * @param  array<string, mixed>|null  $plainPayload
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
     public static function validatorForUpdate(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
         /**
@@ -109,6 +123,11 @@ trait ValidatingTrait
         });
     }
 
+    /**
+     * @param  Repository|null  $resource
+     * @param  array<string, mixed>|null  $plainPayload
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
     public static function validatorForPatch(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
         /** * @var Repository $on */
@@ -135,6 +154,11 @@ trait ValidatingTrait
         });
     }
 
+    /**
+     * @param  Repository|null  $resource
+     * @param  array<string, mixed>|null  $plainPayload
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
     public static function validatorForAttach(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
         /** * @var Repository $on */
@@ -163,6 +187,11 @@ trait ValidatingTrait
         });
     }
 
+    /**
+     * @param  Repository|null  $resource
+     * @param  array<array-key, mixed>|null  $plainPayload
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
     public static function validatorForUpdateBulk(RestifyRequest $request, $resource = null, ?array $plainPayload = null)
     {
         /** * @var Repository $on */
@@ -228,16 +257,32 @@ trait ValidatingTrait
         //
     }
 
+    /**
+     * @param  ConcreteValidator  $validator
+     * @return void
+     */
     protected static function afterStoringValidation(RestifyRequest $request, $validator) {}
 
+    /**
+     * @param  ConcreteValidator  $validator
+     * @return void
+     */
     protected static function afterStoringBulkValidation(RestifyRequest $request, $validator) {}
 
+    /**
+     * @param  ConcreteValidator  $validator
+     * @return void
+     */
     protected static function afterUpdatingValidation(RestifyRequest $request, $validator) {}
 
+    /**
+     * @param  ConcreteValidator  $validator
+     * @return void
+     */
     protected static function afterUpdatingBulkValidation(RestifyRequest $request, $validator) {}
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getStoringRules(RestifyRequest $request)
     {
@@ -248,6 +293,9 @@ trait ValidatingTrait
         })->toArray();
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function getStoringBulkRules(RestifyRequest $request)
     {
         return $this->collectFields($request)->mapWithKeys(function (Field $k) {
@@ -257,6 +305,9 @@ trait ValidatingTrait
         })->toArray();
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function getUpdatingRules(RestifyRequest $request)
     {
         return $this->collectFields($request)->mapWithKeys(function (Field $k) {
@@ -266,6 +317,9 @@ trait ValidatingTrait
         })->toArray();
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function getUpdatingBulkRules(RestifyRequest $request)
     {
         $rules = $this->collectFields($request)->mapWithKeys(function (Field $k) {

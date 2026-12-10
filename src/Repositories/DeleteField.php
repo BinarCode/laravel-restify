@@ -21,6 +21,9 @@ class DeleteField
         }
     }
 
+    /**
+     * @param  Model  $model
+     */
     public static function forRequest(RestifyRequest $request, $field, $model): Model
     {
         $arguments = [
