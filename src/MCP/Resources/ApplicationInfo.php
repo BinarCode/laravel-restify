@@ -85,6 +85,9 @@ EOT;
         return 'Unknown';
     }
 
+    /**
+     * @return array<int, array{name: class-string<Repository>, uri_key: string, label: string, model: string}>
+     */
     protected function getRepositoryMetadata(): array
     {
         $repositoriesMetadata = [];

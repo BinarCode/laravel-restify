@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\MCP\Concerns;
 
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
+use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Response;
 
 trait WrapperToolHelpers
@@ -13,6 +14,9 @@ trait WrapperToolHelpers
      * Wraps the schema properties in an ObjectType before serialization to properly
      * handle required fields and other attributes according to JSON Schema spec.
      * This matches how Laravel MCP's Tool::toArray() works.
+     *
+     * @param  array<string, Type>  $schema
+     * @return array<string, mixed>
      */
     protected function formatSchemaForDisplay(array $schema): array
     {
@@ -26,6 +30,9 @@ trait WrapperToolHelpers
      * Generate examples from operation schema.
      *
      * After wrapping in ObjectType, the schema has a 'properties' key containing all fields.
+     *
+     * @param  array{properties?: array<string, mixed>, ...}  $schema
+     * @return array<int, array{description: string, parameters: array<string, mixed>}>
      */
     protected function generateExamplesFromSchema(array $schema, string $operationType): array
     {
@@ -135,6 +142,8 @@ trait WrapperToolHelpers
 
     /**
      * Generate example value based on field name and type.
+     *
+     * @param  mixed  $fieldSchema
      */
     protected function generateExampleValue(string $fieldName, $fieldSchema): mixed
     {
@@ -219,6 +228,8 @@ trait WrapperToolHelpers
      * Build a real MCP error response (isError=true) with a stable JSON payload.
      *
      * The shape keys (error/code/errors/detail) are parsed by agents, so keep them stable.
+     *
+     * @param  array<string, mixed>|null  $errors
      */
     protected function errorResponse(string $message, ?string $code = null, ?array $errors = null, ?string $detail = null): Response
     {
@@ -243,6 +254,9 @@ trait WrapperToolHelpers
 
     /**
      * Build success response.
+     *
+     * @param  array<mixed>  $data
+     * @return array{success: true, data: array<mixed>, message?: string}
      */
     protected function buildSuccessResponse(array $data, ?string $message = null): array
     {

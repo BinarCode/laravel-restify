@@ -838,12 +838,6 @@ parameters:
 			path: src/Commands/SkillCommand.php
 
 		-
-			message: '#^Part \$repository\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/Commands/SkillCommand.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\Commands\\StoreCommand\:\:handle\(\) should return bool\|null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
@@ -6274,18 +6268,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Cannot access property \$isRequired on mixed\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Cannot call method description\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 18
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Cannot call method getCount\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -6304,18 +6286,6 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Cannot call method required\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Cannot call method string\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Cannot cast mixed to int\.$#'
 			identifier: cast.int
 			count: 1
@@ -6328,74 +6298,14 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:__invoke\(\) should return array\<string, Illuminate\\JsonSchema\\Types\\Type\> but returns array\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:allFailingRequired\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:anyFailingRequired\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRule\(\) has parameter \$rule with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRule\(\) should return Illuminate\\JsonSchema\\Types\\Type\|null but returns mixed\.$#'
 			identifier: return.type
-			count: 3
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRules\(\) has parameter \$rules with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRules\(\) should return Illuminate\\JsonSchema\\Types\\Type\|null but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:convertValuesToBoolean\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:convertValuesToBoolean\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:convertValuesToNull\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:convertValuesToNull\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:extractDistinctValues\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -6418,26 +6328,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDateTimestamp\(\) should return int but returns int\|null\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDistinctValues\(\) should return array\<int\|string, mixed\> but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDistinctValues\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDistinctValues\(\) should return array but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getDnsRecords\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -6448,32 +6340,8 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getExtraConditions\(\) has parameter \$segments with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getExtraConditions\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getSize\(\) should return float\|int\|string but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getUniqueExtra\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:getUniqueIds\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
@@ -6484,537 +6352,9 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseDependentRuleParameters\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseNamedParameters\(\) should return array but returns array\<string, string\|null\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:parseTable\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:prepareUniqueId\(\) should return int but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:processWildcardRules\(\) has parameter \$allRules with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAccepted\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAcceptedIf\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAcceptedIf\(\) has parameter \$schema with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAcceptedIf\(\) should return bool but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateActiveUrl\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAfter\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAfterOrEqual\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateAscii\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBail\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBefore\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateBeforeOrEqual\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateConfirmed\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateContains\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDateEquals\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDateFormat\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDecimal\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDeclined\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDeclinedIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDifferent\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDigits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDigitsBetween\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDimensions\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDistinct\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntContain\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntEndWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateDoesntStartWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateEndsWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExclude\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExcludeWithout\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExists\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateExtensions\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateFilled\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateGt\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateGte\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateHexColor\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInArray\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateInArrayKeys\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateList\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLowercase\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLt\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateLte\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMaxDigits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMinDigits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissing\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateMissingWithAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNotIn\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateNotRegex\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresent\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validatePresentWithAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibited\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIfAccepted\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedIfDeclined\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibitedUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateProhibits\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRegex\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) invoked with 2 parameters, 3 required\.$#'
 			identifier: arguments.count
 			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequired\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredArrayKeys\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIf\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIfAccepted\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredIfDeclined\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredUnless\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithout\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateRequiredWithoutAll\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateSame\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateSometimes\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateStartsWith\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUnique\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:validateUppercase\(\) should return Illuminate\\JsonSchema\\Types\\Type but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^PHPDoc tag @param for parameter \$parameters with type mixed is not subtype of native type array\.$#'
-			identifier: parameter.phpDocType
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$value$#'
-			identifier: parameter.notFound
-			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -7069,12 +6409,6 @@ parameters:
 			message: '#^Parameter \#1 \$key of function array_key_exists expects int\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Parameter \#1 \$object_or_class of function property_exists expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
@@ -7174,7 +6508,7 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Parameter \#3 \$rules of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRules\(\) expects array, mixed given\.$#'
+			message: '#^Parameter \#3 \$rules of method Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:buildTypeFromRules\(\) expects array\<int\|string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
@@ -7195,34 +6529,10 @@ parameters:
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:\$requiredAttributes type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\MCP\\Actions\\JsonSchemaFromRulesAction\:\:\$rulesSchema type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
 			message: '#^Trying to invoke mixed but it''s not a callable\.$#'
 			identifier: callable.nonCallable
 			count: 1
 			path: src/MCP/Actions/JsonSchemaFromRulesAction.php
-
-		-
-			message: '#^Call to function is_null\(\) with int will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: src/MCP/Actions/SchemaAttributes.php
 
 		-
 			message: '#^If condition is always true\.$#'
@@ -7243,147 +6553,33 @@ parameters:
 			path: src/MCP/Actions/SchemaAttributes.php
 
 		-
-			message: '#^Cannot cast mixed to string\.$#'
-			identifier: cast.string
-			count: 3
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''description'' on array\{repository\: string, label\: string, description\: string, operations\: array\<int, array\{type\: string, name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, actions\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, getters\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:collectTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: string, name\: string\|null, tool_name\: string\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: mixed, name\: null, tool_name\: mixed\}\|array\{type\: string, name\: mixed, tool_name\: mixed\}\>\.$#'
-			identifier: return.type
+			message: '#^Offset ''label'' on array\{repository\: string, label\: string, description\: string, operations\: array\<int, array\{type\: string, name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, actions\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, getters\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:frontMatter\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:intro\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:renderParameterLine\(\) has parameter \$property with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:renderParameters\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:renderTool\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: ''action'', name\: mixed, tool_name\: mixed\}, Closure\(array\)\: array\{type\: ''action'', name\: mixed, tool_name\: mixed\} given\.$#'
+			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array\<string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: ''getter'', name\: mixed, tool_name\: mixed\}, Closure\(array\)\: array\{type\: ''getter'', name\: mixed, tool_name\: mixed\} given\.$#'
+			message: '#^Parameter \#1 \$schema of method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:renderParameters\(\) expects array\{properties\?\: array\<string, array\<string, mixed\>\>, required\?\: array\<int, string\>, \.\.\.\}, array\<string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: mixed, name\: null, tool_name\: mixed\}, Closure\(array\)\: array\{type\: mixed, name\: null, tool_name\: mixed\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: string, Closure\(array, string\)\: string given\.$#'
+			message: '#^Parameter \#2 \$property of method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:renderParameterLine\(\) expects array\{type\?\: array\<int, string\>\|string, description\?\: string, properties\?\: array\<string, array\<string, mixed\>\>, required\?\: array\<int, string\>, \.\.\.\}, array\<string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 5
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#1 \$value of method Binaryk\\LaravelRestify\\MCP\\AiInstructions\\RepositoryAiInstructionsRenderer\:\:yamlValue\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<mixed, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#2 \$operationType of static method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:getOperationDetails\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Parameter \#3 \$operationName of static method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:getOperationDetails\(\) expects string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Part \$details\[''operation''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Part \$details\[''type''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Part \$type \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 5
-			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 5
 			path: src/MCP/AiInstructions/RepositoryAiInstructionsRenderer.php
 
 		-
@@ -7465,32 +6661,26 @@ parameters:
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:boot\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:boot\(\) should return array\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\> but returns array\<int, mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverActions\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverActions\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: string, instance\: Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ActionTool, repository\: string, category\: string, \.\.\.\}\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverCustomTools\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverCustomTools\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\> but returns Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverGetters\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/Bootstrap/BootMcpTools.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverRepositoryTools\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Bootstrap\\BootMcpTools\:\:discoverGetters\(\) should return Illuminate\\Support\\Collection\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\> but returns Illuminate\\Support\\Collection\<int, array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: string, instance\: Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\GetterTool, repository\: string, category\: string, \.\.\.\}\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
@@ -7531,56 +6721,74 @@ parameters:
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Parameter \#2 \$repositoryKey of method Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\:\:pushTool\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#2 \$repositoryKey of method Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\<\*NEVER\*,\*NEVER\*\>\:\:pushTool\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 5
 			path: src/MCP/Bootstrap/BootMcpTools.php
 
 		-
-			message: '#^Cannot access offset ''description'' on mixed\.$#'
+			message: '#^Cannot access offset ''description'' on TValue of mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Cannot access offset ''name'' on mixed\.$#'
+			message: '#^Cannot access offset ''name'' on TValue of mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Cannot call method map\(\) on mixed\.$#'
-			identifier: method.nonObject
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\:\:toSelectOptions\(\) should return array\<int, array\<string, mixed\>\> but returns array\<int, mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Cannot call method values\(\) on mixed\.$#'
-			identifier: method.nonObject
+			message: '#^Offset ''category'' does not exist on array&TValue of mixed\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection extends generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
+			message: '#^Offset ''description'' does not exist on array&TValue of mixed\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\:\:pushTool\(\) has parameter \$extra with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''name'' does not exist on array&TValue of mixed\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\:\:toSelectOptions\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''title'' does not exist on array&TValue of mixed\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{name\: mixed, title\: mixed, description\: mixed, category\: mixed, type\: mixed\}, Closure\(array\)\: array\{name\: mixed, title\: mixed, description\: mixed, category\: mixed, type\: mixed\} given\.$#'
+			message: '#^Offset ''type'' does not exist on array&TValue of mixed\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/MCP/Collections/ToolsCollection.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:map\(\) expects callable\(TValue, TKey\)\: array\{name\: mixed, title\: mixed, description\: mixed, category\: mixed, type\: mixed\}, Closure\(array\)\: array\{name\: mixed, title\: mixed, description\: mixed, category\: mixed, type\: mixed\} given\.$#'
 			identifier: argument.type
+			count: 1
+			path: src/MCP/Collections/ToolsCollection.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<TKey of \(int\|string\),TValue\>\:\:push\(\) expects TValue, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MCP/Collections/ToolsCollection.php
+
+		-
+			message: '#^Template type TValue is declared as covariant, but occurs in invariant position in extended type Illuminate\\Support\\Collection\<TKey of \(int\|string\), TValue\> of class Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\.$#'
+			identifier: generics.variance
 			count: 1
 			path: src/MCP/Collections/ToolsCollection.php
 
@@ -7645,176 +6853,26 @@ parameters:
 			path: src/MCP/Concerns/McpUpdateTool.php
 
 		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\McpTools has PHPDoc tag @method for method executeOperation\(\) parameter \#4 \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\McpTools has PHPDoc tag @method for method find\(\) return type with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\McpTools has PHPDoc tag @method for method getOperationDetails\(\) return type with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\McpTools has PHPDoc tag @method for method getRepositoryOperations\(\) return type with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^Class Binaryk\\LaravelRestify\\MCP\\McpTools has PHPDoc tag @method for method register\(\) parameter \#1 \$tools with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:all\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:authorized\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:byCategory\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:byRepository\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:category\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:getAvailableRepositories\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^PHPDoc tag @method for method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:repository\(\) return type contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/MCP/McpTools.php
-
-		-
-			message: '#^Anonymous function should return bool but returns mixed\.$#'
-			identifier: return.type
-			count: 2
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''action'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''description'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''getter'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''instance'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 5
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''label'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
+			message: '#^Call to an undefined method Laravel\\Mcp\\Server\\Tool\:\:handle\(\)\.$#'
+			identifier: method.notFound
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Cannot access offset ''name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot access offset ''title'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
+			message: '#^Call to function is_array\(\) with array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 3
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Cannot access offset ''type'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 5
+			message: '#^Call to function is_object\(\) with Laravel\\Mcp\\Server\\Tool will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
 			message: '#^Cannot access property \$name on mixed\.$#'
 			identifier: property.nonObject
-			count: 3
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method annotations\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method handle\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method isWrite\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method repository\(\) on class\-string\|object\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method schema\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Cannot call method uriKey\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 6
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:executeOperation\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
@@ -7825,98 +6883,50 @@ parameters:
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:find\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:find\(\) should return array\|null but returns mixed\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:getRepositoryOperations\(\) should return array\{repository\: string, label\: string, description\: string, operations\: array\<int, array\{type\: string, name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, actions\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, getters\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>\} but returns array\{repository\: string, label\: string, description\: string, operations\: array\<int, mixed\>, actions\: array\<int, mixed\>, getters\: array\<int, mixed\>\}\.$#'
 			identifier: return.type
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:getOperationDetails\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''action'' might not exist on array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:getRepositoryOperations\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''action'' might not exist on array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum\:\:action, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: src/MCP/McpToolsManager.php
+
+		-
+			message: '#^Offset ''description'' on array\{name\: string, label\: string, description\: string, model\: string, operations\: array\<int, mixed\>, actions_count\: int, getters_count\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:register\(\) has parameter \$tools with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''getter'' might not exist on array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
 		-
-			message: '#^Parameter \#1 \$arguments of class Laravel\\Mcp\\Request constructor expects array\<string, mixed\>, array given\.$#'
+			message: '#^Offset ''getter'' might not exist on array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum\:\:getter, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: src/MCP/McpToolsManager.php
+
+		-
+			message: '#^Offset ''instance'' might not exist on array\{type\: Binaryk\\LaravelRestify\\MCP\\Enums\\OperationTypeEnum, name\: string, title\: string, description\: string, class\: class\-string\<Laravel\\Mcp\\Server\\Tool\>, instance\: Laravel\\Mcp\\Server\\Tool, repository\: string, category\: string, \.\.\.\}\|null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/MCP/McpToolsManager.php
+
+		-
+			message: '#^Parameter \#1 \$arguments of class Laravel\\Mcp\\Request constructor expects array\<string, mixed\>, array\<mixed\> given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(array\)\: bool given\.$#'
-			identifier: argument.type
-			count: 4
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: ''action'', name\: mixed, tool_name\: mixed, title\: mixed, description\: mixed, annotations\: array\<string, bool\>\}, Closure\(array\)\: array\{type\: ''action'', name\: mixed, tool_name\: mixed, title\: mixed, description\: mixed, annotations\: array\<string, bool\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: ''getter'', name\: mixed, tool_name\: mixed, title\: mixed, description\: mixed, annotations\: array\<string, bool\>\}, Closure\(array\)\: array\{type\: ''getter'', name\: mixed, tool_name\: mixed, title\: mixed, description\: mixed, annotations\: array\<string, bool\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: array\{type\: mixed, name\: mixed, title\: mixed, description\: mixed, annotations\: mixed\}, Closure\(array\)\: array\{type\: mixed, name\: mixed, title\: mixed, description\: mixed, annotations\: mixed\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$object_or_class of function method_exists expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$string of function strtolower expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$tool of method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:canUse\(\) expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 4
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Parameter \#1 \$tools of method Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:register\(\) expects array\<int, array\>, array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 1
-			path: src/MCP/McpToolsManager.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\MCP\\McpToolsManager\:\:\$discoveredTools \(array\<string, array\{type\: string, name\: string, title\: string, description\: string, class\: string, instance\: Laravel\\Mcp\\Server\\Tool, repository\?\: string, category\: string, \.\.\.\}\>\) does not accept non\-empty\-array\<array\>\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/MCP/McpToolsManager.php
 
@@ -7963,12 +6973,6 @@ parameters:
 			path: src/MCP/Resources/ApplicationInfo.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Resources\\ApplicationInfo\:\:getRepositoryMetadata\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Resources/ApplicationInfo.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Resources\\ApplicationInfo\:\:getRestifyVersion\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -7987,18 +6991,6 @@ parameters:
 			path: src/MCP/RestifyServer.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Support\\Collection\:\:toUi\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Cannot call method isWrite\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:discoverPrompts\(\) should return array\<int, class\-string\<Laravel\\Mcp\\Server\\Prompt\>\> but returns list\<class\-string\>\.$#'
 			identifier: return.type
 			count: 1
@@ -8011,45 +7003,9 @@ parameters:
 			path: src/MCP/RestifyServer.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:discoverTools\(\) should return Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection but returns Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\.$#'
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:discoverTools\(\) should return Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\<\(int\|string\), class\-string\<Laravel\\Mcp\\Server\\Tool\>\> but returns Illuminate\\Support\\Collection\<\(int\|string\), mixed\>\.$#'
 			identifier: return.type
 			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:getAllAvailableTools\(\) should return Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:getAuthorizedTools\(\) should return Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^PHPDoc tag @return with type array\<int, class\-string\<Laravel\\Mcp\\Server\\Tool\>\> is incompatible with native type Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(array\)\: mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:each\(\) expects callable\(mixed, int\|string\)\: mixed, Closure\(string\)\: string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(array\)\: bool given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/MCP/RestifyServer.php
 
 		-
@@ -8059,34 +7015,10 @@ parameters:
 			path: src/MCP/RestifyServer.php
 
 		-
-			message: '#^Parameter \#1 \$tool of method Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:canUseTool\(\) expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/RestifyServer.php
-
-		-
 			message: '#^Parameter \#2 \$haystack of function in_array expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 3
 			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:\$tools \(array\<int\|string, array\<int, class\-string\<Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\>\|class\-string\<Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\>\) does not accept array\<int\|string, array\<int, class\-string\<Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\|string\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Property Binaryk\\LaravelRestify\\MCP\\RestifyServer\:\:\$tools \(array\<int\|string, array\<int, class\-string\<Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\>\|class\-string\<Laravel\\Mcp\\Server\\Tool\>\|Laravel\\Mcp\\Server\\Tool\>\) does not accept array\<int\|string, mixed\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/MCP/RestifyServer.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
 			message: '#^Binary operation "\." between mixed and '' Restify API'' results in an error\.$#'
@@ -8101,134 +7033,32 @@ parameters:
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Cannot access offset ''description'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
 			message: '#^Cannot access offset ''get'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Cannot access offset ''name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
 			message: '#^Cannot cast mixed to string\.$#'
 			identifier: cast.string
-			count: 3
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:hasOperation\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:openApi\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:repositories\(\) should return Illuminate\\Support\\Collection\<int, array\{name\: string, label\: string, description\: string, model\: string, operations\: array\<mixed\>, actions_count\: int, getters_count\: int\}\> but returns Binaryk\\LaravelRestify\\MCP\\Collections\\ToolsCollection\<int, array\{name\: string, label\: string, description\: string, model\: string, operations\: array\<mixed\>, actions_count\: int, getters_count\: int\}\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:operationSpec\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:sampleBody\(\) should return array\<string, mixed\> but returns array\<mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:operationSpec\(\) has parameter \$requestSchema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:operationSpec\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:pathIdParam\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:queryParam\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:queryParamIdentifiers\(\) has parameter \$values with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:queryParamIdentifiers\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:renderExamples\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:renderFieldSchema\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:renderOperations\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:repositories\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:repositoryPaths\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:sampleBody\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:sampleBody\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:writeSchema\(\) has parameter \$repository with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:writeSchema\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Offset ''description'' on array\{repository\: string, label\: string, description\: string, operations\: array\<int, array\{type\: string, name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, actions\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>, getters\: array\<int, array\{type\: string, name\: string, tool_name\: string, title\: string, description\: string, annotations\: array\<string, bool\>\}\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
@@ -8245,12 +7075,6 @@ parameters:
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: non\-falsy\-string, Closure\(array\)\: non\-falsy\-string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: non\-falsy\-string, Closure\(array, string\)\: non\-falsy\-string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8263,19 +7087,7 @@ parameters:
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:renderRepositorySection\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Parameter \#1 \$key of method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:repositoryPaths\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), mixed given\.$#'
+			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array\<string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Skill/RestifySkillGenerator.php
@@ -8283,11 +7095,11 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
 			identifier: argument.type
-			count: 7
+			count: 2
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Parameter \#1 \$values of method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:queryParamIdentifiers\(\) expects array, mixed given\.$#'
+			message: '#^Parameter \#1 \$values of method Binaryk\\LaravelRestify\\MCP\\Skill\\RestifySkillGenerator\:\:queryParamIdentifiers\(\) expects array\<int\|string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 3
 			path: src/MCP/Skill/RestifySkillGenerator.php
@@ -8305,18 +7117,6 @@ parameters:
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
-			message: '#^Part \$action\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
-			message: '#^Part \$getter\[''name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 3
-			path: src/MCP/Skill/RestifySkillGenerator.php
-
-		-
 			message: '#^Part \$type \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
 			count: 1
@@ -8325,13 +7125,13 @@ parameters:
 		-
 			message: '#^Unable to resolve the template type TKey in call to function collect$#'
 			identifier: argument.templateType
-			count: 7
+			count: 2
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
 			message: '#^Unable to resolve the template type TValue in call to function collect$#'
 			identifier: argument.templateType
-			count: 7
+			count: 2
 			path: src/MCP/Skill/RestifySkillGenerator.php
 
 		-
@@ -8389,12 +7189,6 @@ parameters:
 			path: src/MCP/Tools/Operations/ActionTool.php
 
 		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ActionTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ActionTool\:\:repository\(\) should return Binaryk\\LaravelRestify\\Repositories\\Repository but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -8410,42 +7204,6 @@ parameters:
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ActionTool\:\:title\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/ActionTool\.php\:119\:\:__construct\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/ActionTool\.php\:119\:\:parameter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/ActionTool\.php\:119\:\:parameter\(\) has parameter \$default with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/ActionTool\.php\:119\:\:parameter\(\) has parameter \$key with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/MCP/Tools/Operations/ActionTool.php
 
 		-
@@ -8467,26 +7225,8 @@ parameters:
 			path: src/MCP/Tools/Operations/ActionTool.php
 
 		-
-			message: '#^Part \$repositoryUriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 4
-			path: src/MCP/Tools/Operations/ActionTool.php
-
-		-
-			message: '#^Binary operation "\." between mixed and '' Delete'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Operations/DeleteTool.php
-
-		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:deleteTool\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/MCP/Tools/Operations/DeleteTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\DeleteTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
 			count: 1
 			path: src/MCP/Tools/Operations/DeleteTool.php
 
@@ -8497,27 +7237,9 @@ parameters:
 			path: src/MCP/Tools/Operations/DeleteTool.php
 
 		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/DeleteTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Operations/DeleteTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/MCP/Tools/Operations/DeleteTool.php
-
-		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 2
 			path: src/MCP/Tools/Operations/DeleteTool.php
 
 		-
@@ -8539,36 +7261,6 @@ parameters:
 			path: src/MCP/Tools/Operations/GetterTool.php
 
 		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/GetterTool\.php\:101\:\:__construct\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/GetterTool\.php\:101\:\:parameter\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/GetterTool\.php\:101\:\:parameter\(\) has parameter \$default with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
-			message: '#^Method class@anonymous/src/MCP/Tools/Operations/GetterTool\.php\:101\:\:parameter\(\) has parameter \$key with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8581,32 +7273,8 @@ parameters:
 			path: src/MCP/Tools/Operations/GetterTool.php
 
 		-
-			message: '#^Part \$repositoryUriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 3
-			path: src/MCP/Tools/Operations/GetterTool.php
-
-		-
-			message: '#^Binary operation "\." between mixed and '' Index'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Operations/IndexTool.php
-
-		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:indexTool\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/MCP/Tools/Operations/IndexTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\IndexTool\:\:description\(\) should return string but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Tools/Operations/IndexTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\IndexTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
 			count: 1
 			path: src/MCP/Tools/Operations/IndexTool.php
 
@@ -8623,20 +7291,8 @@ parameters:
 			path: src/MCP/Tools/Operations/IndexTool.php
 
 		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/IndexTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/MCP/Tools/Operations/IndexTool.php
-
-		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
 			count: 1
 			path: src/MCP/Tools/Operations/IndexTool.php
 
@@ -8647,32 +7303,8 @@ parameters:
 			path: src/MCP/Tools/Operations/ProfileTool.php
 
 		-
-			message: '#^Cannot call method intoAssoc\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/Tools/Operations/ProfileTool.php
-
-		-
-			message: '#^Cannot call method keys\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/Tools/Operations/ProfileTool.php
-
-		-
-			message: '#^Cannot call method toArray\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/MCP/Tools/Operations/ProfileTool.php
-
-		-
 			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ProfileTool\:\:repository\(\) should return Binaryk\\LaravelRestify\\Repositories\\Repository but returns mixed\.$#'
 			identifier: return.type
-			count: 1
-			path: src/MCP/Tools/Operations/ProfileTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Operations/ProfileTool.php
 
@@ -8683,32 +7315,14 @@ parameters:
 			path: src/MCP/Tools/Operations/ProfileTool.php
 
 		-
-			message: '#^Parameter \#2 \$array of function implode expects array, mixed given\.$#'
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<int, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Operations/ProfileTool.php
 
 		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/Tools/Operations/ProfileTool.php
-
-		-
-			message: '#^Binary operation "\." between mixed and '' Show'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:showTool\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\ShowTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
 			count: 1
 			path: src/MCP/Tools/Operations/ShowTool.php
 
@@ -8725,34 +7339,10 @@ parameters:
 			path: src/MCP/Tools/Operations/ShowTool.php
 
 		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 2
-			path: src/MCP/Tools/Operations/ShowTool.php
-
-		-
-			message: '#^Binary operation "\." between mixed and '' Create'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Operations/StoreTool.php
 
 		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:storeTool\(\)\.$#'
@@ -8763,18 +7353,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''include'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Operations/StoreTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\StoreTool\:\:description\(\) should return string but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Tools/Operations/StoreTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\StoreTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
 			count: 1
 			path: src/MCP/Tools/Operations/StoreTool.php
 
@@ -8791,28 +7369,10 @@ parameters:
 			path: src/MCP/Tools/Operations/StoreTool.php
 
 		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/StoreTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Operations/StoreTool.php
-
-		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/Tools/Operations/StoreTool.php
-
-		-
-			message: '#^Binary operation "\." between mixed and '' Update'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
 
 		-
 			message: '#^Call to an undefined method Binaryk\\LaravelRestify\\Repositories\\Repository\:\:updateTool\(\)\.$#'
@@ -8823,18 +7383,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''include'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\UpdateTool\:\:description\(\) should return string but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Operations\\UpdateTool\:\:repository\(\) has invalid return type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\.$#'
-			identifier: return.trait
 			count: 1
 			path: src/MCP/Tools/Operations/UpdateTool.php
 
@@ -8851,110 +7399,14 @@ parameters:
 			path: src/MCP/Tools/Operations/UpdateTool.php
 
 		-
-			message: '#^PHPDoc tag @return with type Binaryk\\LaravelRestify\\MCP\\Concerns\\HasMcpTools\|Binaryk\\LaravelRestify\\Repositories\\Repository is not subtype of native type Binaryk\\LaravelRestify\\Repositories\\Repository\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
-
-		-
-			message: '#^Parameter \#1 \$class of function class_basename expects object\|string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
-
-		-
 			message: '#^Parameter \#1 \$response of static method Laravel\\Mcp\\Response\:\:structured\(\) expects array\<string, mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Operations/UpdateTool.php
 
 		-
-			message: '#^Part \$uriKey \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MCP/Tools/Operations/UpdateTool.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Cannot access offset ''include'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Cannot access offset ''search'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
 			message: '#^Cannot access offset ''type'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:buildSuccessResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:buildSuccessResponse\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:errorResponse\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:formatSchemaForDisplay\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:formatSchemaForDisplay\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:generateExampleValue\(\) has parameter \$fieldSchema with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:generateExamplesFromSchema\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:generateExamplesFromSchema\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Parameter \#1 \$fieldName of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\DiscoverRepositoriesTool\:\:generateExampleValue\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
 
@@ -8965,92 +7417,8 @@ parameters:
 			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 2
-			path: src/MCP/Tools/Wrapper/DiscoverRepositoriesTool.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Cannot access offset ''include'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Cannot access offset ''search'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
 			message: '#^Cannot access offset ''type'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:buildSuccessResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:buildSuccessResponse\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:errorResponse\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:formatSchemaForDisplay\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:formatSchemaForDisplay\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:generateExampleValue\(\) has parameter \$fieldSchema with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:generateExamplesFromSchema\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:generateExamplesFromSchema\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Parameter \#1 \$fieldName of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:generateExampleValue\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
 
@@ -9067,6 +7435,12 @@ parameters:
 			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
 
 		-
+			message: '#^Parameter \#3 \$errors of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\ExecuteOperationTool\:\:errorResponse\(\) expects array\<string, mixed\>\|null, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
+
+		-
 			message: '#^Parameter \#3 \$operationName of static method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:executeOperation\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9077,18 +7451,6 @@ parameters:
 			identifier: encapsedStringPart.nonString
 			count: 1
 			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 2
-			path: src/MCP/Tools/Wrapper/ExecuteOperationTool.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
 
 		-
 			message: '#^Binary operation "\." between '', operation_name\="'' and mixed results in an error\.$#'
@@ -9109,80 +7471,8 @@ parameters:
 			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
 
 		-
-			message: '#^Cannot access offset ''include'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Cannot access offset ''search'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
 			message: '#^Cannot access offset ''type'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:buildSuccessResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:buildSuccessResponse\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:errorResponse\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:formatSchemaForDisplay\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:formatSchemaForDisplay\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:generateExampleValue\(\) has parameter \$fieldSchema with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:generateExamplesFromSchema\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:generateExamplesFromSchema\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Parameter \#1 \$fieldName of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:generateExampleValue\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
 
@@ -9193,7 +7483,13 @@ parameters:
 			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
 
 		-
-			message: '#^Parameter \#1 \$schema of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:formatSchemaForDisplay\(\) expects array, mixed given\.$#'
+			message: '#^Parameter \#1 \$schema of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:formatSchemaForDisplay\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
+
+		-
+			message: '#^Parameter \#1 \$schema of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetOperationDetailsTool\:\:generateExamplesFromSchema\(\) expects array\{properties\?\: array\<string, mixed\>, \.\.\.\}, array\<string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
@@ -9223,45 +7519,9 @@ parameters:
 			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
 
 		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetOperationDetailsTool.php
-
-		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
 			message: '#^Binary operation "\." between ''Example\: get…'' and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 2
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Cannot access offset ''include'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Cannot access offset ''name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Cannot access offset ''search'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
 			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
 
 		-
@@ -9271,87 +7531,9 @@ parameters:
 			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
 
 		-
-			message: '#^Cannot access offset 0 on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:buildSuccessResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:buildSuccessResponse\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:errorResponse\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:formatSchemaForDisplay\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:formatSchemaForDisplay\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:generateExampleValue\(\) has parameter \$fieldSchema with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:generateExamplesFromSchema\(\) has parameter \$schema with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:generateExamplesFromSchema\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Parameter \#1 \$fieldName of method Binaryk\\LaravelRestify\\MCP\\Tools\\Wrapper\\GetRepositoryOperationsTool\:\:generateExampleValue\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Parameter \#1 \$properties of method Illuminate\\JsonSchema\\JsonSchemaTypeFactory\:\:object\(\) expects array\<string, Illuminate\\JsonSchema\\Types\\Type\>\|\(Closure\(Illuminate\\JsonSchema\\JsonSchemaTypeFactory\)\: array\<string, Illuminate\\JsonSchema\\Types\\Type\>\), array given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
 			message: '#^Parameter \#1 \$repositoryKey of static method Binaryk\\LaravelRestify\\MCP\\McpTools\:\:getRepositoryOperations\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Parameter \#1 \$value of function count expects array\|Countable, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
-
-		-
-			message: '#^Possibly invalid array key type mixed\.$#'
-			identifier: offsetAccess.invalidOffset
-			count: 2
 			path: src/MCP/Tools/Wrapper/GetRepositoryOperationsTool.php
 
 		-

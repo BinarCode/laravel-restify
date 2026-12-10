@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\MCP\AiInstructions;
 
 use Binaryk\LaravelRestify\MCP\McpTools;
+use Binaryk\LaravelRestify\MCP\McpToolsManager;
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
 use Illuminate\Support\Collection;
 
@@ -13,6 +14,8 @@ use Illuminate\Support\Collection;
  *
  * Built entirely from the existing Restify MCP pipeline (McpTools), so the
  * output never drifts from what the MCP server actually exposes.
+ *
+ * @phpstan-import-type RepositoryOperations from McpToolsManager
  */
 class RepositoryAiInstructionsRenderer
 {
@@ -37,6 +40,7 @@ class RepositoryAiInstructionsRenderer
      * Flatten CRUD operations, actions and getters into a single ordered list,
      * each carrying the operation type + name needed by getOperationDetails().
      *
+     * @param  RepositoryOperations  $repository
      * @return Collection<int, array{type: string, name: ?string, tool_name: string}>
      */
     private function collectTools(array $repository): Collection
@@ -62,6 +66,9 @@ class RepositoryAiInstructionsRenderer
         return $operations->concat($actions)->concat($getters)->values();
     }
 
+    /**
+     * @param  array{type: string, name: ?string, tool_name: string}  $tool
+     */
     private function renderTool(string $repositoryKey, array $tool): string
     {
         $details = McpTools::getOperationDetails($repositoryKey, $tool['type'], $tool['name']);
@@ -78,6 +85,9 @@ class RepositoryAiInstructionsRenderer
             ->implode("\n\n");
     }
 
+    /**
+     * @param  array{properties?: array<string, array<string, mixed>>, required?: array<int, string>, ...}  $schema
+     */
     private function renderParameters(array $schema): string
     {
         $properties = $schema['properties'] ?? [];
@@ -99,6 +109,9 @@ class RepositoryAiInstructionsRenderer
         return "**Parameters**\n\n".$lines;
     }
 
+    /**
+     * @param  array{type?: string|array<int, string>, description?: string, properties?: array<string, array<string, mixed>>, required?: array<int, string>, ...}  $property
+     */
     private function renderParameterLine(string $name, array $property, bool $isRequired, int $indent = 0): string
     {
         $type = $property['type'] ?? 'string';
@@ -134,6 +147,9 @@ class RepositoryAiInstructionsRenderer
         return $line;
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function frontMatter(string $repositoryKey, array $repository, int $toolCount): string
     {
         $label = $this->yamlValue($repository['label'] ?? $repositoryKey);
@@ -148,6 +164,9 @@ class RepositoryAiInstructionsRenderer
         ]);
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function intro(array $repository): string
     {
         $description = trim((string) ($repository['description'] ?? ''));

@@ -41,9 +41,9 @@ trait SchemaAttributes
     /**
      * Validate that an attribute was "accepted" when another attribute has a given value.
      *
-     * @param  mixed  $value
-     * @param  mixed  $parameters
-     * @return bool
+     * @param  JsonSchema  $schema
+     * @param  array<int, int|string>  $parameters
+     * @return Type
      */
     public function validateAcceptedIf(string $attribute, $schema, array $parameters)
     {
@@ -93,7 +93,7 @@ trait SchemaAttributes
      *
      * @param  string  $hostname
      * @param  int  $type
-     * @return array|false
+     * @return array<int, array<mixed>>|false
      */
     protected function getDnsRecords($hostname, $type)
     {
@@ -241,7 +241,7 @@ trait SchemaAttributes
      * Get the date timestamp.
      *
      * @param  mixed  $value
-     * @return int
+     * @return int|null
      */
     protected function getDateTimestamp($value)
     {
@@ -792,7 +792,7 @@ trait SchemaAttributes
      * Get the values to distinct between.
      *
      * @param  string  $attribute
-     * @return array
+     * @return array<int|string, mixed>
      */
     protected function getDistinctValues($attribute)
     {
@@ -813,7 +813,7 @@ trait SchemaAttributes
      * Extract the distinct values from the data.
      *
      * @param  string  $attribute
-     * @return array
+     * @return array<int|string, mixed>
      */
     protected function extractDistinctValues($attribute)
     {
@@ -906,7 +906,7 @@ trait SchemaAttributes
      *
      * @param  string|null  $idColumn
      * @param  array<int, int|string>  $parameters
-     * @return array
+     * @return array{0: int|string, 1: mixed}
      */
     protected function getUniqueIds($idColumn, $parameters)
     {
@@ -919,7 +919,7 @@ trait SchemaAttributes
      * Prepare the given ID for querying.
      *
      * @param  mixed  $id
-     * @return int
+     * @return mixed
      */
     protected function prepareUniqueId($id)
     {
@@ -942,7 +942,7 @@ trait SchemaAttributes
      * Get the extra conditions for a unique rule.
      *
      * @param  array<int, int|string>  $parameters
-     * @return array
+     * @return array<int|string, mixed>
      */
     protected function getUniqueExtra($parameters)
     {
@@ -957,7 +957,7 @@ trait SchemaAttributes
      * Parse the connection / table for the unique / exists rules.
      *
      * @param  string  $table
-     * @return array
+     * @return array{0: string|null, 1: string|null, 2: string|null}
      */
     public function parseTable($table)
     {
@@ -1012,7 +1012,8 @@ trait SchemaAttributes
     /**
      * Get the extra conditions for a unique / exists rule.
      *
-     * @return array
+     * @param  array<int, int|string>  $segments
+     * @return array<int|string, mixed>
      */
     protected function getExtraConditions(array $segments)
     {
@@ -1888,7 +1889,7 @@ trait SchemaAttributes
      * Prepare the values and the other value for validation.
      *
      * @param  array<int, int|string>  $parameters
-     * @return array
+     * @return array{0: array<int, mixed>, 1: mixed}
      */
     public function parseDependentRuleParameters($parameters)
     {
@@ -1921,8 +1922,8 @@ trait SchemaAttributes
     /**
      * Convert the given values to boolean if they are string "true" / "false".
      *
-     * @param  array  $values
-     * @return array
+     * @param  array<int, mixed>  $values
+     * @return array<int, mixed>
      */
     protected function convertValuesToBoolean($values)
     {
@@ -1940,8 +1941,8 @@ trait SchemaAttributes
     /**
      * Convert the given values to null if they are string "null".
      *
-     * @param  array  $values
-     * @return array
+     * @param  array<int, mixed>  $values
+     * @return array<int, mixed>
      */
     protected function convertValuesToNull($values)
     {
@@ -2001,6 +2002,7 @@ trait SchemaAttributes
     /**
      * Determine if any of the given attributes fail the required test.
      *
+     * @param  array<int, mixed>  $attributes
      * @return bool
      */
     protected function anyFailingRequired(array $attributes)
@@ -2017,6 +2019,7 @@ trait SchemaAttributes
     /**
      * Determine if all of the given attributes fail the required test.
      *
+     * @param  array<int, mixed>  $attributes
      * @return bool
      */
     protected function allFailingRequired(array $attributes)
@@ -2326,7 +2329,7 @@ trait SchemaAttributes
      * Parse named parameters to $key => $value items.
      *
      * @param  array<int, int|string>  $parameters
-     * @return array
+     * @return mixed
      */
     public function parseNamedParameters($parameters)
     {
