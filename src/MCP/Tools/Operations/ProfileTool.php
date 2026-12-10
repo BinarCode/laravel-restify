@@ -14,6 +14,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsReadOnly]
 class ProfileTool extends Tool
 {
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     public function __construct(protected string $repositoryClass) {}
 
     public function repository(): Repository

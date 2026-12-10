@@ -2,13 +2,37 @@
 
 namespace Binaryk\LaravelRestify\MCP\Collections;
 
+use Binaryk\LaravelRestify\Actions\Action;
+use Binaryk\LaravelRestify\Getters\Getter;
 use Binaryk\LaravelRestify\MCP\Enums\OperationTypeEnum;
 use Binaryk\LaravelRestify\MCP\Enums\ToolsCategoryEnum;
 use Illuminate\Support\Collection;
 use Laravel\Mcp\Server\Tool;
 
+/**
+ * @phpstan-type McpToolDefinition array{
+ *     type: OperationTypeEnum,
+ *     name: string,
+ *     title: string,
+ *     description: string,
+ *     class: class-string<Tool>,
+ *     instance: Tool,
+ *     repository?: string,
+ *     category: string,
+ *     action?: Action,
+ *     getter?: Getter
+ * }
+ *
+ * @template TKey of array-key
+ * @template TValue
+ *
+ * @extends Collection<TKey, TValue>
+ */
 class ToolsCollection extends Collection
 {
+    /**
+     * @return self<TKey, array{name: string, title: string, description: string, category: string, type: mixed}>
+     */
     public function toUi(): self
     {
         return $this->map(fn (array $tool): array => [
@@ -20,6 +44,10 @@ class ToolsCollection extends Collection
         ]);
     }
 
+    /**
+     * @param  array<string, mixed>  $extra
+     * @return $this
+     */
     public function pushTool(Tool $tool, string $repositoryKey, array $extra = []): self
     {
         return $this->push(array_merge([
@@ -34,6 +62,9 @@ class ToolsCollection extends Collection
         ], $extra));
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function toSelectOptions(): array
     {
         return $this->groupBy('category')

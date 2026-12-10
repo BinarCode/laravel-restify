@@ -4,7 +4,6 @@ namespace Binaryk\LaravelRestify\MCP\Tools\Operations;
 
 use Binaryk\LaravelRestify\Actions\Action;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
-use Binaryk\LaravelRestify\MCP\Concerns\HasMcpTools;
 use Binaryk\LaravelRestify\MCP\Requests\McpActionRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -17,11 +16,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 #[IsOpenWorld]
 class ActionTool extends Tool
 {
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     public function __construct(protected string $repositoryClass, protected Action $action) {}
 
-    /**
-     * @return Repository|HasMcpTools
-     */
     public function repository(): Repository
     {
         return app($this->repositoryClass);
@@ -118,8 +117,16 @@ class ActionTool extends Tool
             $mcpRequest->setRouteResolver(function () use ($id) {
                 return new class($id)
                 {
+                    /**
+                     * @param  mixed  $id
+                     */
                     public function __construct(private $id) {}
 
+                    /**
+                     * @param  mixed  $key
+                     * @param  mixed  $default
+                     * @return mixed
+                     */
                     public function parameter($key, $default = null)
                     {
                         return $key === 'repositoryId' ? $this->id : $default;

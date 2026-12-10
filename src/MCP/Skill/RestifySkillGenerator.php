@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\MCP\Skill;
 
 use Binaryk\LaravelRestify\MCP\McpTools;
+use Binaryk\LaravelRestify\MCP\McpToolsManager;
 use Binaryk\LaravelRestify\Restify;
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
 use Illuminate\Support\Collection;
@@ -12,6 +13,9 @@ use Illuminate\Support\Str;
  * Generate an Agent Skill (SKILL.md) and an OpenAPI 3.1 description straight
  * from the live MCP-enabled repositories, so the emitted documentation never
  * drifts from what the HTTP API actually exposes.
+ *
+ * @phpstan-import-type RepositorySummary from McpToolsManager
+ * @phpstan-import-type RepositoryOperations from McpToolsManager
  */
 class RestifySkillGenerator
 {
@@ -23,7 +27,7 @@ class RestifySkillGenerator
     }
 
     /**
-     * @return Collection<int, array>
+     * @return Collection<int, RepositorySummary>
      */
     public function repositories(): Collection
     {
@@ -42,6 +46,9 @@ class RestifySkillGenerator
             ."\n\n## Repositories\n\n".$sections."\n";
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function openApi(): array
     {
         $paths = [];
@@ -178,6 +185,9 @@ class RestifySkillGenerator
             ->implode("\n\n");
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function renderOperations(array $repository): string
     {
         $operations = collect($repository['operations'])
@@ -195,6 +205,9 @@ class RestifySkillGenerator
         return "**Operations:** {$available}";
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function renderFieldSchema(string $key, array $repository): string
     {
         $schema = $this->writeSchema($key, $repository);
@@ -256,6 +269,10 @@ class RestifySkillGenerator
         return $lines === '' ? '' : $lines;
     }
 
+    /**
+     * @param  array<int|string, mixed>  $values
+     * @return array<int, string>
+     */
     private function queryParamIdentifiers(array $values): array
     {
         return collect($values)
@@ -269,6 +286,9 @@ class RestifySkillGenerator
         return is_string($value) ? $value : (string) $key;
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function renderExamples(string $key, array $repository): string
     {
         $examples = collect();
@@ -309,7 +329,7 @@ class RestifySkillGenerator
     }
 
     /**
-     * @return array<string, array>
+     * @return array<string, array<string, array<string, mixed>>>
      */
     private function repositoryPaths(string $key): array
     {
@@ -365,6 +385,11 @@ class RestifySkillGenerator
         return $paths;
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $parameters
+     * @param  array<string, mixed>|null  $requestSchema
+     * @return array<string, mixed>
+     */
     private function operationSpec(string $tag, string $summary, array $parameters = [], ?array $requestSchema = null): array
     {
         $spec = [
@@ -393,6 +418,9 @@ class RestifySkillGenerator
         return $spec;
     }
 
+    /**
+     * @return array{name: string, in: string, required: bool, schema: array{type: string}}
+     */
     private function queryParam(string $name, string $type, bool $required = false): array
     {
         return [
@@ -403,6 +431,9 @@ class RestifySkillGenerator
         ];
     }
 
+    /**
+     * @return array{name: string, in: string, required: bool, schema: array{type: string}}
+     */
     private function pathIdParam(): array
     {
         return [
@@ -413,6 +444,10 @@ class RestifySkillGenerator
         ];
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     * @return array<string, mixed>|null
+     */
     private function writeSchema(string $key, array $repository): ?array
     {
         $type = match (true) {
@@ -430,6 +465,10 @@ class RestifySkillGenerator
         return (new JsonSchemaTypeFactory)->object($details['schema'])->toArray();
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     * @return array<string, mixed>
+     */
     private function sampleBody(string $key, array $repository): array
     {
         $schema = $this->writeSchema($key, $repository);
@@ -452,6 +491,9 @@ class RestifySkillGenerator
             ->toArray();
     }
 
+    /**
+     * @param  RepositoryOperations  $repository
+     */
     private function hasOperation(array $repository, string $type): bool
     {
         return collect($repository['operations'])->contains(fn (array $operation): bool => $operation['type'] === $type);

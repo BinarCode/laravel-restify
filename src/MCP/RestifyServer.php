@@ -160,7 +160,7 @@ class RestifyServer extends Server
     }
 
     /**
-     * @return array<int, class-string<Tool>>
+     * @return ToolsCollection<array-key, class-string<Tool>>
      */
     protected function discoverTools(): ToolsCollection
     {
@@ -291,6 +291,8 @@ class RestifyServer extends Server
      * Even though only 4 wrapper tools are registered with the MCP server in wrapper mode,
      * all individual operations are still discovered and available for permission checks.
      * This allows you to create tokens with fine-grained permissions for specific operations.
+     *
+     * @return ToolsCollection<string, array{name: string, title: string, description: string, category: string, type: mixed}>
      */
     public function getAllAvailableTools(): ToolsCollection
     {
@@ -299,6 +301,8 @@ class RestifyServer extends Server
 
     /**
      * Get tools that the current user/token is authorized to use.
+     *
+     * @return ToolsCollection<string, array{name: string, title: string, description: string, category: string, type: mixed}>
      */
     public function getAuthorizedTools(): ToolsCollection
     {

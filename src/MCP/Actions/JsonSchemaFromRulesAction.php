@@ -21,8 +21,10 @@ class JsonSchemaFromRulesAction
 {
     use SchemaAttributes;
 
+    /** @var array<string, Type> */
     protected array $rulesSchema = [];
 
+    /** @var array<int, string> */
     protected array $requiredAttributes = [];
 
     /**
@@ -47,6 +49,9 @@ class JsonSchemaFromRulesAction
         return $this->rulesSchema;
     }
 
+    /**
+     * @param  array<int|string, mixed>  $rules
+     */
     public function buildTypeFromRules(JsonSchema $schema, string $attribute, array $rules): ?Type
     {
         foreach ($rules as $rule) {
@@ -64,6 +69,9 @@ class JsonSchemaFromRulesAction
         return data_get($this->rulesSchema, $attribute);
     }
 
+    /**
+     * @param  mixed  $rule
+     */
     public function buildTypeFromRule(JsonSchema $schema, string $attribute, $rule): ?Type
     {
         $existingType = $this->rulesSchema[$attribute] ?? null;
@@ -109,6 +117,9 @@ class JsonSchemaFromRulesAction
         return $this->$method($attribute, $schema, $parameters);
     }
 
+    /**
+     * @param  array<string, mixed>  $allRules
+     */
     protected function processWildcardRules(JsonSchema $schema, array $allRules): void
     {
         foreach ($allRules as $attribute => $rules) {

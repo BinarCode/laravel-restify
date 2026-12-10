@@ -20,24 +20,41 @@ use Laravel\Mcp\Server\Tool;
 /**
  * Manager class for MCP tools discovery and management.
  * This is the real implementation behind the McpTools facade.
+ *
+ * @phpstan-import-type McpToolDefinition from ToolsCollection
+ *
+ * @phpstan-type RepositorySummary array{
+ *     name: string,
+ *     label: string,
+ *     description: string,
+ *     model: string,
+ *     operations: array<mixed>,
+ *     actions_count: int,
+ *     getters_count: int
+ * }
+ * @phpstan-type RepositoryOperations array{
+ *     repository: string,
+ *     label: string,
+ *     description: string,
+ *     operations: array<int, array{type: string, name: string, title: string, description: string, annotations: array<string, bool>}>,
+ *     actions: array<int, array{type: string, name: string, tool_name: string, title: string, description: string, annotations: array<string, bool>}>,
+ *     getters: array<int, array{type: string, name: string, tool_name: string, title: string, description: string, annotations: array<string, bool>}>
+ * }
+ * @phpstan-type OperationDetails array{
+ *     operation: string,
+ *     type: string,
+ *     title: string,
+ *     description: string,
+ *     annotations: array<string, bool>,
+ *     schema: array<string, mixed>
+ * }
  */
 class McpToolsManager
 {
     /**
      * Discovered tools storage.
      *
-     * @var array<string, array{
-     *     type: string,
-     *     name: string,
-     *     title: string,
-     *     description: string,
-     *     class: string,
-     *     instance: Tool,
-     *     repository?: string,
-     *     category: string,
-     *     action?: Action,
-     *     getter?: Getter
-     * }>
+     * @var array<string, McpToolDefinition>
      */
     protected array $discoveredTools = [];
 
@@ -58,6 +75,8 @@ class McpToolsManager
     /**
      * Get all discovered tools.
      * Automatically discovers tools if not already done.
+     *
+     * @return ToolsCollection<string, McpToolDefinition>
      */
     public function all(): ToolsCollection
     {
@@ -81,7 +100,7 @@ class McpToolsManager
     /**
      * Register discovered tools.
      *
-     * @param  array<int, array>  $tools
+     * @param  array<int, McpToolDefinition>  $tools
      */
     public function register(array $tools): void
     {
@@ -92,6 +111,8 @@ class McpToolsManager
 
     /**
      * Get tools for a specific category.
+     *
+     * @return ToolsCollection<string, McpToolDefinition>
      */
     public function category(string $category): ToolsCollection
     {
@@ -100,6 +121,8 @@ class McpToolsManager
 
     /**
      * Get tools for a specific repository.
+     *
+     * @return ToolsCollection<string, McpToolDefinition>
      */
     public function repository(string $repositoryKey): ToolsCollection
     {
@@ -108,6 +131,8 @@ class McpToolsManager
 
     /**
      * Find a tool by name.
+     *
+     * @return McpToolDefinition|null
      */
     public function find(string $name): ?array
     {
@@ -124,6 +149,8 @@ class McpToolsManager
 
     /**
      * Get authorized tools for current user (filtered by permissions).
+     *
+     * @return ToolsCollection<string, McpToolDefinition>
      */
     public function authorized(): ToolsCollection
     {
@@ -163,6 +190,8 @@ class McpToolsManager
 
     /**
      * Get tools grouped by category.
+     *
+     * @return ToolsCollection<array-key, ToolsCollection<int, McpToolDefinition>>
      */
     public function byCategory(): ToolsCollection
     {
@@ -171,6 +200,8 @@ class McpToolsManager
 
     /**
      * Get tools grouped by repository.
+     *
+     * @return ToolsCollection<array-key, ToolsCollection<int, McpToolDefinition>>
      */
     public function byRepository(): ToolsCollection
     {
@@ -198,6 +229,8 @@ class McpToolsManager
 
     /**
      * Get all available repositories with their MCP-enabled operations.
+     *
+     * @return ToolsCollection<int, RepositorySummary>
      */
     public function getAvailableRepositories(?string $search = null): ToolsCollection
     {
@@ -266,6 +299,8 @@ class McpToolsManager
 
     /**
      * Get all operations available for a specific repository.
+     *
+     * @return RepositoryOperations
      */
     public function getRepositoryOperations(string $repositoryKey): array
     {
@@ -346,6 +381,8 @@ class McpToolsManager
 
     /**
      * Get detailed information about a specific operation.
+     *
+     * @return OperationDetails
      */
     public function getOperationDetails(string $repositoryKey, string $operationType, ?string $operationName = null): array
     {
@@ -402,6 +439,8 @@ class McpToolsManager
 
     /**
      * Execute an operation with the provided parameters.
+     *
+     * @param  array<mixed>  $parameters
      */
     public function executeOperation(string $repositoryKey, string $operationType, ?string $operationName, array $parameters): Response|ResponseFactory
     {

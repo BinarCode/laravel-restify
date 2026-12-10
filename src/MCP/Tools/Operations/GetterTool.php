@@ -16,6 +16,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsReadOnly]
 class GetterTool extends Tool
 {
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     public function __construct(protected string $repositoryClass, protected Getter $getter) {}
 
     public function repository(): Repository
@@ -100,8 +103,16 @@ class GetterTool extends Tool
             $mcpRequest->setRouteResolver(function () use ($id) {
                 return new class($id)
                 {
+                    /**
+                     * @param  mixed  $id
+                     */
                     public function __construct(private $id) {}
 
+                    /**
+                     * @param  mixed  $key
+                     * @param  mixed  $default
+                     * @return mixed
+                     */
                     public function parameter($key, $default = null)
                     {
                         return $key === 'repositoryId' ? $this->id : $default;

@@ -2,7 +2,6 @@
 
 namespace Binaryk\LaravelRestify\MCP\Tools\Operations;
 
-use Binaryk\LaravelRestify\MCP\Concerns\HasMcpTools;
 use Binaryk\LaravelRestify\MCP\Requests\McpDestroyRequest;
 use Binaryk\LaravelRestify\Repositories\Repository;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -17,11 +16,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 #[IsIdempotent]
 class DeleteTool extends Tool
 {
+    /**
+     * @param  class-string<Repository>  $repositoryClass
+     */
     public function __construct(protected string $repositoryClass) {}
 
-    /**
-     * @return Repository|HasMcpTools
-     */
     public function repository(): Repository
     {
         return app($this->repositoryClass);

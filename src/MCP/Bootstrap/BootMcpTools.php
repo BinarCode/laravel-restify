@@ -25,11 +25,15 @@ use Illuminate\Support\Collection;
 /**
  * Bootstrap MCP tools discovery.
  * Contains all the heavy lifting for discovering tools from various sources.
+ *
+ * @phpstan-import-type McpToolDefinition from ToolsCollection
  */
 class BootMcpTools
 {
     /**
      * Bootstrap and discover all MCP tools.
+     *
+     * @return array<int, McpToolDefinition>
      */
     public function boot(): array
     {
@@ -42,6 +46,8 @@ class BootMcpTools
 
     /**
      * Discover custom tools from src/MCP/Tools and app/Restify/Mcp/Tools.
+     *
+     * @return Collection<int, McpToolDefinition>
      */
     protected function discoverCustomTools(): Collection
     {
@@ -136,6 +142,8 @@ class BootMcpTools
 
     /**
      * Discover all repository tools (CRUD operations, actions, getters).
+     *
+     * @return Collection<int, McpToolDefinition>
      */
     protected function discoverRepositoryTools(): Collection
     {
@@ -147,6 +155,8 @@ class BootMcpTools
 
     /**
      * Discover all operations (CRUD, actions, getters) for a specific repository.
+     *
+     * @return ToolsCollection<int, McpToolDefinition>
      */
     protected function discoverRepositoryOperations(string $repositoryClass): ToolsCollection
     {
@@ -208,6 +218,9 @@ class BootMcpTools
         return $tools;
     }
 
+    /**
+     * @return Collection<int, McpToolDefinition>
+     */
     protected function discoverActions(string $repositoryClass, Repository $repository): Collection
     {
         $actionRequest = app(McpActionRequest::class);
@@ -237,6 +250,8 @@ class BootMcpTools
 
     /**
      * Discover all getters for a repository.
+     *
+     * @return Collection<int, McpToolDefinition>
      */
     protected function discoverGetters(string $repositoryClass, Repository $repository): Collection
     {
