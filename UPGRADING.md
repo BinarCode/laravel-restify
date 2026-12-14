@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### `RestResponse::respond()` uses the status code you set
+
+`respond()` used to send 200 whatever code was set, because it read the code through the `code()`
+setter. It now sends the code set with `code()`, `missing()`, `forbidden()` and the like, so
+`->missing()->respond()` returns 404 and a dumped SQL error returns 500.
+
 ### Repository CRUD methods are typed as `JsonResponse` for PHPStan
 
 `index`, `show`, `store`, `storeBulk`, `update`, `patch`, `updateBulk`, `deleteBulk`, `attach`, `sync`,

@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\Traits;
 
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
+use Closure;
 
 trait Visibility
 {
@@ -12,13 +13,19 @@ trait Visibility
 
     public bool $showOnMcp = true;
 
+    protected ?Closure $showOnIndexResolver = null;
+
+    protected ?Closure $showOnShowResolver = null;
+
+    protected ?Closure $showOnMcpResolver = null;
+
     /**
      * @param  bool|callable  $callback
      * @return $this
      */
     public function showOnShow($callback = true)
     {
-        $this->showOnShow = $callback;
+        $this->setVisibility('showOnShow', $callback);
 
         return $this;
     }
@@ -29,7 +36,7 @@ trait Visibility
      */
     public function showOnIndex($callback = true)
     {
-        $this->showOnIndex = $callback;
+        $this->setVisibility('showOnIndex', $callback);
 
         return $this;
     }
@@ -40,8 +47,8 @@ trait Visibility
      */
     public function onlyOnShow($value = true)
     {
-        $this->showOnIndex = ! $value;
-        $this->showOnShow = $value;
+        $this->setVisibility('showOnIndex', ! $value);
+        $this->setVisibility('showOnShow', $value);
 
         return $this;
     }
@@ -52,8 +59,8 @@ trait Visibility
      */
     public function onlyOnIndex($value = true)
     {
-        $this->showOnIndex = $value;
-        $this->showOnShow = ! $value;
+        $this->setVisibility('showOnIndex', $value);
+        $this->setVisibility('showOnShow', ! $value);
 
         return $this;
     }
@@ -64,10 +71,9 @@ trait Visibility
      */
     public function hideFromShow($callback = true)
     {
-        $this->showOnShow = is_callable($callback) ? function () use ($callback) {
+        $this->setVisibility('showOnShow', is_callable($callback) ? function () use ($callback) {
             return ! call_user_func_array($callback, func_get_args());
-        }
-        : ! $callback;
+        } : ! $callback);
 
         return $this;
     }
@@ -78,10 +84,9 @@ trait Visibility
      */
     public function hideFromIndex($callback = true)
     {
-        $this->showOnIndex = is_callable($callback) ? function () use ($callback) {
+        $this->setVisibility('showOnIndex', is_callable($callback) ? function () use ($callback) {
             return ! call_user_func_array($callback, func_get_args());
-        }
-        : ! $callback;
+        } : ! $callback);
 
         return $this;
     }
@@ -91,11 +96,7 @@ trait Visibility
      */
     public function isShownOnShow(RestifyRequest $request, $repository): bool
     {
-        if (is_callable($this->showOnShow)) {
-            $this->showOnShow = call_user_func($this->showOnShow, $request, $repository);
-        }
-
-        return $this->showOnShow;
+        return $this->resolveVisibility('showOnShow', $request, $repository);
     }
 
     /**
@@ -119,11 +120,7 @@ trait Visibility
      */
     public function isHiddenOnIndex(RestifyRequest $request, $repository): bool
     {
-        if (is_callable($this->showOnIndex)) {
-            $this->showOnIndex = call_user_func($this->showOnIndex, $request, $repository);
-        }
-
-        return ! $this->showOnIndex;
+        return ! $this->resolveVisibility('showOnIndex', $request, $repository);
     }
 
     /**
@@ -132,7 +129,7 @@ trait Visibility
      */
     public function showOnMcp($callback = true)
     {
-        $this->showOnMcp = $callback;
+        $this->setVisibility('showOnMcp', $callback);
 
         return $this;
     }
@@ -143,9 +140,9 @@ trait Visibility
      */
     public function onlyOnMcp($value = true)
     {
-        $this->showOnIndex = ! $value;
-        $this->showOnShow = ! $value;
-        $this->showOnMcp = $value;
+        $this->setVisibility('showOnIndex', ! $value);
+        $this->setVisibility('showOnShow', ! $value);
+        $this->setVisibility('showOnMcp', $value);
 
         return $this;
     }
@@ -156,10 +153,9 @@ trait Visibility
      */
     public function hideFromMcp($callback = true)
     {
-        $this->showOnMcp = is_callable($callback) ? function () use ($callback) {
+        $this->setVisibility('showOnMcp', is_callable($callback) ? function () use ($callback) {
             return ! call_user_func_array($callback, func_get_args());
-        }
-        : ! $callback;
+        } : ! $callback);
 
         return $this;
     }
@@ -169,11 +165,7 @@ trait Visibility
      */
     public function isShownOnMcp(RestifyRequest $request, $repository): bool
     {
-        if (is_callable($this->showOnMcp)) {
-            $this->showOnMcp = call_user_func($this->showOnMcp, $request, $repository);
-        }
-
-        return $this->showOnMcp;
+        return $this->resolveVisibility('showOnMcp', $request, $repository);
     }
 
     /**
@@ -182,5 +174,28 @@ trait Visibility
     public function isHiddenFromMcp(RestifyRequest $request, $repository): bool
     {
         return $this->isShownOnMcp($request, $repository) === false;
+    }
+
+    private function setVisibility(string $property, mixed $value): void
+    {
+        $resolver = $property.'Resolver';
+
+        if (is_callable($value)) {
+            $this->{$resolver} = Closure::fromCallable($value);
+
+            return;
+        }
+
+        $this->{$resolver} = null;
+        $this->{$property} = (bool) $value;
+    }
+
+    private function resolveVisibility(string $property, RestifyRequest $request, mixed $repository): bool
+    {
+        $resolver = $this->{$property.'Resolver'};
+
+        return $resolver instanceof Closure
+            ? (bool) $resolver($request, $repository)
+            : $this->{$property};
     }
 }

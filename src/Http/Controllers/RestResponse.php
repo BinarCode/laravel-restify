@@ -294,7 +294,7 @@ class RestResponse extends JsonResponse implements Responsable
             }
         }
 
-        return tap(response()->json(static::beforeRespond($response), is_int($this->code()) ? $this->code() : self::REST_RESPONSE_SUCCESS_CODE), function ($response) {
+        return tap(response()->json(static::beforeRespond($response), $this->code), function ($response) {
             $this->withResponse($response, request());
         });
     }
@@ -484,7 +484,7 @@ class RestResponse extends JsonResponse implements Responsable
 
         if ($this->code) {
             if (in_array($this->code, static::CODES)) {
-                $this->setStatusCode(is_int($this->code) ? $this->code : self::REST_RESPONSE_SUCCESS_CODE);
+                $this->setStatusCode($this->code);
             }
         }
 
@@ -548,8 +548,10 @@ class RestResponse extends JsonResponse implements Responsable
         if ($condition) {
             $this->debug = true;
 
+            $code = $exception->getCode();
+
             $this->line($exception->getLine())
-                ->code($exception->getCode())
+                ->code(is_int($code) && $code >= 100 && $code < 600 ? $code : self::REST_RESPONSE_ERROR_CODE)
                 ->file($exception->getFile())
                 ->errors($exception->getMessage())
                 ->stack($exception->getTraceAsString());

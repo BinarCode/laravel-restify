@@ -7,10 +7,12 @@ use Binaryk\LaravelRestify\Restify;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\User;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\UserRepository;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\Fluent\AssertableJson;
+use PHPUnit\Framework\Attributes\Test;
 
 class ProfileControllerTest extends IntegrationTestCase
 {
@@ -199,5 +201,23 @@ class ProfileControllerTest extends IntegrationTestCase
         ]);
 
         Storage::disk('customDisk')->assertExists('avatar.jpg');
+    }
+
+    #[Test]
+    public function profile_update_via_repository_is_not_found_when_the_user_is_outside_the_repository_query(): void
+    {
+        UserRepository::$canUseForProfileUpdate = true;
+
+        User::addGlobalScope('hidden', fn (Builder $query) => $query->whereRaw('1 = 0'));
+
+        try {
+            $this->putJson(Restify::path('profile'), [
+                'email' => 'contact@binarschool.com',
+            ])->assertNotFound();
+        } finally {
+            User::clearBootedModels();
+        }
+
+        $this->assertNotSame('contact@binarschool.com', User::query()->findOrFail($this->authenticatedAs->getKey())->email);
     }
 }

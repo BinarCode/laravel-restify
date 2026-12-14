@@ -52,7 +52,7 @@ class ProfileUpdateController extends RepositoryController
         }
 
         $repository->withResource(
-            $repository::query($request)->whereKey(Auth::id())->first()
+            $repository::query($request)->whereKey(Auth::id())->firstOrFail()
         );
 
         return $repository;
