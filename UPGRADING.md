@@ -7,7 +7,9 @@
 `index`, `show`, `store`, `storeBulk`, `update`, `patch`, `updateBulk`, `deleteBulk`, `attach`, `sync`,
 `detach` and `destroy` on `Repository` are documented as returning `JsonResponse`, which is what they
 return. Nothing changes at runtime. An override without its own return type that returns `response(...)`
-now fails PHPStan; return `response()->json(...)` or `data(...)` instead.
+now fails PHPStan; return `response()->json(...)` or `data(...)` instead. To keep returning a custom
+response, add `@return Response` to the override. A native `: Response` alone is not enough, because
+PHPStan still inherits the parent `@return JsonResponse`.
 
 `Action::indexQuery()` and `Getter::indexQuery()` type `$query` as `mixed`. At PHPStan level 9, add
 `@param Builder<YourModel> $query` to an override that calls model scopes.
