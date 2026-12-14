@@ -418,7 +418,7 @@ You can take full control over the show method:
 ```php
 public function show(RestifyRequest $request, $repositoryId)
 {
-    return response($this->model());
+    return response()->json($this->model());
 }
 ```
 
@@ -604,7 +604,7 @@ You're also free to define your own index method from scratch:
 ```php
 public function index(RestifyRequest $request)
 {
-    return response(Post::all());
+    return response()->json(Post::all());
 }
 ```
 
