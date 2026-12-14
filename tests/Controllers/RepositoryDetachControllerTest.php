@@ -3,6 +3,7 @@
 namespace Binaryk\LaravelRestify\Tests\Controllers;
 
 use Binaryk\LaravelRestify\Fields\BelongsToMany;
+use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Tests\Fixtures\Company\Company;
 use Binaryk\LaravelRestify\Tests\Fixtures\Company\CompanyPolicy;
 use Binaryk\LaravelRestify\Tests\Fixtures\Company\CompanyRepository;
@@ -82,6 +83,33 @@ class RepositoryDetachControllerTest extends IntegrationTestCase
         $this->postJson(CompanyRepository::route("$company->id/detach/users"), [
             'users' => [1],
         ])->assertForbidden();
+    }
+
+    public function test_custom_field_denying_detach_keeps_the_pivot(): void
+    {
+        $_SERVER['roles.canDetach.users'] = true;
+
+        CompanyRepository::partialMock()
+            ->shouldReceive('include')
+            ->andReturn([
+                'users' => new class('users', UserRepository::class) extends BelongsToMany
+                {
+                    public function authorizeToDetach(RestifyRequest $request, Pivot $pivot)
+                    {
+                        return false;
+                    }
+                },
+            ]);
+
+        $company = tap(Company::factory()->state(['owner_id' => null])->create(), function (Company $company) {
+            $company->users()->attach($this->mockUsers()->first()->id);
+        });
+
+        $this->postJson(CompanyRepository::route("$company->id/detach/users"), [
+            'users' => [1],
+        ])->assertNoContent();
+
+        $this->assertCount(1, $company->fresh()->users);
     }
 
     public function test_many_to_many_field_can_intercept_detach_method(): void

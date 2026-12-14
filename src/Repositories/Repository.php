@@ -1286,7 +1286,9 @@ class Repository implements JsonSerializable, RestifySearchable
         $deleted = $pivotConnection->transaction(function () use ($pivots, $eagerField, $request) {
             return $pivots
                 ->map(function (Pivot $pivot) use ($eagerField, $request): bool {
-                    $eagerField->authorizeToDetach($request, $pivot);
+                    if (! $eagerField->authorizeToDetach($request, $pivot)) {
+                        return false;
+                    }
 
                     return (bool) $pivot->delete();
                 });
