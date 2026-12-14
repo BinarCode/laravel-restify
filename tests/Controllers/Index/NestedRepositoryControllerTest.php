@@ -6,9 +6,12 @@ use Binaryk\LaravelRestify\Fields\HasMany;
 use Binaryk\LaravelRestify\Http\Requests\RestifyRequest;
 use Binaryk\LaravelRestify\Tests\Database\Factories\PostFactory;
 use Binaryk\LaravelRestify\Tests\Database\Factories\UserFactory;
+use Binaryk\LaravelRestify\Tests\Fixtures\Company\Company;
+use Binaryk\LaravelRestify\Tests\Fixtures\Company\CompanyRepository;
 use Binaryk\LaravelRestify\Tests\Fixtures\Post\Post;
 use Binaryk\LaravelRestify\Tests\Fixtures\Post\PostPolicy;
 use Binaryk\LaravelRestify\Tests\Fixtures\Post\PostRepository;
+use Binaryk\LaravelRestify\Tests\Fixtures\User\User;
 use Binaryk\LaravelRestify\Tests\Fixtures\User\UserRepository;
 use Binaryk\LaravelRestify\Tests\IntegrationTestCase;
 use Illuminate\Support\Facades\Gate;
@@ -205,5 +208,23 @@ class NestedRepositoryControllerTest extends IntegrationTestCase
         $this->getJson(UserRepository::route("$user->id/posts/1"))
             ->assertOk()
             ->assertJsonPath('count', 2);
+    }
+
+    #[Test]
+    public function filtered_query_on_a_nested_many_to_many_route_keeps_the_related_columns(): void
+    {
+        $company = Company::factory()->create();
+        $user = User::factory()->create(['created_at' => '2020-01-01 00:00:00']);
+        $company->users()->attach($user->id);
+
+        UserRepository::partialMock()
+            ->shouldReceive('show')
+            ->andReturnUsing(fn (RestifyRequest $request) => response()->json([
+                'created_at' => $request->filteredQuery()->first()->created_at->toDateTimeString(),
+            ]));
+
+        $this->getJson(CompanyRepository::route("$company->id/users/$user->id"))
+            ->assertOk()
+            ->assertJsonPath('created_at', '2020-01-01 00:00:00');
     }
 }

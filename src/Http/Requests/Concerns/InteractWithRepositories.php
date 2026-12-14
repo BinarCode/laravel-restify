@@ -219,6 +219,16 @@ trait InteractWithRepositories
     {
         $query = RepositorySearchService::make()->search($this, $this->repository());
 
-        return $query instanceof Relation ? $query->getQuery() : $query;
+        if (! $query instanceof Relation) {
+            return $query;
+        }
+
+        $builder = $query->getQuery();
+
+        if ($builder->getQuery()->columns === null) {
+            $builder->select($builder->getModel()->qualifyColumn('*'));
+        }
+
+        return $builder;
     }
 }
