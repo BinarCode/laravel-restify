@@ -12,9 +12,7 @@ use Binaryk\LaravelRestify\Traits\Make;
 use Binaryk\LaravelRestify\Traits\ProxiesCanSeeToGate;
 use Binaryk\LaravelRestify\Traits\Visibility;
 use Exception;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -53,7 +51,7 @@ abstract class Getter implements JsonSerializable
     public string $description = '';
 
     /**
-     * @param  Builder<Model>|Relation<Model, Model, mixed>  $query
+     * @param  mixed  $query
      */
     public static function indexQuery(RestifyRequest $request, $query): void
     {

@@ -122,6 +122,7 @@ abstract class Filter implements JsonSerializable
         return Str::after($this->column(), '.');
     }
 
+    /** @return $this */
     public function setColumn(string $column): self
     {
         $this->column = $column;
@@ -129,6 +130,7 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /** @return $this */
     public function setType(string $type): self
     {
         $this->type = $type;
@@ -158,6 +160,7 @@ abstract class Filter implements JsonSerializable
         return $this->relatedRepositoryKey;
     }
 
+    /** @return $this */
     public function setRelatedRepositoryKey(string $repositoryKey): self
     {
         $this->relatedRepositoryKey = $repositoryKey;
@@ -165,6 +168,7 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /** @return $this */
     public function setRelatedRepositoryTitle(string $title): self
     {
         $this->relatedRepositoryTitle = $title;
@@ -172,6 +176,7 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /** @return $this */
     public function setRepository(Repository $repository): self
     {
         $this->repository = $repository;
@@ -179,6 +184,7 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /** @return $this */
     public function setTitle(string $title): self
     {
         $this->title = $title;
@@ -195,6 +201,7 @@ abstract class Filter implements JsonSerializable
         return $this->repository;
     }
 
+    /** @return $this */
     public function setAdvanced(bool $advanced = true): self
     {
         $this->advanced = true;
@@ -271,6 +278,7 @@ abstract class Filter implements JsonSerializable
         return array_merge($serialized, $this->meta());
     }
 
+    /** @return $this */
     public function dd(): self
     {
         dd($this);
@@ -311,6 +319,7 @@ abstract class Filter implements JsonSerializable
         return $this->placeholder;
     }
 
+    /** @return $this */
     public function setPlaceholder(string $placeholder): self
     {
         $this->placeholder = $placeholder;
@@ -318,6 +327,7 @@ abstract class Filter implements JsonSerializable
         return $this;
     }
 
+    /** @return $this */
     public function setDescription(string $description): self
     {
         $this->description = $description;
