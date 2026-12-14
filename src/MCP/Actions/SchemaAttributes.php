@@ -301,9 +301,9 @@ trait SchemaAttributes
     protected function getDateTime($value)
     {
         try {
-            return @Date::parse($value) ?: null;
+            return @Date::parse($value);
         } catch (Exception) {
-            //
+            return null;
         }
     }
 
@@ -1997,40 +1997,6 @@ trait SchemaAttributes
     public function validateRequiredWithoutAll(string $attribute, $schema, array $parameters)
     {
         return $this->rulesSchema[$attribute] ?? $schema->string()->description('Must be present when all other attributes do not exist');
-    }
-
-    /**
-     * Determine if any of the given attributes fail the required test.
-     *
-     * @param  array<int, mixed>  $attributes
-     * @return bool
-     */
-    protected function anyFailingRequired(array $attributes)
-    {
-        foreach ($attributes as $key) {
-            if (! $this->validateRequired($key, $this->getValue($key))) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * Determine if all of the given attributes fail the required test.
-     *
-     * @param  array<int, mixed>  $attributes
-     * @return bool
-     */
-    protected function allFailingRequired(array $attributes)
-    {
-        foreach ($attributes as $key) {
-            if ($this->validateRequired($key, $this->getValue($key))) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     /**

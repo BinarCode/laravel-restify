@@ -1275,7 +1275,7 @@ class Repository implements JsonSerializable, RestifySearchable
      */
     public function detach(RestifyRequest $request, $repositoryId, Collection $pivots)
     {
-        /** * @var BelongsToMany $eagerField */
+        /** @var BelongsToMany $eagerField */
         $eagerField = $request->repository()::collectRelated()
             ->forManyToManyRelations($request)
             ->firstWhere('attribute', $request->relatedRepositoryKey());
@@ -1284,7 +1284,13 @@ class Repository implements JsonSerializable, RestifySearchable
 
         $deleted = $pivotConnection->transaction(function () use ($pivots, $eagerField, $request) {
             return $pivots
-                ->map(fn ($pivot) => $eagerField->authorizeToDetach($request, $pivot) && $pivot->delete());
+                ->map(function (Pivot $pivot) use ($eagerField, $request): bool {
+                    if (! $eagerField->authorizeToDetach($request, $pivot)) {
+                        return false;
+                    }
+
+                    return (bool) $pivot->delete();
+                });
         });
 
         return data($deleted, 204);

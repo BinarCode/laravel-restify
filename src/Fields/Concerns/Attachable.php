@@ -190,7 +190,10 @@ trait Attachable
     }
 
     /**
-     * @return $this
+     * An override may return false to skip deleting the pivot on a direct detach.
+     * Sync ignores the return value, so it only stops on a thrown denial.
+     *
+     * @return $this|false
      */
     public function authorizeToDetach(RestifyRequest $request, Pivot $pivot)
     {
