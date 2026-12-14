@@ -213,10 +213,12 @@ trait InteractWithRepositories
     }
 
     /**
-     * @return Builder<Model>|Relation<Model, Model, mixed>
+     * @return Builder<Model>
      */
-    public function filteredQuery(): Builder|Relation
+    public function filteredQuery(): Builder
     {
-        return RepositorySearchService::make()->search($this, $this->repository());
+        $query = RepositorySearchService::make()->search($this, $this->repository());
+
+        return $query instanceof Relation ? $query->getQuery() : $query;
     }
 }
