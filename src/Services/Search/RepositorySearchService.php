@@ -359,9 +359,9 @@ class RepositorySearchService
     }
 
     /**
-     * @return Builder<Model>
+     * @return Builder<Model>|Relation<Model, Model, mixed>
      */
-    public function initializeQueryUsingScout(RestifyRequest $request, Repository $repository): Builder
+    public function initializeQueryUsingScout(RestifyRequest $request, Repository $repository): Builder|Relation
     {
         try {
             /**

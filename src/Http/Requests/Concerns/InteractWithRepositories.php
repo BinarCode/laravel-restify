@@ -217,6 +217,18 @@ trait InteractWithRepositories
      */
     public function filteredQuery(): Builder
     {
-        return RepositorySearchService::make()->search($this, $this->repository());
+        $query = RepositorySearchService::make()->search($this, $this->repository());
+
+        if (! $query instanceof Relation) {
+            return $query;
+        }
+
+        $builder = $query->getQuery();
+
+        if ($builder->getQuery()->columns === null) {
+            $builder->select($builder->getModel()->qualifyColumn('*'));
+        }
+
+        return $builder;
     }
 }
