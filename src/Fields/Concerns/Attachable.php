@@ -190,7 +190,9 @@ trait Attachable
     }
 
     /**
-     * @return $this
+     * Overrides may return false to skip deleting the pivot.
+     *
+     * @return $this|false
      */
     public function authorizeToDetach(RestifyRequest $request, Pivot $pivot)
     {
