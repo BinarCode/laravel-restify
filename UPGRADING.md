@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### `RestResponse::respond()` uses the status code you set
+
+`respond()` used to send 200 whatever code was set, because it read the code through the `code()`
+setter. It now sends the code set with `code()`, `missing()`, `forbidden()` and the like, so
+`->missing()->respond()` returns 404 and a dumped SQL error returns 500.
+
 ### Laravel 11 is no longer supported
 
 Restify now requires Laravel 12 or 13. Laravel 11 is past its security support, and Composer 2.11

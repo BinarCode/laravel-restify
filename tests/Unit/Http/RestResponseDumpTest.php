@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Test;
 class RestResponseDumpTest extends IntegrationTestCase
 {
     #[Test]
-    public function dumping_a_query_exception_does_not_crash_on_its_sqlstate_code(): void
+    public function dumping_a_query_exception_returns_500_instead_of_crashing_on_its_sqlstate_code(): void
     {
         Route::get('/dump-query-exception', function () {
             try {
@@ -24,7 +24,7 @@ class RestResponseDumpTest extends IntegrationTestCase
             }
         });
 
-        $response = $this->getJson('/dump-query-exception')->assertOk();
+        $response = $this->getJson('/dump-query-exception')->assertStatus(RestResponse::REST_RESPONSE_ERROR_CODE);
 
         $this->assertStringContainsString('a_table_that_does_not_exist', $response->getContent());
     }
