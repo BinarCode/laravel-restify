@@ -14,7 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\AbstractPaginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
-use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
@@ -471,10 +470,10 @@ class RestResponse extends JsonResponse implements Responsable
     }
 
     /**
-     * @param  Request  $request
-     * @return JsonResponse|Response
+     * @param  Request|null  $request
+     * @return $this
      */
-    public function toResponse($request = null)
+    public function toResponse(mixed $request = null): static
     {
         if ($this->errors) {
             $this->setData([
